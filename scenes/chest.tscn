@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cavexy6sg56iw"]
+
+[ext_resource type="Texture2D" uid="uid://8m8phrk8qoao" path="res://art/objects/chest_01.png" id="1_oii8l"]
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="2_gqd3d"]
+[ext_resource type="Resource" uid="uid://ddv4boc1l8ll0" path="res://dialogue/chest.dialogue" id="3_gqd3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gqd3d"]
+radius = 8.0
+
+[node name="Chest" type="CharacterBody2D" unique_id=1259705041]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=356053207]
+texture = ExtResource("1_oii8l")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575752432]
+visible = false
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="DialogueActionable2D" type="Area2D" parent="." unique_id=783524501]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_gqd3d")
+dialogue_resource = ExtResource("3_gqd3d")
+dialogue_cue = "start"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="ActionableRange" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=277132778]
+shape = SubResource("CircleShape2D_gqd3d")
+debug_color = Color(0.735228, 0.32358167, 0.85713935, 0.41960785)

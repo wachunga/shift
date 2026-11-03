@@ -1,0 +1,12 @@
+~ start
+if State.looted_chest1:
+	Hero: It's empty now.
+else:
+	Hero: Wow, a chest! 
+	Hero: Should I open it?
+	- Of course
+		[br][center][wave]You find [b]10 gold[/b]![/wave][/center]
+		set State.looted_chest1 = true
+	- It could be trapped!
+		Hero: I don't want to risk it. => END
+=> END

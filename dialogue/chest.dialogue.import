@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ddv4boc1l8ll0"
+path="res://.godot/imported/chest.dialogue-9cea1d72358f042362151ef2a223412a.tres"
+
+[deps]
+
+source_file="res://dialogue/chest.dialogue"
+dest_files=["res://.godot/imported/chest.dialogue-9cea1d72358f042362151ef2a223412a.tres"]
+
+[params]
+
+defaults=true

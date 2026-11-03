@@ -1,0 +1,219 @@
+extends CharacterBody2D
+
+const SPEED: int = 100
+
+var player_health: int = 100
+var player_alive := true
+var show_spirit := false
+
+enum ActionState {
+	FREE,
+	ATTACK
+}
+enum Facing {
+	UP,
+	DOWN,
+	LEFT,
+	RIGHT
+}
+enum MovementState {
+	IDLE,
+	WALK
+}
+
+var action_state: ActionState = ActionState.FREE
+var facing: Facing = Facing.DOWN
+var movement_state: MovementState = MovementState.IDLE
+
+# FIXME: all the below need updating
+var enemy_attack_range = false
+var enemy_attack_ready = true
+
+@onready var directional_stuff: Node2D = $DirectionalStuff
+@onready var actionable_finder: Area2D = %ActionableFinder
+@onready var attack_hitbox: Area2D = %AttackHitbox
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+func _ready() -> void:
+	SceneManager.map_changed.connect(_on_map_changed)
+
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+
+	sprite.animation_finished.connect(_on_animation_finished)
+
+func player():
+	pass
+
+func _on_dialogue_started(_resource):
+	Global.dialogue_in_progress = true
+
+func _on_dialogue_ended(_resource):
+	Global.dialogue_in_progress = false
+
+func _unhandled_input(_event: InputEvent) -> void:
+	check_actionables()
+
+func check_actionables():
+	if Input.is_action_just_pressed("interact"):
+		print('pressing interact')
+		var actionables = actionable_finder.get_overlapping_areas()
+		if actionables.size() > 0:
+			var actionable = actionables.get(0)
+			actionable.action()
+			return
+
+func _physics_process(_delta: float) -> void:
+	# lock movement while in dialogue or when swinging
+	if Global.dialogue_in_progress or action_state == ActionState.ATTACK:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	
+	player_movement()
+	
+	# FIXME: enemy attack logic doesn't belong here
+	incoming_attack()
+	
+	rotate_hitboxes()
+	player_attack()
+
+	update_health()
+	death() 
+
+## important for attacks and actionables
+func rotate_hitboxes() -> void:
+	match facing:
+		Facing.UP:
+			directional_stuff.rotation_degrees = 270
+		Facing.DOWN:
+			directional_stuff.rotation_degrees = 90
+		Facing.RIGHT:
+			directional_stuff.rotation_degrees = 0
+		Facing.LEFT:
+			directional_stuff.rotation_degrees = 180
+
+func player_attack() -> void:
+	if not player_alive: return
+	
+	if Input.is_action_just_pressed("attack"):
+		action_state = ActionState.ATTACK
+
+		sprite.play("attack_" + get_facing_name())
+		attack_hitbox.begin_attack()
+
+func _on_map_changed(map: Node2D) -> void:
+	print("map changed to ", map.name)
+	set_camera_bounds(map.get_camera_bounds())
+
+func set_camera_bounds(bounds: Rect2) -> void:
+	$Camera_world.limit_left = int(bounds.position.x)
+	$Camera_world.limit_top = int(bounds.position.y)
+	$Camera_world.limit_right = int(bounds.end.x)
+	$Camera_world.limit_bottom = int(bounds.end.y)
+
+func player_movement():
+	if not player_alive: return
+	
+	# take input
+	var input_dir := Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_up",
+		"move_down"
+	)
+
+	# move character
+	velocity = input_dir * SPEED
+	move_and_slide()
+
+	# update states
+	if input_dir == Vector2.ZERO:
+		movement_state = MovementState.IDLE
+	else: 
+		movement_state = MovementState.WALK
+		# Update facing only when there is directional input
+		if input_dir.x != 0:
+			facing = Facing.LEFT if input_dir.x < 0 else Facing.RIGHT
+		elif input_dir.y != 0:
+			facing = Facing.UP if input_dir.y < 0 else Facing.DOWN
+
+	# animate
+	update_movement_animation()
+
+func update_movement_animation() -> void:
+	sprite.flip_h = facing == Facing.LEFT
+
+	var prefix := "walk_" if movement_state == MovementState.WALK else "idle_"
+	var anim_name = prefix + get_facing_name()
+	
+	if sprite.animation != anim_name:
+		sprite.play(anim_name)
+
+func get_facing_name() -> String:
+	match facing:
+		Facing.UP:
+			return "up"
+		Facing.DOWN:
+			return "down"
+		Facing.LEFT, Facing.RIGHT:
+			return "side"
+	return "down"
+
+func death():
+	if player_health <= 0 and player_alive:
+		player_alive = false
+		Global.player_alive = false
+		player_health = 0
+		sprite.play("death")
+		#print("you show_spirit!")
+		$death_timer.start()
+	elif show_spirit:
+		if Input.is_action_just_pressed("Yes"):
+			FileExport.load_game()
+			Global.player_alive = true
+
+func incoming_attack():
+	if not player_alive: return
+	
+	if enemy_attack_range and enemy_attack_ready:
+		player_health -= 10
+		enemy_attack_ready = false
+		$attack_cooldown.start()
+
+func update_health():
+	$health_bar.value = player_health
+
+	if player_health >= 100:
+		$health_bar.visible = false
+	else:
+		$health_bar.visible = true
+
+# SIGNALS -----------------------------------------
+
+# TIMERS -----------------------------------------
+
+func _on_animation_finished() -> void:
+	if action_state == ActionState.ATTACK:
+		action_state = ActionState.FREE
+		attack_hitbox.end_attack()
+
+func _on_attack_cooldown_timeout() -> void:
+	enemy_attack_ready = true
+	$attack_cooldown.stop()
+
+func _on_health_regen_timer_timeout() -> void:
+	if not player_alive: return
+	
+	if player_health < 100:
+		player_health += 15
+
+	player_health = clampi(player_health, 0, 100)
+
+
+func _on_death_timer_timeout() -> void:
+	print('showing spirit')
+	$spirit.visible = true
+	$load_game.visible = true
+	
+	show_spirit = true

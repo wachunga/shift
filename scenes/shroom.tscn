@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://boxhgfni7xuph"]
+
+[ext_resource type="Texture2D" uid="uid://cjitptywwqllu" path="res://art/objects/mushroom_animation.png" id="1_ho33c"]
+[ext_resource type="Script" uid="uid://bbb6l1lc6brxa" path="res://scripts/shroom.gd" id="1_t1u7s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1u7s"]
+atlas = ExtResource("1_ho33c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuhju"]
+atlas = ExtResource("1_ho33c")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhi18"]
+atlas = ExtResource("1_ho33c")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0km2"]
+atlas = ExtResource("1_ho33c")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brk8n"]
+atlas = ExtResource("1_ho33c")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykf8v"]
+atlas = ExtResource("1_ho33c")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m47ar"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1u7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuhju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhi18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0km2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brk8n")
+}],
+"loop": 0,
+"name": &"smash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykf8v")
+}],
+"loop": 1,
+"name": &"start",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ykf8v"]
+radius = 5.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t1u7s"]
+radius = 7.0
+height = 20.0
+
+[node name="Shroom" type="CharacterBody2D" unique_id=1432684848]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_t1u7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=253105376]
+sprite_frames = SubResource("SpriteFrames_m47ar")
+animation = &"smash"
+autoplay = "start"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1317175990]
+position = Vector2(0, 11)
+shape = SubResource("CircleShape2D_ykf8v")
+debug_color = Color(0.7928634, 0.30403632, 0.75813425, 0.41960785)
+
+[node name="nearby" type="Area2D" parent="." unique_id=303602135]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="nearby" unique_id=620497721]
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_t1u7s")
+
+[node name="collect_timer" type="Timer" parent="." unique_id=290201822]
+wait_time = 1.5
+
+[connection signal="body_entered" from="nearby" to="." method="_on_nearby_body_entered"]
+[connection signal="body_exited" from="nearby" to="." method="_on_nearby_body_exited"]
+[connection signal="timeout" from="collect_timer" to="." method="_on_collect_timer_timeout"]

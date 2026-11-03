@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dxkucleg2fh8a"]
+
+[ext_resource type="Script" uid="uid://ca11ecnya0qjr" path="res://lib/map_transfer/map_transfer.gd" id="1_7mqak"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u38bg"]
+resource_local_to_scene = true
+size = Vector2(32, 32)
+
+[node name="MapTransfer" type="Area2D" unique_id=518634955]
+script = ExtResource("1_7mqak")
+
+[node name="shape" type="CollisionShape2D" parent="." unique_id=1205507659]
+z_index = 4096
+z_as_relative = false
+shape = SubResource("RectangleShape2D_u38bg")
+debug_color = Color(0.9405305, 1.2995302e-05, 0.6167812, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
