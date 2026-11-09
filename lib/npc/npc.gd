@@ -47,9 +47,15 @@ var starting_direction: int = 0:
 # TODO: wander radius has bugs
 #@export_range(8.0, 256.0, 8.0) var wander_radius := 48.0
 
+@onready var actionable: DialogueActionable2D = $DialogueActionable2D
+
 @export_category("Dialogue")
+## Which file to read dialogue from when interacted with (from the `dialogue` folder).
+## 
+## If empty, the character won't respond at all.
 @export var dialogue_resource: DialogueResource
-@export var dialogue_key: String = ""
+## Which part of the dialogue to start from
+@export var dialogue_key: String = "start"
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -76,6 +82,12 @@ func _ready() -> void:
 	rng.randomize()
 	motion_mode = MOTION_MODE_FLOATING
 	home_position = global_position
+	
+	actionable.dialogue_resource = dialogue_resource
+	actionable.dialogue_cue = dialogue_key 
+	
+	actionable.actioned.connect(_on_actioned)
+	actionable.dialogue_ended.connect(func(): is_interacting = false)
 
 	choose_next_action()
 
@@ -163,6 +175,22 @@ func update_animation() -> void:
 	elif sprite.animation != animation_name or not sprite.is_playing():
 		sprite.play(animation_name)
 
+func _on_actioned() -> void:
+	if dialogue_resource == null:
+		return
+		
+	is_interacting = true
+	
+	# turn to face the player
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player:
+		var to_player := player.global_position - global_position
+		if abs(to_player.x) > abs(to_player.y):
+			facing = Vector2.RIGHT if to_player.x > 0 else Vector2.LEFT
+		else:
+			facing = Vector2.DOWN if to_player.y > 0 else Vector2.UP
+	walking = false
+	update_animation()
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings := PackedStringArray()
@@ -172,8 +200,9 @@ func _get_configuration_warnings() -> PackedStringArray:
 	elif not sprite_frames.has_animation("idle_down"):
 		warnings.append("SpriteFrames is missing the idle_down animation.")
 
-	#if dialogue_resource == null:
-		#warnings.append("NPC has no dialogue resource.")
+	if dialogue_resource == null:
+		warnings.append("NPC has no dialogue resource.")
+	# missing dialogue cue just starts at the beginning	
 	#elif dialogue_key.is_empty():
 		#warnings.append("NPC has no dialogue key.")
 

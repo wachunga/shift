@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="6_og3y8"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="7_ap33s"]
 [ext_resource type="SpriteFrames" uid="uid://s28m4tppfeqq" path="res://spriteframes/pirate.tres" id="8_twb4d"]
+[ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="9_6vxi0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6vxi0"]
 resource_local_to_scene = true
@@ -56,9 +57,11 @@ top_level = true
 position = Vector2(19, 214)
 
 [node name="NPC" parent="." unique_id=1618558699 instance=ExtResource("7_ap33s")]
-position = Vector2(78, 215.00002)
+position = Vector2(42.00001, 240)
+collision_mask = 1
 sprite_frames = ExtResource("8_twb4d")
-movement_mode = 1
+starting_direction = 2
 max_wait = 2.5
+dialogue_resource = ExtResource("9_6vxi0")
 
 [editable path="Transfer north"]
