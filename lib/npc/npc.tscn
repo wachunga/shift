@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bv6vp34r3mnl7"]
+
+[ext_resource type="Script" uid="uid://bu0hypnra0ow1" path="res://lib/npc/npc.gd" id="1_v7238"]
+[ext_resource type="SpriteFrames" uid="uid://bfrmge1q13dgb" path="res://spriteframes/archer.tres" id="2_v7238"]
+
+[node name="NPC" type="CharacterBody2D" unique_id=1618558699]
+scale = Vector2(0.33, 0.33)
+script = ExtResource("1_v7238")
+sprite_frames = ExtResource("2_v7238")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
+position = Vector2(0, -39.393936)
+sprite_frames = ExtResource("2_v7238")
+animation = &"idle_down"
