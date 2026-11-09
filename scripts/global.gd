@@ -11,12 +11,6 @@ var player_xp := 0
 
 var player_alive := true
 
-var game_first_loading := true
-
-# game start coordinates
-var player_start_posx := 184
-var player_start_posy := 176
-
 var player_current_attack = false
 var enemy_current_attack = false
 

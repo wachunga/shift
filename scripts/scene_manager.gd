@@ -3,7 +3,7 @@ extends Node
 signal map_changed(map: Node2D)
 
 # NOTE: add new maps to the MAPS enum and map_scenes dictionary
-enum MAPS { 
+enum MAPS {
 	world,
 	camp,
 	shore,

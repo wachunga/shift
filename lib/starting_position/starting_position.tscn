@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2e8nga8tromi"]
+
+[ext_resource type="Script" uid="uid://chmy8b36qcqdu" path="res://lib/starting_position/starting_position.gd" id="1_xa7ar"]
+
+[node name="StartingPosition" type="Marker2D" unique_id=1387291900]
+script = ExtResource("1_xa7ar")

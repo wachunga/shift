@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://d3wade6pd106" path="res://scenes/campfire.tscn" id="4_nsjlq"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="5_tafug"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="6_arrival"]
+[ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="6_og3y8"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tafug"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ap33s"]
 resource_local_to_scene = true
 size = Vector2(144, 16)
 
@@ -37,7 +38,7 @@ preserve_x = true
 
 [node name="shape" parent="Transfer north" index="0" unique_id=1205507659]
 position = Vector2(56, 8)
-shape = SubResource("RectangleShape2D_tafug")
+shape = SubResource("RectangleShape2D_ap33s")
 
 [node name="Markers" type="Node2D" parent="." unique_id=594619009]
 
@@ -46,5 +47,8 @@ z_index = 4096
 z_as_relative = false
 position = Vector2(184, 16)
 arrival_id = "camp-north"
+
+[node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("6_og3y8")]
+position = Vector2(34, 210)
 
 [editable path="Transfer north"]
