@@ -2,6 +2,7 @@ extends Node
 
 signal map_changed(map: Node2D)
 
+# NOTE: add new maps to the MAPS enum and map_scenes dictionary
 enum MAPS { 
 	world,
 	camp,
@@ -9,9 +10,9 @@ enum MAPS {
 }
 
 const map_scenes = {
-	MAPS.world: "res://scenes/world.tscn",
-	MAPS.camp: "res://scenes/camp.tscn",
-	MAPS.shore: "res://scenes/shore.tscn",
+	MAPS.world: "res://maps/world.tscn",
+	MAPS.camp: "res://maps/camp.tscn",
+	MAPS.shore: "res://maps/shore.tscn",
 }
 
 
