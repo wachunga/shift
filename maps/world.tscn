@@ -8,11 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="7_i7141"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="8_arrival"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i7141"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_op0be"]
 resource_local_to_scene = true
 size = Vector2(144, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4mrxx"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3kvc"]
 resource_local_to_scene = true
 size = Vector2(16, 200)
 
@@ -70,7 +70,7 @@ preserve_x = true
 
 [node name="shape" parent="Transfer south" index="0" unique_id=1205507659]
 position = Vector2(72, 8)
-shape = SubResource("RectangleShape2D_i7141")
+shape = SubResource("RectangleShape2D_op0be")
 
 [node name="Transfer west" parent="." unique_id=2025956071 instance=ExtResource("7_i7141")]
 position = Vector2(-24, 72)
@@ -80,7 +80,7 @@ preserve_y = true
 
 [node name="shape" parent="Transfer west" index="0" unique_id=1205507659]
 position = Vector2(16, 60)
-shape = SubResource("RectangleShape2D_4mrxx")
+shape = SubResource("RectangleShape2D_w3kvc")
 
 [node name="load_game" type="TextEdit" parent="." unique_id=1339984631]
 top_level = true

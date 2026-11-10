@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bv6vp34r3mnl7"]
+
+[ext_resource type="Script" uid="uid://bu0hypnra0ow1" path="res://lib/npc/npc.gd" id="1_v7238"]
+[ext_resource type="SpriteFrames" uid="uid://bfrmge1q13dgb" path="res://spriteframes/archer.tres" id="2_v7238"]
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="3_hd2q5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l1xio"]
+radius = 6.0606055
+height = 36.363636
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
+radius = 36.363632
+
+[node name="NPC" type="CharacterBody2D" unique_id=1618558699]
+scale = Vector2(0.33, 0.33)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_v7238")
+sprite_frames = ExtResource("2_v7238")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
+position = Vector2(0, -39.393936)
+sprite_frames = ExtResource("2_v7238")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976924209]
+position = Vector2(-3.0303028, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_l1xio")
+
+[node name="DialogueActionable2D" type="Area2D" parent="." unique_id=673805702]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hd2q5")
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=153133365]
+shape = SubResource("CircleShape2D_buti2")
+debug_color = Color(0.7419392, 0.33586353, 0.81623834, 0.41960785)

@@ -137,6 +137,9 @@ texture = ExtResource("4_v72yb")
 
 [resource]
 physics_layer_0/collision_layer = 2
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_upm06")
 sources/1 = SubResource("TileSetAtlasSource_xcoy6")
 sources/2 = SubResource("TileSetAtlasSource_bmh75")
