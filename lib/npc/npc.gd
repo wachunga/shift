@@ -202,8 +202,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 	if dialogue_resource == null:
 		warnings.append("NPC has no dialogue resource.")
-	# missing dialogue cue just starts at the beginning	
-	#elif dialogue_key.is_empty():
-		#warnings.append("NPC has no dialogue key.")
+	elif dialogue_key.is_empty():
+		warnings.append("NPC has no dialogue key.")
 
 	return warnings

@@ -7,10 +7,8 @@
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="6_arrival"]
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="6_og3y8"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="7_ap33s"]
-[ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="8_6vxi0"]
-[ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="9_6vxi0"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_twb4d"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vxi0"]
 resource_local_to_scene = true
 size = Vector2(144, 16)
 
@@ -41,7 +39,7 @@ preserve_x = true
 
 [node name="shape" parent="Transfer north" index="0" unique_id=1205507659]
 position = Vector2(56, 8)
-shape = SubResource("RectangleShape2D_twb4d")
+shape = SubResource("RectangleShape2D_6vxi0")
 
 [node name="Markers" type="Node2D" parent="." unique_id=594619009]
 
@@ -57,13 +55,8 @@ top_level = true
 position = Vector2(19, 214)
 
 [node name="NPC" parent="." unique_id=1618558699 instance=ExtResource("7_ap33s")]
-position = Vector2(42.00001, 240)
-collision_mask = 1
-sprite_frames = ExtResource("8_6vxi0")
-starting_direction = 3
+position = Vector2(49, 216)
 movement_mode = 1
-max_wait = 2.5
-dialogue_resource = ExtResource("9_6vxi0")
-dialogue_key = "bandana"
+max_wait = 2.1
 
 [editable path="Transfer north"]

@@ -13,8 +13,9 @@ radius = 36.363632
 
 [node name="NPC" type="CharacterBody2D" unique_id=1618558699]
 scale = Vector2(0.33, 0.33)
-collision_layer = 3
-collision_mask = 3
+collision_layer = 8
+collision_mask = 11
+motion_mode = 1
 script = ExtResource("1_v7238")
 sprite_frames = ExtResource("2_v7238")
 
