@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="3_7es51"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="4_3113s"]
 [ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="5_jx1o8"]
+[ext_resource type="PackedScene" uid="uid://cbrn701jwh2fb" path="res://lib/enemy/enemy.tscn" id="6_kgo0y"]
 [ext_resource type="SpriteFrames" uid="uid://yoa4wojqd81q" path="res://spriteframes/captain.tres" id="6_sv0qn"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
 
@@ -53,6 +54,9 @@ sprite_frames = ExtResource("6_sv0qn")
 starting_direction = 2
 dialogue_resource = ExtResource("7_kgo0y")
 dialogue_key = "captain"
+
+[node name="Enemy" parent="Entities" unique_id=560717904 instance=ExtResource("6_kgo0y")]
+position = Vector2(120, 168)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1604056986]
 z_index = -5

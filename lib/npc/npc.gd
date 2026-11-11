@@ -59,8 +59,6 @@ var starting_direction: int = 0:
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-
-
 var home_position: Vector2
 var facing := Vector2.DOWN
 var walking := false
@@ -96,7 +94,6 @@ func apply_appearance() -> void:
 	if not is_node_ready():
 		return
 
-	print('applying apperance', facing)
 	sprite.stop()
 	sprite.sprite_frames = sprite_frames
 	update_animation()

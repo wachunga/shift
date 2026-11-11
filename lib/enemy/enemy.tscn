@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cbrn701jwh2fb"]
+
+[ext_resource type="Script" uid="uid://b3w0xrir5l8um" path="res://lib/enemy/enemy.gd" id="1_67x4v"]
+[ext_resource type="SpriteFrames" uid="uid://da2f1skbxur5w" path="res://spriteframes/fighter.tres" id="2_67x4v"]
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="2_vslrd"]
+[ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="3_s77cy"]
+[ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/Wander/WanderState.gd" id="4_0ly1k"]
+[ext_resource type="Script" uid="uid://ghhvcp1y1wx5" path="res://lib/state_machine/Follow/FollowState.gd" id="6_wxr5b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l1xio"]
+radius = 6.0606055
+height = 36.363636
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
+radius = 36.363632
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1618558699]
+scale = Vector2(0.33, 0.33)
+collision_layer = 8
+collision_mask = 11
+motion_mode = 1
+script = ExtResource("1_67x4v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
+position = Vector2(0, -39.393936)
+sprite_frames = ExtResource("2_67x4v")
+animation = &"walk_right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976924209]
+position = Vector2(-3.0303028, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_l1xio")
+
+[node name="DialogueActionable2D" type="Area2D" parent="." unique_id=673805702]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_vslrd")
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=153133365]
+shape = SubResource("CircleShape2D_buti2")
+debug_color = Color(0.7419392, 0.33586353, 0.81623834, 0.41960785)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1197647325 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_s77cy")
+initial_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=790265390 node_paths=PackedStringArray("character")]
+script = ExtResource("4_0ly1k")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://bwucnh8mtq42o"
+
+[node name="Follow" type="Node" parent="StateMachine" unique_id=434286523 node_paths=PackedStringArray("character")]
+script = ExtResource("6_wxr5b")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://ghhvcp1y1wx5"

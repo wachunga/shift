@@ -22,7 +22,7 @@ SceneManager="*uid://bjsfa2weff1vq"
 FileExport="*uid://b5sx7cymiic5y"
 FadeTransition="*uid://saksa6bgxqhg"
 DialogueManager="*uid://c3rodes2l3gxb"
-State="*uid://dog0v3m4sr4tk"
+GameState="*uid://dog0v3m4sr4tk"
 
 [debug]
 
