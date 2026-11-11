@@ -4,12 +4,14 @@ signal map_changed(map: Node2D)
 
 # NOTE: add new maps to the MAPS enum and map_scenes dictionary
 enum MAPS {
+	desert,
 	world,
 	camp,
 	shore,
 }
 
 const map_scenes = {
+	MAPS.desert: "res://maps/desert.tscn",
 	MAPS.world: "res://maps/world.tscn",
 	MAPS.camp: "res://maps/camp.tscn",
 	MAPS.shore: "res://maps/shore.tscn",

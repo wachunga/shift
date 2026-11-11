@@ -6,3 +6,18 @@
 ~ bandana
 You look like you could use a bandana.
 => END
+
+~ mage
+% Foi!
+% Gifoi!
+% NAFOI!
+Why isn't it working?
+=> END
+
+~ captain
+if State.met_captain:
+	Was sure I left it here somewhere...
+else:
+	Arrrr! Have ye seen my ship?
+	set State.met_captain = true
+=> END

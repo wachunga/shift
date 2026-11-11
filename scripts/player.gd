@@ -95,16 +95,18 @@ func rotate_hitboxes() -> void:
 
 func player_attack() -> void:
 	if not player_alive: return
-	
-	if Input.is_action_just_pressed("attack"):
-		action_state = ActionState.ATTACK
 
-		sprite.play("attack_" + get_facing_name())
-		attack_hitbox.begin_attack()
+	# FIXME: need an attack animation	
+	#if Input.is_action_just_pressed("attack"):
+		#action_state = ActionState.ATTACK
+#
+		#sprite.play("attack_" + get_facing_name())
+		#attack_hitbox.begin_attack()
 
 func _on_map_changed(map: Node2D) -> void:
-	print("map changed to ", map.name)
-	set_camera_bounds(map.get_camera_bounds())
+	var bounds = map.get_camera_bounds()
+	print("map changed to ", map.name, bounds)
+	#set_camera_bounds(new Rect2())
 
 func set_camera_bounds(bounds: Rect2) -> void:
 	$Camera_world.limit_left = int(bounds.position.x)
@@ -142,7 +144,7 @@ func player_movement():
 	update_movement_animation()
 
 func update_movement_animation() -> void:
-	sprite.flip_h = facing == Facing.LEFT
+	#sprite.flip_h = facing == Facing.LEFT
 
 	var prefix := "walk_" if movement_state == MovementState.WALK else "idle_"
 	var anim_name = prefix + get_facing_name()
@@ -156,8 +158,10 @@ func get_facing_name() -> String:
 			return "up"
 		Facing.DOWN:
 			return "down"
-		Facing.LEFT, Facing.RIGHT:
-			return "side"
+		Facing.LEFT:
+			return "left"
+		Facing.RIGHT:
+			return "right"
 	return "down"
 
 func death():
