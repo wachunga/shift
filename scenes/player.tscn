@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://cudlhdi1rdqv6" path="res://spriteframes/seaceress.tres" id="2_dqkch"]
 [ext_resource type="PackedScene" uid="uid://cihb0g5y4kdtb" path="res://scenes/spirit.tscn" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://bovhw7gkbmcrk" path="res://lib/battle/attack_hitbox.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="4_qlg0r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0juu"]
 radius = 5.0
@@ -45,7 +46,12 @@ drag_right_margin = 0.15
 drag_bottom_margin = 0.15
 metadata/_edit_group_ = true
 
+[node name="HealthComponent" type="Node" parent="." unique_id=1174339818]
+script = ExtResource("4_qlg0r")
+metadata/_custom_type_script = "uid://cookrcsuwplwu"
+
 [node name="health_bar" type="ProgressBar" parent="." unique_id=1932512216]
+visible = false
 modulate = Color(0.37587458, 0.86049086, 0.21092823, 0.9490196)
 offset_left = -10.0
 offset_top = 4.0

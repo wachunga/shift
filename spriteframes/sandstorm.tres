@@ -1,0 +1,130 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://mr0d3e3kjma3"]
+
+[ext_resource type="Texture2D" uid="uid://b1yvao31i5q6" path="res://art/characters/Sandstorm.png" id="1_jqhfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqhfq"]
+atlas = ExtResource("1_jqhfq")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43unu"]
+atlas = ExtResource("1_jqhfq")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_008m0"]
+atlas = ExtResource("1_jqhfq")
+region = Rect2(192, 0, 96, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqhfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43unu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_008m0")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]

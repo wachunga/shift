@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cakfjlotbh4pd" path="res://scripts/world.gd" id="1_rwgxs"]
 [ext_resource type="TileSet" uid="uid://bg0goconn7r3s" path="res://tilesets/world.tres" id="2_4wyf3"]
-[ext_resource type="PackedScene" uid="uid://8i1o51gl5qst" path="res://scenes/slime.tscn" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://8i1o51gl5qst" path="res://entities/slime.tscn" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://boxhgfni7xuph" path="res://scenes/shroom.tscn" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://cavexy6sg56iw" path="res://scenes/chest.tscn" id="7_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="7_i7141"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="8_arrival"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_op0be"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0n1be"]
 resource_local_to_scene = true
 size = Vector2(144, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3kvc"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q1kd2"]
 resource_local_to_scene = true
 size = Vector2(16, 200)
 
@@ -70,7 +70,7 @@ preserve_x = true
 
 [node name="shape" parent="Transfer south" index="0" unique_id=1205507659]
 position = Vector2(72, 8)
-shape = SubResource("RectangleShape2D_op0be")
+shape = SubResource("RectangleShape2D_0n1be")
 
 [node name="Transfer west" parent="." unique_id=2025956071 instance=ExtResource("7_i7141")]
 position = Vector2(-24, 72)
@@ -80,7 +80,7 @@ preserve_y = true
 
 [node name="shape" parent="Transfer west" index="0" unique_id=1205507659]
 position = Vector2(16, 60)
-shape = SubResource("RectangleShape2D_w3kvc")
+shape = SubResource("RectangleShape2D_q1kd2")
 
 [node name="load_game" type="TextEdit" parent="." unique_id=1339984631]
 top_level = true

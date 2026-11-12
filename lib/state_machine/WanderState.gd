@@ -8,7 +8,7 @@ var move_direction: Vector2
 var wander_time: float
 
 # need to know distance to player in order to know when to transition to Follow
-var player: CharacterBody2D
+var player: Player
 
 func randomize_wander():
 	move_direction = Vector2(randf_range(-1, 1), randf_range(-1,1)).normalized()
@@ -28,6 +28,7 @@ func physics_update(_delta: float):
 	if character:
 		character.velocity = move_direction * move_speed
 
+	if not player.health.is_alive: return
 	var direction = player.global_position - character.global_position
 	if direction.length() < 50:
 		state_machine.change_state(self, "Follow")

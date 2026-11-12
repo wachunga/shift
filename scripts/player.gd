@@ -1,10 +1,11 @@
 extends CharacterBody2D
+class_name Player
 
 const SPEED: int = 100
 
-var player_health: int = 100
-var player_alive := true
 var show_spirit := false
+
+@onready var health: HealthComponent = $HealthComponent
 
 enum ActionState {
 	FREE,
@@ -41,7 +42,11 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 	sprite.animation_finished.connect(_on_animation_finished)
+	
+	health.health_changed.connect(_on_health_changed)
+	health.died.connect(_on_died)
 
+# TODO: can we remove this now? other code should prefer get group "player"
 func player():
 	pass
 
@@ -78,7 +83,6 @@ func _physics_process(_delta: float) -> void:
 	rotate_hitboxes()
 	player_attack()
 
-	update_health()
 	death() 
 
 ## important for attacks and actionables
@@ -94,9 +98,9 @@ func rotate_hitboxes() -> void:
 			directional_stuff.rotation_degrees = 180
 
 func player_attack() -> void:
-	if not player_alive: return
+	if not health.is_alive: return
 
-	# FIXME: need an attack animation	
+	# FIXME: need a new attack animation	
 	#if Input.is_action_just_pressed("attack"):
 		#action_state = ActionState.ATTACK
 #
@@ -115,7 +119,7 @@ func set_camera_bounds(bounds: Rect2) -> void:
 	$Camera_world.limit_bottom = int(bounds.end.y)
 
 func player_movement():
-	if not player_alive: return
+	if not health.is_alive: return
 	
 	# take input
 	var input_dir := Input.get_vector(
@@ -164,38 +168,38 @@ func get_facing_name() -> String:
 			return "right"
 	return "down"
 
+
 func death():
-	if player_health <= 0 and player_alive:
-		player_alive = false
-		Global.player_alive = false
-		player_health = 0
-		sprite.play("death")
-		#print("you show_spirit!")
-		$death_timer.start()
-	elif show_spirit:
+	if show_spirit:
 		if Input.is_action_just_pressed("Yes"):
 			FileExport.load_game()
 			Global.player_alive = true
 
 func incoming_attack():
-	if not player_alive: return
+	if not health.is_alive: return
 	
 	if enemy_attack_range and enemy_attack_ready:
-		player_health -= 10
+		health.take_damage(10)
 		enemy_attack_ready = false
 		$attack_cooldown.start()
-
-func update_health():
-	$health_bar.value = player_health
-
-	if player_health >= 100:
-		$health_bar.visible = false
-	else:
-		$health_bar.visible = true
 
 # SIGNALS -----------------------------------------
 
 # TIMERS -----------------------------------------
+
+func _on_health_changed(hp: int, max_hp: int) -> void:
+	$health_bar.value = hp
+	
+	if hp >= max_hp:
+		$health_bar.visible = false
+	else:
+		$health_bar.visible = true	
+
+func _on_died() -> void:
+	Global.player_alive = false
+	sprite.play("dead")
+	#print("you show_spirit!")
+	$death_timer.start()
 
 func _on_animation_finished() -> void:
 	if action_state == ActionState.ATTACK:
@@ -207,12 +211,7 @@ func _on_attack_cooldown_timeout() -> void:
 	$attack_cooldown.stop()
 
 func _on_health_regen_timer_timeout() -> void:
-	if not player_alive: return
-	
-	if player_health < 100:
-		player_health += 15
-
-	player_health = clampi(player_health, 0, 100)
+	health.heal(15)
 
 
 func _on_death_timer_timeout() -> void:

@@ -1,6 +1,7 @@
 @tool
 extends CharacterBody2D
 
+## A reusable character that can talk and do simple things like wander.
 class_name NPC
 
 enum MovementMode {
