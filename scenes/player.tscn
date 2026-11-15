@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7s7rilp87l3v"]
 
 [ext_resource type="Script" uid="uid://db7ve05xw76jv" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="SpriteFrames" uid="uid://cudlhdi1rdqv6" path="res://spriteframes/seaceress.tres" id="2_dqkch"]
+[ext_resource type="SpriteFrames" uid="uid://dilqex3muqpa8" path="res://spriteframes/player.tres" id="2_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://cihb0g5y4kdtb" path="res://scenes/spirit.tscn" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://bovhw7gkbmcrk" path="res://lib/battle/attack_hitbox.gd" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="4_qlg0r"]
@@ -27,10 +27,10 @@ shape = SubResource("CircleShape2D_k0juu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1705380157]
 position = Vector2(0, -16)
-sprite_frames = ExtResource("2_dqkch")
-animation = &"idle_up"
+sprite_frames = ExtResource("2_qlg0r")
+animation = &"walk_right"
 autoplay = "idle_down"
-frame_progress = 0.3373664
+frame_progress = 0.5900424
 
 [node name="spirit" parent="." unique_id=439362046 instance=ExtResource("3_qhqgy")]
 visible = false
