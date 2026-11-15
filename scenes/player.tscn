@@ -28,8 +28,9 @@ shape = SubResource("CircleShape2D_k0juu")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1705380157]
 position = Vector2(0, -16)
 sprite_frames = ExtResource("2_dqkch")
-animation = &"idle_left"
+animation = &"idle_up"
 autoplay = "idle_down"
+frame_progress = 0.3373664
 
 [node name="spirit" parent="." unique_id=439362046 instance=ExtResource("3_qhqgy")]
 visible = false
