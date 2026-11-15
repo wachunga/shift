@@ -9,7 +9,7 @@
 [ext_resource type="SpriteFrames" uid="uid://yoa4wojqd81q" path="res://spriteframes/captain.tres" id="6_sv0qn"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
 [ext_resource type="SpriteFrames" uid="uid://s28m4tppfeqq" path="res://spriteframes/pirate.tres" id="8_0xxp0"]
-[ext_resource type="SpriteFrames" uid="uid://mr0d3e3kjma3" path="res://spriteframes/sandstorm.tres" id="8_3mi5w"]
+[ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="10_0xxp0"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -37,6 +37,7 @@ tile_map_data = PackedByteArray("AAADAAcAAQAFAAIAAAAFAAgAAQAEAAIAAAAJAAgAAQAFAAM
 tile_set = ExtResource("1_bhknf")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1604056986]
+visible = false
 z_index = -5
 texture_filter = 1
 scroll_scale = Vector2(0.3, 0.1)
@@ -72,9 +73,8 @@ dialogue_key = "captain"
 position = Vector2(168, 280)
 sprite_frames = ExtResource("8_0xxp0")
 
-[node name="EnemySandstorm" parent="Entities" unique_id=700062533 instance=ExtResource("6_kgo0y")]
-position = Vector2(144.00002, 136.00002)
-sprite_frames = ExtResource("8_3mi5w")
+[node name="Sandstorm" parent="Entities" unique_id=661908714 instance=ExtResource("10_0xxp0")]
+position = Vector2(136, 192)
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("3_7es51")]
 position = Vector2(26, 121)

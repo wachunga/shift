@@ -1,8 +1,7 @@
 @tool
-extends CharacterBody2D
 
 ## Simple enemy whose behaviour comes from their states (Wander, Follow, Attack, etc)
-class_name Enemy
+class_name Enemy extends CharacterBody2D
 
 ## Does the enemy chase the player?
 @export var chases: bool = false
@@ -44,13 +43,11 @@ func update_animation() -> void:
 		return
 	
 	var moving := velocity.length_squared() > 1.0
-	
 	if moving:
 		if abs(velocity.x) > abs(velocity.y):
 			facing = "right" if velocity.x > 0 else "left"
 		else:
 			facing = "down" if velocity.y > 0 else "up"
-	
 	
 	var animation_name := "idle_" + facing
 
