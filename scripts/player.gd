@@ -83,7 +83,7 @@ func _physics_process(_delta: float) -> void:
 	rotate_hitboxes()
 	player_attack()
 
-	death() 
+	#death() 
 
 ## important for attacks and actionables
 func rotate_hitboxes() -> void:
@@ -169,11 +169,11 @@ func get_facing_name() -> String:
 	return "down"
 
 
-func death():
-	if show_spirit:
-		if Input.is_action_just_pressed("Yes"):
-			FileExport.load_game()
-			Global.player_alive = true
+#func death():
+	#if show_spirit:
+		#if Input.is_action_just_pressed("Yes"):
+			#FileExport.load_game()
+			#Global.player_alive = true
 
 func incoming_attack():
 	if not health.is_alive: return
@@ -198,6 +198,7 @@ func _on_health_changed(hp: int, max_hp: int) -> void:
 func _on_died() -> void:
 	Global.player_alive = false
 	sprite.play("dead")
+	$health_bar.visible = false
 	#print("you show_spirit!")
 	$death_timer.start()
 
@@ -215,8 +216,9 @@ func _on_health_regen_timer_timeout() -> void:
 
 
 func _on_death_timer_timeout() -> void:
-	print('showing spirit')
-	$spirit.visible = true
-	$load_game.visible = true
-	
-	show_spirit = true
+	pass
+	#print('showing spirit')
+	#$spirit.visible = true
+	#$load_game.visible = true
+	#
+	#show_spirit = true
