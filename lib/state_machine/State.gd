@@ -1,5 +1,7 @@
-extends Node
-class_name State
+
+## Note: states should not know about other states!
+## they only control what is in their own state, like setting velocity
+class_name State extends Node
 
 var state_machine: StateMachine
 

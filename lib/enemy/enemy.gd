@@ -3,10 +3,6 @@
 ## Simple enemy whose behaviour comes from their states (Wander, Follow, Attack, etc)
 class_name Enemy extends CharacterBody2D
 
-## Does the enemy chase the player?
-@export var chases: bool = false
-# FIXME: how to use the above to conditionally enable the Follow state?
-
 @export_category("Appearance")
 @export var sprite_frames: SpriteFrames:
 	set(value):

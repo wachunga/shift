@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_0ly1k"]
 [ext_resource type="Script" uid="uid://ghhvcp1y1wx5" path="res://lib/state_machine/FollowState.gd" id="6_wxr5b"]
 [ext_resource type="Script" uid="uid://do75jo4osyf4f" path="res://lib/state_machine/AttackPlayerState.gd" id="7_8pyxn"]
+[ext_resource type="Script" uid="uid://dnfpq0r242g4b" path="res://lib/enemy/BasicEnemyAI.gd" id="8_rj5y4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l1xio"]
 radius = 6.0606055
@@ -41,6 +42,10 @@ metadata/_custom_type_script = "uid://cqcur1rm7433g"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=153133365]
 shape = SubResource("CircleShape2D_buti2")
 debug_color = Color(0.7419392, 0.33586353, 0.81623834, 0.41960785)
+
+[node name="BasicEnemyAI" type="Node" parent="." unique_id=370427509]
+script = ExtResource("8_rj5y4")
+metadata/_custom_type_script = "uid://dnfpq0r242g4b"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1197647325 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_s77cy")

@@ -30,13 +30,16 @@ func _physics_process(delta: float) -> void:
 	if current_state:
 		current_state.physics_update(delta)
 
-func change_state(state, new_state_name):
+func change_state(new_state_name):
 	if !active: return
-	if state != current_state:
-		return
+	#if state != current_state:
+		#return
 
 	var new_state = states.get(new_state_name.to_lower())
 	assert(new_state, "State not found: " + new_state_name)
+	
+	if new_state == current_state:
+		return
 	
 	if current_state:
 		current_state.exit()

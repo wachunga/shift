@@ -6,6 +6,7 @@ extends Area2D
 @export var damage: int = 10
 @export var damage_interval: float = 1.0
 
+var active := false
 var damage_timer: Timer
 
 func _ready() -> void:
@@ -17,10 +18,16 @@ func _ready() -> void:
 	damage_timer.one_shot = false
 	add_child(damage_timer)
 	damage_timer.timeout.connect(_on_damage_timer_timeout)
+	
+	active = true
+	
+	var player: Player = get_tree().get_first_node_in_group("player")
+	if player:
+		player.health.died.connect(func(): active = false)
 
 
 func on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("player"):
+	if not active or not body.is_in_group("player"):
 		return
 		
 	do_damage(body)
@@ -39,6 +46,8 @@ func _on_damage_timer_timeout() -> void:
 			do_damage(body)
 
 func _has_player_inside() -> bool:
+	if not active: return false
+	
 	for body in get_overlapping_bodies():
 		if body.is_in_group("player"):
 			return true
@@ -47,6 +56,8 @@ func _has_player_inside() -> bool:
 
 
 func do_damage(body: Node2D) -> void:
+	if not active: return
+	
 	var health = body.get_node_or_null("HealthComponent")
 	if health:
 		print("damage! ", damage)

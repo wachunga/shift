@@ -5,10 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="3_7es51"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="4_3113s"]
 [ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="5_jx1o8"]
-[ext_resource type="PackedScene" uid="uid://cbrn701jwh2fb" path="res://lib/enemy/enemy.tscn" id="6_kgo0y"]
 [ext_resource type="SpriteFrames" uid="uid://yoa4wojqd81q" path="res://spriteframes/captain.tres" id="6_sv0qn"]
+[ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/raider/raider.tscn" id="7_3mi5w"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
-[ext_resource type="SpriteFrames" uid="uid://s28m4tppfeqq" path="res://spriteframes/pirate.tres" id="8_0xxp0"]
 [ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="10_0xxp0"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
@@ -69,11 +68,10 @@ starting_direction = 2
 dialogue_resource = ExtResource("7_kgo0y")
 dialogue_key = "captain"
 
-[node name="EnemyRaider" parent="Entities" unique_id=560717904 instance=ExtResource("6_kgo0y")]
-position = Vector2(168, 280)
-sprite_frames = ExtResource("8_0xxp0")
+[node name="Raider" parent="Entities" unique_id=661908714 instance=ExtResource("7_3mi5w")]
+position = Vector2(56, 208)
 
-[node name="Sandstorm" parent="Entities" unique_id=661908714 instance=ExtResource("10_0xxp0")]
+[node name="Sandstorm" parent="Entities" unique_id=445135317 instance=ExtResource("10_0xxp0")]
 position = Vector2(136, 192)
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("3_7es51")]

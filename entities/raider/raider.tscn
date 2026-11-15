@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dmy0gfg3cbplh"]
+
+[ext_resource type="Script" uid="uid://dtv3qi1vyibkf" path="res://entities/raider/raider.gd" id="1_23dto"]
+[ext_resource type="SpriteFrames" uid="uid://da2f1skbxur5w" path="res://spriteframes/fighter.tres" id="2_dke34"]
+[ext_resource type="Script" uid="uid://dnfpq0r242g4b" path="res://lib/enemy/BasicEnemyAI.gd" id="3_7x7mf"]
+[ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="3_orlg0"]
+[ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_o1157"]
+[ext_resource type="Script" uid="uid://ghhvcp1y1wx5" path="res://lib/state_machine/FollowState.gd" id="5_dke34"]
+[ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="5_kvfc5"]
+[ext_resource type="Script" uid="uid://do75jo4osyf4f" path="res://lib/state_machine/AttackPlayerState.gd" id="7_7t2cc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_leohr"]
+radius = 6.666667
+height = 23.333334
+
+[sub_resource type="Animation" id="Animation_5i74r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_6ok4a"]
+resource_name = "walk"
+length = 2.0
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5i74r"]
+_data = {
+&"RESET": SubResource("Animation_5i74r"),
+&"walk": SubResource("Animation_6ok4a")
+}
+
+[node name="Raider" type="CharacterBody2D" unique_id=661908714]
+scale = Vector2(0.333, 0.333)
+collision_layer = 32
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_23dto")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1607198415]
+position = Vector2(-11.666668, -47.333336)
+scale = Vector2(1, 1.0565584)
+sprite_frames = ExtResource("2_dke34")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93319856]
+position = Vector2(-5, -11)
+shape = SubResource("CapsuleShape2D_leohr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1912136064]
+libraries/ = SubResource("AnimationLibrary_5i74r")
+autoplay = &"walk"
+speed_scale = 1.729
+
+[node name="BasicEnemyAI" type="Node" parent="." unique_id=2043415116 node_paths=PackedStringArray("state_machine", "character")]
+script = ExtResource("3_7x7mf")
+state_machine = NodePath("../StateMachine")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://dnfpq0r242g4b"
+
+[node name="StateMachine" type="Node" parent="." unique_id=710441337 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_orlg0")
+initial_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=1424919464 node_paths=PackedStringArray("character")]
+script = ExtResource("4_o1157")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://bwucnh8mtq42o"
+
+[node name="Follow" type="Node" parent="StateMachine" unique_id=223131518 node_paths=PackedStringArray("character")]
+script = ExtResource("5_dke34")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://ghhvcp1y1wx5"
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=962399319 node_paths=PackedStringArray("character")]
+script = ExtResource("7_7t2cc")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://do75jo4osyf4f"
+
+[node name="ContactHurtsComponent" type="Area2D" parent="." unique_id=1548827809]
+script = ExtResource("5_kvfc5")
+damage_interval = 0.75
+metadata/_custom_type_script = "uid://db6clctmbm5ol"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ContactHurtsComponent" unique_id=901060826]
+polygon = PackedVector2Array(-45.045044, -57.057056, -12.012012, -3.003003, -6.006006, -3.003003, 21.02102, -57.057056)
