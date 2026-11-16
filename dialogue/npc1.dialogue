@@ -11,12 +11,14 @@ You look like you could use a bandana.
 % George: Foi!
 % George: Gifoi!
 % George: NAFOI!
-George: Why isn't it working?
+George: Why isn't it working? I was sure it was going to work. But now I'm not sure and I'm confused.
 => END
 
 ~ captain
 if GameState.met_captain:
 	Was sure I left it here somewhere...
+	- Are you sure?
+	- I like your hat
 else:
 	Arrrr! Have ye seen my ship?
 	set GameState.met_captain = true
