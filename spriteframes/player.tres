@@ -135,7 +135,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dead",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 2.5,

@@ -1,0 +1,27 @@
+class_name DamageFlashComponent extends Node
+
+@export var sprite: AnimatedSprite2D
+@export var flash_duration: float = 0.1
+
+var flash_tween: Tween
+var shader_material: ShaderMaterial
+
+const DAMAGE_FLASH_SHADER = preload("res://lib/battle/DamageFlash.gdshader")
+const SHADER_PARAMETER_NAME := "flash_amount"
+
+func _ready() -> void:
+	shader_material = ShaderMaterial.new()
+	shader_material.shader = DAMAGE_FLASH_SHADER
+	sprite.material = shader_material
+
+func flash() -> void:
+	# stop anything running
+	if flash_tween and flash_tween.is_running():
+		flash_tween.kill()
+	
+	# instantly turn white
+	shader_material.set_shader_parameter(SHADER_PARAMETER_NAME, 1.0)
+	
+	# gradually fade
+	flash_tween = create_tween()
+	flash_tween.tween_property(shader_material, "shader_parameter/" + SHADER_PARAMETER_NAME, 0.0, flash_duration)

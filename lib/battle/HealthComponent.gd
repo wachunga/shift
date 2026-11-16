@@ -1,7 +1,7 @@
-class_name HealthComponent
-extends Node
+class_name HealthComponent extends Node
 
 signal health_changed(current_health: int, max_health: int)
+signal hurt(amount: int)
 signal died
 
 @export var max_health: int = 100
@@ -22,6 +22,7 @@ func take_damage(amount: int) -> void:
 	print("damage! ", amount)
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
+	hurt.emit(amount)
 
 	if not is_alive:
 		died.emit()

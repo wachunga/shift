@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmy0gfg3cbplh"]
 
 [ext_resource type="Script" uid="uid://dtv3qi1vyibkf" path="res://entities/raider/raider.gd" id="1_23dto"]
+[ext_resource type="Shader" uid="uid://cwbt5qm6lkl8l" path="res://lib/battle/DamageFlash.gdshader" id="2_7t2cc"]
 [ext_resource type="SpriteFrames" uid="uid://da2f1skbxur5w" path="res://spriteframes/fighter.tres" id="2_dke34"]
 [ext_resource type="Script" uid="uid://dnfpq0r242g4b" path="res://lib/enemy/BasicEnemyAI.gd" id="3_7x7mf"]
 [ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="3_orlg0"]
@@ -9,9 +10,13 @@
 [ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="5_kvfc5"]
 [ext_resource type="Script" uid="uid://do75jo4osyf4f" path="res://lib/state_machine/AttackPlayerState.gd" id="7_7t2cc"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_buti2"]
+shader = ExtResource("2_7t2cc")
+shader_parameter/flash_amount = 0.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_leohr"]
-radius = 6.666667
-height = 23.333334
+radius = 9.009008
+height = 36.03603
 
 [sub_resource type="Animation" id="Animation_5i74r"]
 length = 0.001
@@ -39,21 +44,26 @@ _data = {
 &"walk": SubResource("Animation_6ok4a")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7t2cc"]
+radius = 12.012012
+
 [node name="Raider" type="CharacterBody2D" unique_id=661908714]
 scale = Vector2(0.333, 0.333)
-collision_layer = 32
+collision_layer = 8
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_23dto")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1607198415]
+material = SubResource("ShaderMaterial_buti2")
 position = Vector2(-11.666668, -47.333336)
 scale = Vector2(1, 1.0565584)
 sprite_frames = ExtResource("2_dke34")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93319856]
-position = Vector2(-5, -11)
+position = Vector2(-12.012012, -9.009008)
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_leohr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1912136064]
@@ -91,5 +101,7 @@ script = ExtResource("5_kvfc5")
 damage_interval = 0.75
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ContactHurtsComponent" unique_id=901060826]
-polygon = PackedVector2Array(-45.045044, -57.057056, -12.012012, -3.003003, -6.006006, -3.003003, 21.02102, -57.057056)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=1189559610]
+position = Vector2(-12.012012, -9.009008)
+shape = SubResource("CircleShape2D_7t2cc")
+debug_color = Color(0.91934186, 0.1318962, 0.6196589, 0.41960785)

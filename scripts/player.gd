@@ -6,6 +6,7 @@ const SPEED: int = 100
 var show_spirit := false
 
 @onready var health: HealthComponent = $HealthComponent
+@onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
 
 enum ActionState {
 	FREE,
@@ -44,6 +45,7 @@ func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	
 	health.health_changed.connect(_on_health_changed)
+	health.hurt.connect(_on_hurt)
 	health.died.connect(_on_died)
 
 # TODO: can we remove this now? other code should prefer get group "player"
@@ -194,6 +196,9 @@ func _on_health_changed(hp: int, max_hp: int) -> void:
 		$health_bar.visible = false
 	else:
 		$health_bar.visible = true	
+
+func _on_hurt(_amount: int) -> void:
+	damage_flash.flash()
 
 func _on_died() -> void:
 	Global.player_alive = false

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cihb0g5y4kdtb" path="res://scenes/spirit.tscn" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://bovhw7gkbmcrk" path="res://lib/battle/attack_hitbox.gd" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="4_qlg0r"]
+[ext_resource type="Script" uid="uid://bavplkljuiy7r" path="res://lib/battle/DamageFlashComponent.gd" id="5_tuyoq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0juu"]
 radius = 5.0
@@ -20,6 +21,22 @@ radius = 7.0
 [node name="player" type="CharacterBody2D" unique_id=1107603309 groups=["player"]]
 collision_mask = 10
 script = ExtResource("1_g2els")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=741370155]
+layer = -1
+visible = false
+
+[node name="DeathBackground" type="ColorRect" parent="CanvasLayer" unique_id=1790458210]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -67.0
+offset_right = -51.0
+offset_bottom = -67.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=455047808]
 position = Vector2(0, -5)
@@ -60,6 +77,11 @@ offset_top = 4.0
 offset_right = 10.0
 offset_bottom = 8.0
 show_percentage = false
+
+[node name="DamageFlashComponent" type="Node" parent="." unique_id=207238415 node_paths=PackedStringArray("sprite")]
+script = ExtResource("5_tuyoq")
+sprite = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://bavplkljuiy7r"
 
 [node name="attack_cooldown" type="Timer" parent="." unique_id=1149963680]
 wait_time = 0.5
