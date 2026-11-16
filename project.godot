@@ -32,7 +32,7 @@ gdscript/warnings/redundant_await=2
 
 editor/translations/use_static_ids_as_translation_keys=false
 editor/translations/UPDATE_TRANSLATION_TEMPLATES_AUTOMATICALLY=false
-runtime/balloon_path="res://dialogue/ui/balloon.tscn"
+runtime/balloon_path="uid://bdd2syh2ym8pf"
 runtime/warn_about_method_property_or_signal_name_conflicts=true
 
 [display]
