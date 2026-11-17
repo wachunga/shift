@@ -17,12 +17,11 @@ position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_buti2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963061650]
-y_sort_enabled = true
-position = Vector2(0, -12)
 sprite_frames = ExtResource("1_o8yqd")
 animation = &"awake"
 autoplay = "awake"
 frame_progress = 0.34221122
+offset = Vector2(0, -12)
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1342812518]
 autostart = true

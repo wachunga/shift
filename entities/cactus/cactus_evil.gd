@@ -35,7 +35,8 @@ func shoot_batch_diagonal():
 func shoot(angle: float):
 	var instance = CACTUS_BULLET.instantiate()
 	instance.angle = angle
-	instance.spawnPos = global_position
+	# 1px above our feet so y-sort draws the bullet behind us
+	instance.spawnPos = global_position + Vector2(0, -1)
 	add_child(instance)
 
 func _on_cooldown_timeout():
