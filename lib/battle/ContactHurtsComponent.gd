@@ -54,7 +54,6 @@ func _has_player_inside() -> bool:
 	
 	return false
 
-
 func do_damage(body: Node2D) -> void:
 	if not active: return
 	

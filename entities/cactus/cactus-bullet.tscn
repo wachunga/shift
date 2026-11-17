@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfv2lu2un48as" path="res://entities/cactus/cactus_bullet.gd" id="1_xwa8k"]
 [ext_resource type="Texture2D" uid="uid://cjfjji44w1rja" path="res://art/characters/cacti.png" id="2_d7iht"]
+[ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="3_d7iht"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
 radius = 3.0
@@ -9,8 +10,10 @@ radius = 3.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_l1xio"]
 radius = 3.0
 
-[node name="CactusBullet" type="CharacterBody2D" unique_id=1877895597]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ae2lp"]
+radius = 3.0
 
+[node name="CactusBullet" type="CharacterBody2D" unique_id=1877895597]
 collision_layer = 0
 collision_mask = 0
 motion_mode = 1
@@ -34,6 +37,14 @@ shape = SubResource("CircleShape2D_l1xio")
 [node name="LifeTimer" type="Timer" parent="." unique_id=2005189135]
 wait_time = 3.0
 one_shot = true
+
+[node name="ContactHurtsComponent" type="Area2D" parent="." unique_id=1097391002]
+script = ExtResource("3_d7iht")
+metadata/_custom_type_script = "uid://db6clctmbm5ol"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=53116448]
+shape = SubResource("CircleShape2D_ae2lp")
+debug_color = Color(0.8700943, 0.3226821, 0.370876, 0.41960785)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
