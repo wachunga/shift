@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://du6p1otgucfqb"]
+
+[ext_resource type="SpriteFrames" uid="uid://cfcguinb2yey7" path="res://spriteframes/cactus-evil.tres" id="1_o8yqd"]
+[ext_resource type="Script" uid="uid://cwk4t8trbdjbf" path="res://entities/cactus/cactus_evil.gd" id="1_o54se"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
+radius = 4.013865
+
+[node name="EvilCactus" type="StaticBody2D" unique_id=152268598]
+y_sort_enabled = true
+collision_layer = 11
+collision_mask = 0
+script = ExtResource("1_o54se")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=301769138]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_buti2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963061650]
+y_sort_enabled = true
+position = Vector2(0, -12)
+sprite_frames = ExtResource("1_o8yqd")
+animation = &"awake"
+autoplay = "awake"
+frame_progress = 0.34221122
+
+[node name="ShootCooldown" type="Timer" parent="." unique_id=1342812518]
+autostart = true

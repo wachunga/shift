@@ -9,6 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/raider/raider.tscn" id="7_3mi5w"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
 [ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="10_0xxp0"]
+[ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
+[ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
+[ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
+[ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="12_bq566"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -73,6 +77,24 @@ position = Vector2(56, 208)
 
 [node name="Sandstorm" parent="Entities" unique_id=445135317 instance=ExtResource("10_0xxp0")]
 position = Vector2(136, 192)
+
+[node name="CactusNormal" parent="Entities" unique_id=145397477 instance=ExtResource("10_p5rjp")]
+position = Vector2(152, 120)
+
+[node name="CactusBaby" parent="Entities" unique_id=152268598 instance=ExtResource("10_k8hng")]
+position = Vector2(112, 128)
+
+[node name="CactusBaby2" parent="Entities" unique_id=1042387732 instance=ExtResource("10_k8hng")]
+position = Vector2(24, 152)
+
+[node name="CactusChild" parent="Entities" unique_id=155717714 instance=ExtResource("11_k8hng")]
+position = Vector2(48, 152)
+
+[node name="CactusChild2" parent="Entities" unique_id=1455853381 instance=ExtResource("11_k8hng")]
+position = Vector2(72, 144)
+
+[node name="EvilCactus" parent="Entities" unique_id=719046197 instance=ExtResource("12_bq566")]
+position = Vector2(96, 120)
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("3_7es51")]
 position = Vector2(26, 121)

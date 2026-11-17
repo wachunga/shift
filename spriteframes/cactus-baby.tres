@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://wibs3wdv0qj4"]
+
+[ext_resource type="Texture2D" uid="uid://cjfjji44w1rja" path="res://art/characters/cacti.png" id="1_iqaj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdxdy"]
+atlas = ExtResource("1_iqaj8")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8dj6"]
+atlas = ExtResource("1_iqaj8")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smqvv"]
+atlas = ExtResource("1_iqaj8")
+region = Rect2(80, 32, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_vdxdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8dj6")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_vdxdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smqvv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]

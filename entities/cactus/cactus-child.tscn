@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bigon4akgghds"]
+
+[ext_resource type="SpriteFrames" uid="uid://dk2wedrct48ft" path="res://spriteframes/cactus-child.tres" id="1_db1mm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
+radius = 3.0
+
+[node name="CactusChild" type="StaticBody2D" unique_id=152268598]
+y_sort_enabled = true
+collision_layer = 11
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=301769138]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_buti2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963061650]
+y_sort_enabled = true
+position = Vector2(0, -7)
+sprite_frames = ExtResource("1_db1mm")
+autoplay = "default"
+frame_progress = 0.8944489

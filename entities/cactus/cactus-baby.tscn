@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://h3jravvx86iu"]
+
+[ext_resource type="SpriteFrames" uid="uid://wibs3wdv0qj4" path="res://spriteframes/cactus-baby.tres" id="1_2m608"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
+radius = 2.0
+
+[node name="CactusBaby" type="StaticBody2D" unique_id=152268598]
+y_sort_enabled = true
+collision_layer = 11
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=301769138]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_buti2")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963061650]
+y_sort_enabled = true
+sprite_frames = ExtResource("1_2m608")
+autoplay = "default"
+frame_progress = 0.68119556

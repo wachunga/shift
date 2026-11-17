@@ -1,0 +1,47 @@
+extends StaticBody2D
+
+var CACTUS_BULLET = preload("res://entities/cactus/cactus-bullet.tscn")
+
+enum dir_degrees {
+	right = 90,
+	down = 180,
+	left = 270,
+	up = 0,
+	
+	ne = 45,
+	se = 90 + 45,
+	sw = 180 + 45,
+	nw = 270 + 45
+}
+
+var count = 0
+
+func _ready() -> void:
+	#	FIXME: this should happen only when awake
+	$ShootCooldown.timeout.connect(_on_cooldown_timeout)
+	
+func shoot_batch_compass():
+	shoot(dir_degrees.down)
+	shoot(dir_degrees.up)
+	shoot(dir_degrees.left)
+	shoot(dir_degrees.right)
+	
+func shoot_batch_diagonal():
+	shoot(dir_degrees.ne)
+	shoot(dir_degrees.nw)
+	shoot(dir_degrees.se)
+	shoot(dir_degrees.sw)
+	
+func shoot(angle: float):
+	var instance = CACTUS_BULLET.instantiate()
+	instance.angle = angle
+	instance.spawnPos = global_position
+	add_child(instance)
+
+func _on_cooldown_timeout():
+	count += 1
+	if count % 2 == 0:
+		shoot_batch_compass()
+	else:
+		shoot_batch_diagonal()
+	
