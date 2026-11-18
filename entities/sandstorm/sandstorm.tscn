@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="3_83nbx"]
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_yod07"]
 [ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="5_yod07"]
+[ext_resource type="Script" uid="uid://bb48maqlxvmhv" path="res://entities/sandstorm/suction_area.gd" id="6_hhood"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6ok4a"]
 particle_flag_disable_z = true
@@ -143,6 +144,9 @@ _data = {
 &"walk": SubResource("Animation_6ok4a")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
+radius = 198.1982
+
 [node name="Sandstorm" type="CharacterBody2D" unique_id=661908714]
 scale = Vector2(0.333, 0.333)
 collision_layer = 32
@@ -195,3 +199,13 @@ metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ContactHurtsComponent" unique_id=901060826]
 polygon = PackedVector2Array(-45.045044, -57.057056, -12.012012, -3.003003, -6.006006, -3.003003, 21.02102, -57.057056)
+
+[node name="SuctionArea" type="Area2D" parent="." unique_id=509635483]
+script = ExtResource("6_hhood")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SuctionArea" unique_id=1628604712]
+position = Vector2(0, -36.036034)
+shape = SubResource("CircleShape2D_buti2")
+
+[connection signal="body_entered" from="SuctionArea" to="SuctionArea" method="_on_body_entered"]
+[connection signal="body_exited" from="SuctionArea" to="SuctionArea" method="_on_body_exited"]

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bovhw7gkbmcrk" path="res://lib/battle/attack_hitbox.gd" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="4_qlg0r"]
 [ext_resource type="Script" uid="uid://bavplkljuiy7r" path="res://lib/battle/DamageFlashComponent.gd" id="5_tuyoq"]
+[ext_resource type="Script" uid="uid://bqg8cs6gmvfpb" path="res://lib/battle/ExternalMotion.gd" id="6_fjrip"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0juu"]
 radius = 5.0
@@ -80,6 +81,10 @@ show_percentage = false
 script = ExtResource("5_tuyoq")
 sprite = NodePath("../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://bavplkljuiy7r"
+
+[node name="ExternalMotion" type="Node" parent="." unique_id=1662651108]
+script = ExtResource("6_fjrip")
+metadata/_custom_type_script = "uid://bqg8cs6gmvfpb"
 
 [node name="attack_cooldown" type="Timer" parent="." unique_id=1149963680]
 wait_time = 0.5

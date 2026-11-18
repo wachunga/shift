@@ -7,6 +7,7 @@ var show_spirit := false
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
+@onready var external_motion: ExternalMotion = $ExternalMotion
 
 enum ActionState {
 	FREE,
@@ -70,14 +71,14 @@ func check_actionables():
 			actionable.action()
 			return
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# lock movement while in dialogue or when swinging
 	if Global.dialogue_in_progress or action_state == ActionState.ATTACK:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
 	
-	player_movement()
+	player_movement(delta)
 	
 	# FIXME: enemy attack logic doesn't belong here
 	incoming_attack()
@@ -120,7 +121,7 @@ func set_camera_bounds(bounds: Rect2) -> void:
 	$Camera_world.limit_right = int(bounds.end.x)
 	$Camera_world.limit_bottom = int(bounds.end.y)
 
-func player_movement():
+func player_movement(delta: float):
 	if not health.is_alive: return
 	
 	# take input
@@ -131,9 +132,18 @@ func player_movement():
 		"move_down"
 	)
 
-	# move character
-	velocity = input_dir * SPEED
+
+	if external_motion.is_knocked_back():
+		# Knockback overrides player control
+		velocity = external_motion.knockback_velocity
+	else:
+		# Normal movement + environmental forces (eg sandstorm)
+		velocity = input_dir * SPEED
+		velocity += external_motion.get_force_velocity(global_position)
+
 	move_and_slide()
+
+	external_motion.update_motion(delta)
 
 	# update states
 	if input_dir == Vector2.ZERO:
