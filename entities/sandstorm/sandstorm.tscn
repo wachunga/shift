@@ -171,10 +171,12 @@ process_material = SubResource("ParticleProcessMaterial_6ok4a")
 position = Vector2(-11.666668, -47.333336)
 scale = Vector2(1, 1.0565585)
 sprite_frames = ExtResource("2_5i74r")
-animation = &"idle_down"
-autoplay = "walk"
+animation = &"spin"
+autoplay = "spin"
+frame = 2
+frame_progress = 0.6689994
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93319856]
+[node name="UnusedCollisionShape" type="CollisionShape2D" parent="." unique_id=93319856]
 position = Vector2(-5, -11)
 shape = SubResource("CapsuleShape2D_leohr")
 
@@ -193,6 +195,8 @@ character = NodePath("../..")
 metadata/_custom_type_script = "uid://bwucnh8mtq42o"
 
 [node name="ContactHurtsComponent" type="Area2D" parent="." unique_id=1548827809]
+z_index = -1
+collision_layer = 0
 script = ExtResource("5_yod07")
 damage_interval = 0.75
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
@@ -201,6 +205,8 @@ metadata/_custom_type_script = "uid://db6clctmbm5ol"
 polygon = PackedVector2Array(-45.045044, -57.057056, -12.012012, -3.003003, -6.006006, -3.003003, 21.02102, -57.057056)
 
 [node name="SuctionArea" type="Area2D" parent="." unique_id=509635483]
+z_index = -2
+collision_layer = 0
 script = ExtResource("6_hhood")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SuctionArea" unique_id=1628604712]
