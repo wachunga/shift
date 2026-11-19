@@ -19,13 +19,9 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction
 	move_and_slide()
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	# double check we only hit players
-	if not body.is_in_group("player"):
-		return
-		
-	# note: damage happens in ContactHurts
+func _on_life_timer_timeout() -> void:
 	queue_free()
 
-func _on_life_timer_timeout() -> void:
+func _on_hit_box_component_area_entered(_area: Area2D) -> void:
+	# note: damage happens in ContactHurts
 	queue_free()
