@@ -106,7 +106,7 @@ region = Rect2(48, 0, 16, 32)
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.5,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_l2u0q")
 }, {
 "duration": 1.0,
@@ -135,7 +135,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dead",
-"speed": 8.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 2.5,

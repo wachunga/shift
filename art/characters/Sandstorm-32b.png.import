@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1yvao31i5q6"
-path="res://.godot/imported/Sandstorm.png-6e4be2684d098b408ab278c8d48c0c53.ctex"
+uid="uid://bddj3rr8m32bg"
+path="res://.godot/imported/Sandstorm-32b.png-eebda86be78b51ac39ed8893ef6948d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/characters/Sandstorm.png"
-dest_files=["res://.godot/imported/Sandstorm.png-6e4be2684d098b408ab278c8d48c0c53.ctex"]
+source_file="res://art/characters/Sandstorm-32b.png"
+dest_files=["res://.godot/imported/Sandstorm-32b.png-eebda86be78b51ac39ed8893ef6948d2.ctex"]
 
 [params]
 

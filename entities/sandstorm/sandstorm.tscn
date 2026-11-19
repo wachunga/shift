@@ -10,63 +10,41 @@
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6ok4a"]
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
+emission_box_extents = Vector3(0.333, 0.333, 0.333)
 direction = Vector3(0, -5, 0)
 spread = 46.256
-initial_velocity_min = 33.329998
-initial_velocity_max = 129.37
-gravity = Vector3(0, -2, 0)
+initial_velocity_min = 11.1
+initial_velocity_max = 43.08
+gravity = Vector3(0, -0.666, 0)
+scale_min = 0.333
+scale_max = 0.333
 color = Color(0.69803923, 0.5803922, 0.4627451, 1)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_leohr"]
-radius = 6.666667
-height = 23.333334
+radius = 2.22
+height = 7.77
 
 [sub_resource type="Animation" id="Animation_5i74r"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Pivot/AnimatedSprite2D:scale:x")
+tracks/0/path = NodePath("Pivot:skew")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1.0]
+"update": 0,
+"values": [0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Pivot:skew")
+tracks/1/path = NodePath("Pivot:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Pivot:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Pivot:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -79,63 +57,27 @@ length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = false
-tracks/0/path = NodePath("Pivot:scale:y")
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:skew")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2),
-"transitions": PackedFloat32Array(1, -2, 1),
-"update": 0,
-"values": [1.0, 1.2, 1.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = false
-tracks/1/path = NodePath("Pivot:scale:x")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.53333336, 1.5333333),
-"transitions": PackedFloat32Array(-2, -2),
-"update": 0,
-"values": [0.9, 1.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = false
-tracks/2/path = NodePath("Pivot:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.16666667, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.25656340004316625, -0.193731546971371]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Pivot:skew")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0.5, 1.4),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
 "values": [-0.16580627893946132, 0.17453292519943295]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Pivot:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0.033333335, 0.76666665, 1.4666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-5, 0), Vector2(5, 0), Vector2(1.0487221, 0)]
+"values": [Vector2(-1.665, 0), Vector2(1.665, 0), Vector2(0.349, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5i74r"]
@@ -145,10 +87,9 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
-radius = 198.1982
+radius = 66.0
 
 [node name="Sandstorm" type="CharacterBody2D" unique_id=661908714]
-scale = Vector2(0.333, 0.333)
 collision_layer = 32
 collision_mask = 0
 motion_mode = 1
@@ -158,7 +99,7 @@ script = ExtResource("1_6ok4a")
 scale = Vector2(0.99796826, 1.1606829)
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Pivot" unique_id=1142013043]
-position = Vector2(-1.4347043, 1.6752028)
+position = Vector2(-0.478, 0.558)
 scale = Vector2(1.0203, 0.83799684)
 skew = 0.030657172
 amount = 30
@@ -168,16 +109,14 @@ randomness = 0.4
 process_material = SubResource("ParticleProcessMaterial_6ok4a")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1607198415]
-position = Vector2(-11.666668, -47.333336)
+position = Vector2(-3.885, -15.762)
 scale = Vector2(1, 1.0565585)
 sprite_frames = ExtResource("2_5i74r")
-animation = &"spin"
-autoplay = "spin"
-frame = 2
-frame_progress = 0.6689994
+animation = &"spin2"
+autoplay = "spin2"
 
 [node name="UnusedCollisionShape" type="CollisionShape2D" parent="." unique_id=93319856]
-position = Vector2(-5, -11)
+position = Vector2(-1.665, -3.663)
 shape = SubResource("CapsuleShape2D_leohr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1912136064]
@@ -202,7 +141,7 @@ damage_interval = 0.75
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ContactHurtsComponent" unique_id=901060826]
-polygon = PackedVector2Array(-45.045044, -57.057056, -12.012012, -3.003003, -6.006006, -3.003003, 21.02102, -57.057056)
+polygon = PackedVector2Array(-15, -19, -4, -1, -2, -1, 7, -19)
 
 [node name="SuctionArea" type="Area2D" parent="." unique_id=509635483]
 z_index = -2
@@ -210,7 +149,7 @@ collision_layer = 0
 script = ExtResource("6_hhood")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SuctionArea" unique_id=1628604712]
-position = Vector2(0, -36.036034)
+position = Vector2(0, -12)
 shape = SubResource("CircleShape2D_buti2")
 
 [connection signal="body_entered" from="SuctionArea" to="SuctionArea" method="_on_body_entered"]
