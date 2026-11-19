@@ -17,7 +17,6 @@ enum dir_degrees {
 var count = 0
 
 func _ready() -> void:
-	#	FIXME: this should happen only when awake
 	$ShootCooldown.timeout.connect(_on_cooldown_timeout)
 
 func start_shooting() -> void:

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed := 50
+var speed := 80
 
 ## angle in degrees
 var angle: float
