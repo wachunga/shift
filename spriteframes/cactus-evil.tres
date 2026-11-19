@@ -78,16 +78,13 @@ animations = [{
 "speed": 3.0
 }, {
 "frames": [{
-"duration": 1.2,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_yxd5t")
 }, {
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_15j57")
-}, {
-"duration": 0.3,
-"texture": SubResource("AtlasTexture_yxd5t")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"shoot",
 "speed": 3.0
 }, {
@@ -103,7 +100,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"sleep",
-"speed": 2.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 2.0,
@@ -134,5 +131,5 @@ animations = [{
 }],
 "loop": 0,
 "name": &"wakeup",
-"speed": 2.0
+"speed": 5.0
 }]

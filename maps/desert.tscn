@@ -73,10 +73,10 @@ dialogue_resource = ExtResource("7_kgo0y")
 dialogue_key = "captain"
 
 [node name="Raider" parent="Entities" unique_id=661908714 instance=ExtResource("7_3mi5w")]
-position = Vector2(56, 208)
+position = Vector2(32, 288)
 
 [node name="Sandstorm" parent="Entities" unique_id=445135317 instance=ExtResource("10_0xxp0")]
-position = Vector2(136, 192)
+position = Vector2(200, 264)
 
 [node name="CactusNormal" parent="Entities" unique_id=145397477 instance=ExtResource("10_p5rjp")]
 position = Vector2(152, 120)
@@ -91,10 +91,10 @@ position = Vector2(24, 152)
 position = Vector2(48, 152)
 
 [node name="CactusChild2" parent="Entities" unique_id=1455853381 instance=ExtResource("11_k8hng")]
-position = Vector2(72, 144)
+position = Vector2(40, 208)
 
 [node name="EvilCactus" parent="Entities" unique_id=719046197 instance=ExtResource("12_bq566")]
-position = Vector2(96, 120)
+position = Vector2(144, 176)
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("3_7es51")]
 position = Vector2(26, 121)

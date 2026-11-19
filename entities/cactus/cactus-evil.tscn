@@ -2,6 +2,10 @@
 
 [ext_resource type="SpriteFrames" uid="uid://cfcguinb2yey7" path="res://spriteframes/cactus-evil.tres" id="1_o8yqd"]
 [ext_resource type="Script" uid="uid://cwk4t8trbdjbf" path="res://entities/cactus/cactus_evil.gd" id="1_o54se"]
+[ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="3_7y4gy"]
+[ext_resource type="Script" uid="uid://cfh0wghlka8ie" path="res://entities/cactus/CactusAI.gd" id="3_uv1fb"]
+[ext_resource type="Script" uid="uid://cruddi46icu8t" path="res://lib/state_machine/AsleepState.gd" id="4_aq2q1"]
+[ext_resource type="Script" uid="uid://cts17i8t2yvi2" path="res://lib/state_machine/AwakeState.gd" id="6_yjbvj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
 radius = 4.013865
@@ -18,10 +22,27 @@ shape = SubResource("CircleShape2D_buti2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963061650]
 sprite_frames = ExtResource("1_o8yqd")
-animation = &"awake"
-autoplay = "awake"
-frame_progress = 0.34221122
+animation = &"sleep"
+autoplay = "sleeping"
 offset = Vector2(0, -12)
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1342812518]
-autostart = true
+
+[node name="CactusAI" type="Node" parent="." unique_id=902889689 node_paths=PackedStringArray("state_machine", "character")]
+script = ExtResource("3_uv1fb")
+state_machine = NodePath("../StateMachine")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://cfh0wghlka8ie"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1066148039 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_7y4gy")
+initial_state = NodePath("Asleep")
+metadata/_custom_type_script = "uid://cts5gn3cu45x1"
+
+[node name="Asleep" type="Node" parent="StateMachine" unique_id=164052660]
+script = ExtResource("4_aq2q1")
+metadata/_custom_type_script = "uid://cruddi46icu8t"
+
+[node name="Awake" type="Node" parent="StateMachine" unique_id=1010009898]
+script = ExtResource("6_yjbvj")
+metadata/_custom_type_script = "uid://cts17i8t2yvi2"

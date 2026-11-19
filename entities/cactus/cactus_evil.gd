@@ -19,7 +19,14 @@ var count = 0
 func _ready() -> void:
 	#	FIXME: this should happen only when awake
 	$ShootCooldown.timeout.connect(_on_cooldown_timeout)
+
+func start_shooting() -> void:
+	count = 0
+	$ShootCooldown.start()
 	
+func stop_shooting() -> void:
+	$ShootCooldown.stop()
+
 func shoot_batch_compass():
 	shoot(dir_degrees.down)
 	shoot(dir_degrees.up)
