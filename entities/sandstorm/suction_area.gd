@@ -26,4 +26,7 @@ func get_external_velocity(pos: Vector2) -> Vector2:
 	var intensity := 1.0 - clampf(distance / detect_radius, 0.0, 1.0)
 
 	var to_center := detect_range.global_position - pos
-	return to_center.normalized() * pull_strength * intensity
+	var speed := pull_strength * intensity
+	var max_speed := to_center.length() / get_physics_process_delta_time()
+	# cap speed so player never overshoots the center (which causes jitter)
+	return to_center.normalized() * minf(speed, max_speed)
