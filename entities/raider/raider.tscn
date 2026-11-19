@@ -97,6 +97,8 @@ character = NodePath("../..")
 metadata/_custom_type_script = "uid://do75jo4osyf4f"
 
 [node name="ContactHurtsComponent" type="Area2D" parent="." unique_id=1548827809]
+collision_layer = 256
+collision_mask = 512
 script = ExtResource("5_kvfc5")
 damage_interval = 0.75
 metadata/_custom_type_script = "uid://db6clctmbm5ol"

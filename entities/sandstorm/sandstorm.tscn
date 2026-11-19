@@ -135,7 +135,8 @@ metadata/_custom_type_script = "uid://bwucnh8mtq42o"
 
 [node name="ContactHurtsComponent" type="Area2D" parent="." unique_id=1548827809]
 z_index = -1
-collision_layer = 0
+collision_layer = 256
+collision_mask = 512
 script = ExtResource("5_yod07")
 damage_interval = 0.75
 metadata/_custom_type_script = "uid://db6clctmbm5ol"

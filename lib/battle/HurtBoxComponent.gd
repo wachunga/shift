@@ -4,21 +4,23 @@ class_name HurtBoxComponent extends Area2D
 
 @export var health: HealthComponent
 
-var active := true
+var invincible: bool = false
 
-#signal damaged(amount: int)
+signal damaged(amount: int)
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 
 func _on_area_entered(area: Area2D) -> void:
-	if not active:
-		return	
-	if not area is HitBoxComponent:
+	if area is HitBoxComponent:
+		receive_hit(area.damage)
+
+## Single entry point for all incoming damage
+func receive_hit(damage: int) -> void:
+	if invincible:
 		return
-		
-	#damaged.emit(area.damage)
-	
+
+	damaged.emit(damage)
+
 	if health:
-		health.take_damage(area.damage)
-	
+		health.take_damage(damage)

@@ -34,5 +34,6 @@ func apply_knockback(direction: Vector2, strength: float) -> void:
 func is_knocked_back() -> bool:
 	return not knockback_velocity.is_zero_approx()
 
+# called by Player
 func update_motion(delta: float) -> void:
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
