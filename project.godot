@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Shift"
-run/main_scene="uid://b66snjll7phk6"
+run/main_scene="uid://dd7eof0bu5ywn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -41,7 +41,7 @@ window/size/viewport_width=320
 window/size/viewport_height=180
 window/size/window_width_override=1600
 window/size/window_height_override=900
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
