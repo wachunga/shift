@@ -19,7 +19,7 @@ script = ExtResource("1_xwa8k")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=343871790]
 texture = ExtResource("2_d7iht")
 region_enabled = true
-region_rect = Rect2(4, 37, 6, 5)
+region_rect = Rect2(3, 36, 8, 7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=364154813]
 shape = SubResource("CircleShape2D_buti2")

@@ -6,7 +6,7 @@ To connect maps together (source map to destination map) with a transfer:
 2. Set its **Arrival Id** in the Inspector (for example, `shore-east`). IDs must be unique within the map; node names do not need to match them.
 3. Save the map.
 
-Arrival points display a pink target ring and their Arrival Id above map tiles in the 2D editor, matching the transfer collision debug color. The label updates when the ID changes. These visuals are editor-only and do not appear during gameplay.
+Arrival points display a pink target ring and their Arrival Id above map tiles in the 2D editor.
 
 ## Source map:
 

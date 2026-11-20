@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
 [ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="12_bq566"]
+[ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="14_fiw1n"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -20,6 +21,10 @@ script/source = "extends BaseMap
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(810, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fiw1n"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
 
 [node name="Desert" type="Node2D" unique_id=444327619]
 y_sort_enabled = true
@@ -36,7 +41,7 @@ tile_map_data = PackedByteArray("AAABAAsAAQAEAAEAAAABAAwAAQAFAAEAAAABAA0AAQAFAAE
 tile_set = ExtResource("1_bhknf")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=618899534]
-tile_map_data = PackedByteArray("AAADAAcAAQAFAAIAAAAFAAgAAQAEAAIAAAAJAAgAAQAFAAMAAAASAA4AAQAFAAIAAAAGAAwAAQAFAAMAAAAIAAwAAQAFAAIAAAAOAAkAAQAEAAIAAAAYAAwAAQAFAAMAAAAYAA8AAQAEAAIAAAAXAAkAAQAFAAIAAAAaAAgAAQAFAAMAAAABAA8AAQAEAAIAAAA=")
+tile_map_data = PackedByteArray("AAADAAcAAQAFAAIAAAAFAAgAAQAEAAIAAAAJAAgAAQAFAAMAAAASAA4AAQAFAAIAAAAGAAwAAQAFAAMAAAAIAAwAAQAFAAIAAAAOAAkAAQAEAAIAAAAYAAwAAQAFAAMAAAAYAA8AAQAEAAIAAAAXAAkAAQAFAAIAAAAaAAgAAQAFAAMAAAABAA8AAQAEAAIAAAAQAAcAAgAPAAMAAAAQAAgAAgAPAAQAAAAQAAkAAgAPAAUAAAAQAAoAAgAPAAYAAAAQAAsAAgAPAAcAAAARAAcAAgAQAAMAAAARAAgAAgAQAAQAAAARAAkAAgAQAAUAAAARAAoAAgAQAAYAAAARAAsAAgAQAAcAAAASAAcAAgARAAMAAAASAAgAAgARAAQAAAASAAkAAgARAAUAAAASAAoAAgARAAYAAAASAAsAAgARAAcAAAATAAcAAgASAAMAAAATAAgAAgASAAQAAAATAAkAAgASAAUAAAATAAoAAgASAAYAAAATAAsAAgASAAcAAAAUAAcAAgATAAMAAAAUAAgAAgATAAQAAAAUAAkAAgATAAUAAAAUAAoAAgATAAYAAAAUAAsAAgATAAcAAAARAAwAAgAQAAgAAAARAA0AAgAQAAkAAAASAAwAAgARAAgAAAASAA0AAgARAAkAAAATAAwAAgASAAgAAAAPAAUAAgATAAgAAAAPAAYAAgATAAkAAAAPAAcAAgATAAoAAAAVAAUAAgATAAgAAAAVAAYAAgATAAkAAAAVAAcAAgATAAoAAAAVAAsAAgATAAgAAAAVAAwAAgATAAkAAAAVAA0AAgATAAoAAAAQAA0AAgASAAkAAAAPAAwAAgAPAAgAAAAUAA4AAgAPAAgAAAAKAAcAAgANAAAAAAALAAcAAgAOAAAAAAAMAAcAAgAPAAAAAAA=")
 tile_set = ExtResource("1_bhknf")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1604056986]
@@ -76,7 +81,7 @@ dialogue_key = "captain"
 position = Vector2(32, 288)
 
 [node name="Sandstorm" parent="Entities" unique_id=445135317 instance=ExtResource("10_0xxp0")]
-position = Vector2(200, 264)
+position = Vector2(136, 288)
 
 [node name="CactusNormal" parent="Entities" unique_id=145397477 instance=ExtResource("10_p5rjp")]
 position = Vector2(152, 120)
@@ -106,3 +111,14 @@ collision_layer = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries" unique_id=1459129539]
 position = Vector2(403, 93)
 shape = SubResource("RectangleShape2D_buti2")
+
+[node name="MapTransfer" parent="." unique_id=518634955 instance=ExtResource("14_fiw1n")]
+position = Vector2(296, 152)
+destination = 1
+marker = "stairs"
+
+[node name="shape" parent="MapTransfer" index="0" unique_id=1205507659]
+position = Vector2(2, -1)
+shape = SubResource("RectangleShape2D_fiw1n")
+
+[editable path="MapTransfer"]

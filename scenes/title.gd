@@ -1,13 +1,11 @@
 extends Control
 
-
 func _input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		start_game()
 
 	elif event is InputEventMouseButton and event.pressed:
 		start_game()
-
 
 func start_game():
 	FadeTransition.fade_out_in()
