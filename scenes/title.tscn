@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dd7eof0bu5ywn"]
+
+[ext_resource type="Texture2D" uid="uid://dlo35qg6kecvr" path="res://art/bgs/title.png" id="1_4ignj"]
+[ext_resource type="FontFile" uid="uid://dfpqej60t7331" path="res://art/fonts/perfect-dos-vga-437.woff" id="2_wosw1"]
+
+[node name="TitleScreen" type="Control" unique_id=633652120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1937038682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4ignj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1336112716]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 102.0
+offset_right = 251.0
+offset_bottom = 142.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave amp=15 freq=2]eliri[/wave]"
+horizontal_alignment = 1
