@@ -2,10 +2,39 @@
 
 [ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_yqt6i"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="3_s7hj8"]
+[ext_resource type="PackedScene" uid="uid://b3khe7vxk70t4" path="res://entities/spike/spike.tscn" id="4_afdmx"]
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="4_nd6su"]
+[ext_resource type="Script" uid="uid://be5c374add8vp" path="res://maps/spike_group.gd" id="5_3w72p"]
+[ext_resource type="PackedScene" uid="uid://b7wq0irfnwptu" path="res://entities/pressure_plate/pressure_plate.tscn" id="5_afdmx"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
+
+@onready var spike_group_1: Node2D = $Spikes/SpikeGroup1
+@onready var plate_group_1: Node2D = $Plates/PlateGroup1
+
+## called when any plates in PlateGroup1 are activated
+func _on_pressure_plate_1_activated(_value: bool) -> void:
+	check_spikes_1()
+	
+func check_spikes_1(): 
+	if check_plates_all_down(plate_group_1):
+		AudioManager.play_sfx(\"powerup.wav\", -24.0)
+		GameState.crypt_spikes1_down = true
+		spike_group_1.down()
+	else:
+		AudioManager.play_sfx(\"success.wav\", -24.0)
+		GameState.crypt_spikes1_down = false
+		spike_group_1.up()
+		
+		
+func check_plates_all_down(group: Node2D):
+	for plate in group.get_children():
+		plate = plate as PressurePlate
+		if not plate.on:
+			return false
+	
+	return true
 "
 
 [node name="Crypt" type="Node2D" unique_id=444327619]
@@ -37,7 +66,7 @@ tile_set = ExtResource("1_yqt6i")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=618899534]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAIAAMAAgAVAAYAAAAHAAMAAgAVAAYAAAAJAAMAAgAVAAYAAAAIAOb/AgAVAAYAAAAHAOb/AgAVAAYAAAAJAOb/AgAVAAYAAAAGAAUAAgAYAAYAAAAGAAYAAgAYAAcAAAAHAAUAAgAYAAYAAAAHAAYAAgAYAAcAAAAIAAUAAgAYAAYAAAAIAAYAAgAYAAcAAAAJAAUAAgAYAAYAAAAJAAYAAgAYAAcAAAAKAAUAAgAYAAYAAAAKAAYAAgAYAAcAAAAHAO7/AgAYAAYAAAAHAO//AgAYAAcAAAAIAO7/AgAYAAYAAAAIAO//AgAYAAcAAAAJAO7/AgAYAAYAAAAJAO//AgAYAAcAAAAIAOr/AgAXAAIAAAADAOX/AgAYAAYAAAADAOb/AgAYAAcAAAAEAOX/AgAYAAYAAAAEAOb/AgAYAAcAAAAMAOX/AgAYAAYAAAAMAOb/AgAYAAcAAAANAOX/AgAYAAYAAAANAOb/AgAYAAcAAAAAALb/AgAYAAYAAAAAALf/AgAYAAcAAAD//7b/AgAYAAYAAAD//7f/AgAYAAcAAAD+/7b/AgAYAAYAAAD+/7f/AgAYAAcAAAD9/7b/AgAYAAYAAAD9/7f/AgAYAAcAAAD8/7b/AgAYAAYAAAD8/7f/AgAYAAcAAAD7/7b/AgAYAAYAAAD7/7f/AgAYAAcAAAAHAK3/AgAYAAYAAAAHAK7/AgAYAAcAAAAIAK3/AgAYAAYAAAAIAK7/AgAYAAcAAAAJAK3/AgAYAAYAAAAJAK7/AgAYAAcAAAASALH/AgAYAAYAAAASALL/AgAYAAcAAAATALH/AgAYAAYAAAATALL/AgAYAAcAAAAUALH/AgAYAAYAAAAUALL/AgAYAAcAAAAVALH/AgAYAAYAAAAVALL/AgAYAAcAAAAWALH/AgAYAAYAAAAWALL/AgAYAAcAAAD9/6//AgAWAAYAAAD8/6//AgAWAAYAAAD+/6//AgAWAAYAAAATALv/AgAWAAYAAAAUALv/AgAWAAYAAAAVALv/AgAWAAYAAAATAKz/AgAXAAYAAAAUAKz/AgAXAAYAAAAVAKz/AgAXAAYAAAAXAMv/AgAXAAYAAAAYAMv/AgAXAAYAAAAZAMv/AgAXAAYAAAAYAM//AgAXAAIAAAD9/7v/AgAXAAIAAAD9/7P/AgAXAAIAAAAIAKX/AgAZAA4AAAAIAKb/AgAZAA8AAAAHAKb/AgAYAA8AAAAHAKX/AgAYAA4AAAAIAAwAAgAVAAIAAAD9/67/AgAWAAgAAAD9/7D/AgAWAAgAADAUALz/AgAWAAgAADAUALr/AgAWAAgAABAYAMr/AgAXAAgAAAAYAMz/AgAXAAgAACAUAK3/AgAXAAgAACAUAKv/AgAXAAgAAAAIAOX/AgAVAAgAAAAIAOf/AgAVAAgAACAIAAQAAgAVAAgAACAIAAIAAgAVAAgAAAD//woAAgAbAAoAAAARAAoAAgAbAAoAAAARAPX/AgAbAAoAAAD///X/AgAbAAoAAAACALr/AgAYAAgAAAACALv/AgAYAAgAAAACALz/AgAYAAkAAAACALL/AgAYAAgAAAACALP/AgAYAAgAAAACALT/AgAYAAkAAAAIAJL/AgAVAA4AAAAHAKT/AgAXAA4AAAAIAKT/AgAYAA0AAAAJAKX/AgAaAA0AAAAJAKb/AgAaAA8AAAAHAKf/AgAaABAAAAAIAKf/AgAXAA0AAAAGAKX/AgAXABAAAAAGAKb/AgAYABAAAAAJAKf/AgAaAA8AAAAJAKT/AgAZAA0AAAAGAKT/AgAXAA8AAAAGAKf/AgAZABAAAAAMAAQAAgAaAAsAAAAEAAQAAwAAAAAAAAARAAQAAwAAAAAAAAASAAQAAwAAAAAAAAARAPL/AwAAAAAAAAAPAPL/AwAAAAAAAAAFAPX/AwAAAAAAAAADAPX/AwAAAAAAAAD+//L/AwAAAAAAAAAAAPL/AwAAAAAAAAABAPL/AwAAAAAAAAAGAOb/AwAAAAAAAAALANn/AwAAAAAAAAAWAMv/AwAAAAAAAAAaAMv/AwAAAAAAAAAGAMT/AwAAAAAAAAAGAMn/AwAAAAAAAAALAMX/AwAAAAAAAAAMAMX/AwAAAAAAAAAEALH/AwAAAAAAAAADALH/AwAAAAAAAAAFAKD/AwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAIAAMAAgAVAAYAAAAHAAMAAgAVAAYAAAAJAAMAAgAVAAYAAAAIAOb/AgAVAAYAAAAHAOb/AgAVAAYAAAAJAOb/AgAVAAYAAAAHAO7/AgAYAAYAAAAHAO//AgAYAAcAAAAIAO7/AgAYAAYAAAAIAO//AgAYAAcAAAAJAO7/AgAYAAYAAAAJAO//AgAYAAcAAAAIAOr/AgAXAAIAAAADAOX/AgAYAAYAAAADAOb/AgAYAAcAAAAEAOX/AgAYAAYAAAAEAOb/AgAYAAcAAAAMAOX/AgAYAAYAAAAMAOb/AgAYAAcAAAANAOX/AgAYAAYAAAANAOb/AgAYAAcAAAAAALb/AgAYAAYAAAAAALf/AgAYAAcAAAD//7b/AgAYAAYAAAD//7f/AgAYAAcAAAD+/7b/AgAYAAYAAAD+/7f/AgAYAAcAAAD9/7b/AgAYAAYAAAD9/7f/AgAYAAcAAAD8/7b/AgAYAAYAAAD8/7f/AgAYAAcAAAD7/7b/AgAYAAYAAAD7/7f/AgAYAAcAAAAHAK3/AgAYAAYAAAAHAK7/AgAYAAcAAAAIAK3/AgAYAAYAAAAIAK7/AgAYAAcAAAAJAK3/AgAYAAYAAAAJAK7/AgAYAAcAAAASALH/AgAYAAYAAAASALL/AgAYAAcAAAATALH/AgAYAAYAAAATALL/AgAYAAcAAAAUALH/AgAYAAYAAAAUALL/AgAYAAcAAAAVALH/AgAYAAYAAAAVALL/AgAYAAcAAAAWALH/AgAYAAYAAAAWALL/AgAYAAcAAAD9/6//AgAWAAYAAAD8/6//AgAWAAYAAAD+/6//AgAWAAYAAAATALv/AgAWAAYAAAAUALv/AgAWAAYAAAAVALv/AgAWAAYAAAATAKz/AgAXAAYAAAAUAKz/AgAXAAYAAAAVAKz/AgAXAAYAAAAXAMv/AgAXAAYAAAAYAMv/AgAXAAYAAAAZAMv/AgAXAAYAAAAYAM//AgAXAAIAAAD9/7v/AgAXAAIAAAD9/7P/AgAXAAIAAAAIAKX/AgAZAA4AAAAIAKb/AgAZAA8AAAAHAKb/AgAYAA8AAAAHAKX/AgAYAA4AAAAIAAwAAgAVAAIAAAD9/67/AgAWAAgAAAD9/7D/AgAWAAgAADAUALz/AgAWAAgAADAUALr/AgAWAAgAABAYAMr/AgAXAAgAAAAYAMz/AgAXAAgAACAUAK3/AgAXAAgAACAUAKv/AgAXAAgAAAAIAOX/AgAVAAgAAAAIAOf/AgAVAAgAACAIAAQAAgAVAAgAACAIAAIAAgAVAAgAAAACALr/AgAYAAgAAAACALv/AgAYAAgAAAACALz/AgAYAAkAAAACALL/AgAYAAgAAAACALP/AgAYAAgAAAACALT/AgAYAAkAAAAIAJL/AgAVAA4AAAAHAKT/AgAXAA4AAAAIAKT/AgAYAA0AAAAJAKX/AgAaAA0AAAAJAKb/AgAaAA8AAAAHAKf/AgAaABAAAAAIAKf/AgAXAA0AAAAGAKX/AgAXABAAAAAGAKb/AgAYABAAAAAJAKf/AgAaAA8AAAAJAKT/AgAZAA0AAAAGAKT/AgAXAA8AAAAGAKf/AgAZABAAAAAMAAQAAgAaAAsAAAAEAAQAAwAAAAAAAAARAAQAAwAAAAAAAAASAAQAAwAAAAAAAAARAPL/AwAAAAAAAAAPAPL/AwAAAAAAAAAFAPX/AwAAAAAAAAADAPX/AwAAAAAAAAD+//L/AwAAAAAAAAAAAPL/AwAAAAAAAAABAPL/AwAAAAAAAAAGAOb/AwAAAAAAAAALANn/AwAAAAAAAAAWAMv/AwAAAAAAAAAaAMv/AwAAAAAAAAAGAMT/AwAAAAAAAAAGAMn/AwAAAAAAAAALAMX/AwAAAAAAAAAMAMX/AwAAAAAAAAAEALH/AwAAAAAAAAADALH/AwAAAAAAAAAFAKD/AwAAAAAAAAA=")
 tile_set = ExtResource("1_yqt6i")
 
 [node name="Entities" type="Node2D" parent="." unique_id=921507487]
@@ -50,4 +79,49 @@ position = Vector2(136, 199)
 arrival_id = "stairs"
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("4_nd6su")]
-position = Vector2(55, 115)
+position = Vector2(32, 128)
+
+[node name="Plates" type="Node2D" parent="." unique_id=1996157882]
+y_sort_enabled = true
+
+[node name="PlateGroup1" type="Node2D" parent="Plates" unique_id=1250258352]
+y_sort_enabled = true
+
+[node name="PressurePlate1" parent="Plates/PlateGroup1" unique_id=1144011582 instance=ExtResource("5_afdmx")]
+position = Vector2(-8, 168)
+
+[node name="PressurePlate2" parent="Plates/PlateGroup1" unique_id=1546276928 instance=ExtResource("5_afdmx")]
+position = Vector2(280, 168)
+
+[node name="PressurePlate3" parent="Plates/PlateGroup1" unique_id=2039914998 instance=ExtResource("5_afdmx")]
+position = Vector2(280, -168)
+
+[node name="PressurePlate4" parent="Plates/PlateGroup1" unique_id=1585151715 instance=ExtResource("5_afdmx")]
+position = Vector2(-8, -168)
+
+[node name="Spikes" type="Node2D" parent="." unique_id=1723263181]
+y_sort_enabled = true
+
+[node name="SpikeGroup1" type="Node2D" parent="Spikes" unique_id=1016421620]
+y_sort_enabled = true
+script = ExtResource("5_3w72p")
+
+[node name="Spike1" parent="Spikes/SpikeGroup1" unique_id=1636539726 instance=ExtResource("4_afdmx")]
+position = Vector2(104, 104)
+
+[node name="Spike2" parent="Spikes/SpikeGroup1" unique_id=681269158 instance=ExtResource("4_afdmx")]
+position = Vector2(120, 104)
+
+[node name="Spike3" parent="Spikes/SpikeGroup1" unique_id=508536776 instance=ExtResource("4_afdmx")]
+position = Vector2(136, 104)
+
+[node name="Spike4" parent="Spikes/SpikeGroup1" unique_id=1206072573 instance=ExtResource("4_afdmx")]
+position = Vector2(152, 104)
+
+[node name="Spike5" parent="Spikes/SpikeGroup1" unique_id=1883485222 instance=ExtResource("4_afdmx")]
+position = Vector2(168, 104)
+
+[connection signal="activated" from="Plates/PlateGroup1/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]
+[connection signal="activated" from="Plates/PlateGroup1/PressurePlate2" to="." method="_on_pressure_plate_1_activated"]
+[connection signal="activated" from="Plates/PlateGroup1/PressurePlate3" to="." method="_on_pressure_plate_1_activated"]
+[connection signal="activated" from="Plates/PlateGroup1/PressurePlate4" to="." method="_on_pressure_plate_1_activated"]

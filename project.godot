@@ -23,6 +23,7 @@ FileExport="*uid://b5sx7cymiic5y"
 FadeTransition="*uid://saksa6bgxqhg"
 DialogueManager="*uid://c3rodes2l3gxb"
 GameState="*uid://dog0v3m4sr4tk"
+AudioManager="*uid://bhat3qdt67i33"
 
 [debug]
 

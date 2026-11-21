@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cmqx1o3kijmy2"
+path="res://.godot/imported/crypt.dialogue-69df454bf44bea28d89b65207c12908e.tres"
+
+[deps]
+
+source_file="res://dialogue/crypt.dialogue"
+dest_files=["res://.godot/imported/crypt.dialogue-69df454bf44bea28d89b65207c12908e.tres"]
+
+[params]
+
+defaults=true
