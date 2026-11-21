@@ -8,6 +8,7 @@ var show_spirit := false
 @onready var health: HealthComponent = $HealthComponent
 @onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
 @onready var external_motion: ExternalMotion = $ExternalMotion
+@onready var camera: Camera2D = $MapCamera
 
 enum ActionState {
 	FREE,
@@ -113,13 +114,13 @@ func player_attack() -> void:
 func _on_map_changed(map: Node2D) -> void:
 	var bounds = map.get_camera_bounds()
 	print("map changed to ", map.name, bounds)
-	#set_camera_bounds(new Rect2())
+	set_camera_bounds(bounds)
 
 func set_camera_bounds(bounds: Rect2) -> void:
-	$Camera_world.limit_left = int(bounds.position.x)
-	$Camera_world.limit_top = int(bounds.position.y)
-	$Camera_world.limit_right = int(bounds.end.x)
-	$Camera_world.limit_bottom = int(bounds.end.y)
+	camera.limit_left = int(bounds.position.x)
+	camera.limit_top = int(bounds.position.y)
+	camera.limit_right = int(bounds.end.x)
+	camera.limit_bottom = int(bounds.end.y)
 
 func player_movement(delta: float):
 	if not health.is_alive: return

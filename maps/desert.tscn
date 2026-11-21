@@ -2,7 +2,6 @@
 
 [ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_bhknf"]
 [ext_resource type="Texture2D" uid="uid://cm0vham86cw8w" path="res://art/bgs/desert.png" id="2_7es51"]
-[ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="3_7es51"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="4_3113s"]
 [ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="5_jx1o8"]
 [ext_resource type="SpriteFrames" uid="uid://yoa4wojqd81q" path="res://spriteframes/captain.tres" id="6_sv0qn"]
@@ -100,9 +99,6 @@ position = Vector2(40, 208)
 
 [node name="EvilCactus" parent="Entities" unique_id=719046197 instance=ExtResource("12_bq566")]
 position = Vector2(144, 176)
-
-[node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("3_7es51")]
-position = Vector2(26, 121)
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=2079719906]
 visible = false
