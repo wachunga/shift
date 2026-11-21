@@ -6,7 +6,6 @@ var current_map: BaseMap
 
 const STARTING_POSITION_SCENE := "res://lib/starting_position/starting_position.tscn"
 
-
 # The first map is whichever one has the StartingPosition marker
 func _ready() -> void:
 	var start_map_path := find_map_with_player_start()
