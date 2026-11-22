@@ -4,8 +4,11 @@
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="3_s7hj8"]
 [ext_resource type="PackedScene" uid="uid://b3khe7vxk70t4" path="res://entities/spike/spike.tscn" id="4_afdmx"]
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="4_nd6su"]
-[ext_resource type="Script" uid="uid://be5c374add8vp" path="res://maps/spike_group.gd" id="5_3w72p"]
+[ext_resource type="Script" uid="uid://be5c374add8vp" path="res://entities/spike/spike_group.gd" id="5_3w72p"]
 [ext_resource type="PackedScene" uid="uid://b7wq0irfnwptu" path="res://entities/pressure_plate/pressure_plate.tscn" id="5_afdmx"]
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="8_re1hj"]
+[ext_resource type="Resource" uid="uid://cmqx1o3kijmy2" path="res://dialogue/crypt.dialogue" id="9_a0r8r"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="10_a0r8r"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -13,15 +16,18 @@ script/source = "extends BaseMap
 @onready var spike_group_1: Node2D = $Spikes/SpikeGroup1
 @onready var plate_group_1: Node2D = $Plates/PlateGroup1
 
+@onready var spike_group_2: Node2D = $Spikes/SpikeGroup2
+
 ## called when any plates in PlateGroup1 are activated
 func _on_pressure_plate_1_activated(_value: bool) -> void:
 	check_spikes_1()
 	
 func check_spikes_1(): 
 	if check_plates_all_down(plate_group_1):
-		AudioManager.play_sfx(\"powerup.wav\", -24.0)
-		GameState.crypt_spikes1_down = true
-		spike_group_1.down()
+		drop_spikes_success(\"crypt_spikes1_down\", spike_group_1)
+		#AudioManager.play_sfx(\"powerup.wav\", -24.0)
+		#GameState.crypt_spikes1_down = true
+		#spike_group_1.down()
 	else:
 		AudioManager.play_sfx(\"success.wav\", -24.0)
 		GameState.crypt_spikes1_down = false
@@ -35,7 +41,41 @@ func check_plates_all_down(group: Node2D):
 			return false
 	
 	return true
+
+
+func _on_pressure_plate_2_activated(_value: bool) -> void:
+	drop_spikes_success(\"crypt_spikes2_down\", spike_group_2)
+
+func drop_spikes_success(state_key: String, spike_group: Node2D):
+	AudioManager.play_sfx(\"powerup.wav\", -24.0)
+	GameState[state_key] = true
+	spike_group.call(\"down\")
+
+
+## Teleporter stuff
+
+#@onready var transfer_purple_north: RPGMapTransfer = $\"Teleports/PN/Transfer-PurpleNorth\"
+
+func teleport(key: String):
+	match key:
+		\"pn\": transfer(\"tp-purple-north\")
+		\"ps\": transfer(\"tp-purple-south\")
+		\"be\": transfer(\"tp-blue-east\")
+		\"bw\": transfer(\"tp-blue-west\")
+		\"gn\": transfer(\"tp-green-north\")
+		\"gs\": transfer(\"tp-green-south\")
+		_: push_error(\"unknown teleport: \" + key)
+
+
+func transfer(marker_key: String):
+	AudioManager.play_sfx(\"success.wav\")
+	
+	var player = get_tree().get_first_node_in_group(\"player\") as Player	
+	SceneManager.teleport_player(marker_key, player.global_position, false, false)
 "
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
+size = Vector2(50, 20)
 
 [node name="Crypt" type="Node2D" unique_id=444327619]
 y_sort_enabled = true
@@ -66,7 +106,7 @@ tile_set = ExtResource("1_yqt6i")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=618899534]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAIAAMAAgAVAAYAAAAHAAMAAgAVAAYAAAAJAAMAAgAVAAYAAAAIAOb/AgAVAAYAAAAHAOb/AgAVAAYAAAAJAOb/AgAVAAYAAAAHAO7/AgAYAAYAAAAHAO//AgAYAAcAAAAIAO7/AgAYAAYAAAAIAO//AgAYAAcAAAAJAO7/AgAYAAYAAAAJAO//AgAYAAcAAAAIAOr/AgAXAAIAAAADAOX/AgAYAAYAAAADAOb/AgAYAAcAAAAEAOX/AgAYAAYAAAAEAOb/AgAYAAcAAAAMAOX/AgAYAAYAAAAMAOb/AgAYAAcAAAANAOX/AgAYAAYAAAANAOb/AgAYAAcAAAAAALb/AgAYAAYAAAAAALf/AgAYAAcAAAD//7b/AgAYAAYAAAD//7f/AgAYAAcAAAD+/7b/AgAYAAYAAAD+/7f/AgAYAAcAAAD9/7b/AgAYAAYAAAD9/7f/AgAYAAcAAAD8/7b/AgAYAAYAAAD8/7f/AgAYAAcAAAD7/7b/AgAYAAYAAAD7/7f/AgAYAAcAAAAHAK3/AgAYAAYAAAAHAK7/AgAYAAcAAAAIAK3/AgAYAAYAAAAIAK7/AgAYAAcAAAAJAK3/AgAYAAYAAAAJAK7/AgAYAAcAAAASALH/AgAYAAYAAAASALL/AgAYAAcAAAATALH/AgAYAAYAAAATALL/AgAYAAcAAAAUALH/AgAYAAYAAAAUALL/AgAYAAcAAAAVALH/AgAYAAYAAAAVALL/AgAYAAcAAAAWALH/AgAYAAYAAAAWALL/AgAYAAcAAAD9/6//AgAWAAYAAAD8/6//AgAWAAYAAAD+/6//AgAWAAYAAAATALv/AgAWAAYAAAAUALv/AgAWAAYAAAAVALv/AgAWAAYAAAATAKz/AgAXAAYAAAAUAKz/AgAXAAYAAAAVAKz/AgAXAAYAAAAXAMv/AgAXAAYAAAAYAMv/AgAXAAYAAAAZAMv/AgAXAAYAAAAYAM//AgAXAAIAAAD9/7v/AgAXAAIAAAD9/7P/AgAXAAIAAAAIAKX/AgAZAA4AAAAIAKb/AgAZAA8AAAAHAKb/AgAYAA8AAAAHAKX/AgAYAA4AAAAIAAwAAgAVAAIAAAD9/67/AgAWAAgAAAD9/7D/AgAWAAgAADAUALz/AgAWAAgAADAUALr/AgAWAAgAABAYAMr/AgAXAAgAAAAYAMz/AgAXAAgAACAUAK3/AgAXAAgAACAUAKv/AgAXAAgAAAAIAOX/AgAVAAgAAAAIAOf/AgAVAAgAACAIAAQAAgAVAAgAACAIAAIAAgAVAAgAAAACALr/AgAYAAgAAAACALv/AgAYAAgAAAACALz/AgAYAAkAAAACALL/AgAYAAgAAAACALP/AgAYAAgAAAACALT/AgAYAAkAAAAIAJL/AgAVAA4AAAAHAKT/AgAXAA4AAAAIAKT/AgAYAA0AAAAJAKX/AgAaAA0AAAAJAKb/AgAaAA8AAAAHAKf/AgAaABAAAAAGAKX/AgAXABAAAAAGAKb/AgAYABAAAAAJAKf/AgAaAA8AAAAJAKT/AgAZAA0AAAAGAKT/AgAXAA8AAAAGAKf/AgAZABAAAAAMAAQAAgAaAAsAAAAEAAQAAwAAAAAAAAARAAQAAwAAAAAAAAASAAQAAwAAAAAAAAARAPL/AwAAAAAAAAAPAPL/AwAAAAAAAAAFAPX/AwAAAAAAAAADAPX/AwAAAAAAAAD+//L/AwAAAAAAAAAAAPL/AwAAAAAAAAABAPL/AwAAAAAAAAAGAOb/AwAAAAAAAAALANn/AwAAAAAAAAAWAMv/AwAAAAAAAAAaAMv/AwAAAAAAAAAGAMT/AwAAAAAAAAAGAMn/AwAAAAAAAAALAMX/AwAAAAAAAAAMAMX/AwAAAAAAAAAEALH/AwAAAAAAAAADALH/AwAAAAAAAAAFAKD/AwAAAAAAAAD+/wYAAgAVABAAAAD+/wcAAgAVABEAAAACAAoAAgAVABIAAAACAAsAAgAVABMAAAAOAAkAAgAVABAAAAAOAAoAAgAVABEAAAASAAcAAgAVABIAAAASAAgAAgAVABMAAAASAPf/AgAVABIAAAASAPj/AgAVABMAAAACAPX/AgAVABQAAAACAPb/AgAVABUAAAD+//f/AgAVABAAAAD+//j/AgAVABEAAAAOAPT/AgAVABAAAAAOAPX/AgAVABEAAAAaAM3/AgAVABQAAAAaAM7/AgAVABUAAAAWAND/AgAVABAAAAAWANH/AgAVABEAAAAQAL7/AgAVABIAAAAQAL//AgAVABMAAAAYAL7/AgAVABIAAAAYAL//AgAVABMAAAAWAK7/AgAVABQAAAAWAK//AgAVABUAAAAAALH/AgAVABQAAAAAALL/AgAVABUAAAD7/7H/AgAVABIAAAD7/7L/AgAVABMAAAAAALj/AgAVABQAAAAAALn/AgAVABUAAAAOAAsAAgAUABYAAAAPAAsAAgAVABYAAAARAPn/AgAUABYAAAASAPn/AgAVABYAAAABAPT/AgAUABYAAAACAPT/AgAVABYAAAAKAOj/AgAUABYAAAALAOj/AgAVABYAAAAFAOj/AgAUABYAAAAGAOj/AgAVABYAAAAMANv/AgAUABYAAAANANv/AgAVABYAAAADANv/AgAUABYAAAAEANv/AgAVABYAAAD8/77/AgAUABYAAAD9/77/AgAVABYAAAD+/77/AgAUABYAAAD//77/AgAVABYAAAASAL//AgAUABYAAAATAL//AgAVABYAAAAVAL//AgAUABYAAAAWAL//AgAVABYAAAA=")
+tile_map_data = PackedByteArray("AAAIAAMAAgAVAAYAAAAHAAMAAgAVAAYAAAAJAAMAAgAVAAYAAAAIAOb/AgAVAAYAAAAHAOb/AgAVAAYAAAAJAOb/AgAVAAYAAAAAALb/AgAYAAYAAAAAALf/AgAYAAcAAAD//7b/AgAYAAYAAAD//7f/AgAYAAcAAAD+/7b/AgAYAAYAAAD+/7f/AgAYAAcAAAD9/7b/AgAYAAYAAAD9/7f/AgAYAAcAAAD8/7b/AgAYAAYAAAD8/7f/AgAYAAcAAAD7/7b/AgAYAAYAAAD7/7f/AgAYAAcAAAAHAK3/AgAYAAYAAAAHAK7/AgAYAAcAAAAIAK3/AgAYAAYAAAAIAK7/AgAYAAcAAAAJAK3/AgAYAAYAAAAJAK7/AgAYAAcAAAASALH/AgAYAAYAAAASALL/AgAYAAcAAAATALH/AgAYAAYAAAATALL/AgAYAAcAAAAUALH/AgAYAAYAAAAUALL/AgAYAAcAAAAVALH/AgAYAAYAAAAVALL/AgAYAAcAAAAWALH/AgAYAAYAAAAWALL/AgAYAAcAAAD9/6//AgAWAAYAAAD8/6//AgAWAAYAAAD+/6//AgAWAAYAAAATALv/AgAWAAYAAAAUALv/AgAWAAYAAAAVALv/AgAWAAYAAAATAKz/AgAXAAYAAAAUAKz/AgAXAAYAAAAVAKz/AgAXAAYAAAAXAMv/AgAXAAYAAAAYAMv/AgAXAAYAAAAZAMv/AgAXAAYAAAAYAM//AgAXAAIAAAD9/7v/AgAXAAIAAAD9/7P/AgAXAAIAAAAIAKX/AgAZAA4AAAAIAKb/AgAZAA8AAAAHAKb/AgAYAA8AAAAHAKX/AgAYAA4AAAAIAAwAAgAVAAIAAAD9/67/AgAWAAgAAAD9/7D/AgAWAAgAADAUALz/AgAWAAgAADAUALr/AgAWAAgAABAYAMr/AgAXAAgAAAAYAMz/AgAXAAgAACAUAK3/AgAXAAgAACAUAKv/AgAXAAgAAAAIAOX/AgAVAAgAAAAIAOf/AgAVAAgAACAIAAQAAgAVAAgAACAIAAIAAgAVAAgAAAACALr/AgAYAAgAAAACALv/AgAYAAgAAAACALz/AgAYAAkAAAACALL/AgAYAAgAAAACALP/AgAYAAgAAAACALT/AgAYAAkAAAAIAJL/AgAVAA4AAAAHAKT/AgAXAA4AAAAIAKT/AgAYAA0AAAAJAKX/AgAaAA0AAAAJAKb/AgAaAA8AAAAHAKf/AgAaABAAAAAGAKX/AgAXABAAAAAGAKb/AgAYABAAAAAJAKf/AgAaAA8AAAAJAKT/AgAZAA0AAAAGAKT/AgAXAA8AAAAGAKf/AgAZABAAAAAMAAQAAgAaAAsAAAAEAAQAAwAAAAAAAAARAAQAAwAAAAAAAAASAAQAAwAAAAAAAAARAPL/AwAAAAAAAAAPAPL/AwAAAAAAAAAFAPX/AwAAAAAAAAADAPX/AwAAAAAAAAD+//L/AwAAAAAAAAAAAPL/AwAAAAAAAAABAPL/AwAAAAAAAAAGAOb/AwAAAAAAAAALANn/AwAAAAAAAAAWAMv/AwAAAAAAAAAaAMv/AwAAAAAAAAAGAMT/AwAAAAAAAAAGAMn/AwAAAAAAAAALAMX/AwAAAAAAAAAMAMX/AwAAAAAAAAAEALH/AwAAAAAAAAADALH/AwAAAAAAAAAFAKD/AwAAAAAAAAD+/wYAAgAVABAAAAD+/wcAAgAVABEAAAACAAoAAgAVABIAAAACAAsAAgAVABMAAAAOAAkAAgAVABAAAAAOAAoAAgAVABEAAAASAAcAAgAVABIAAAASAAgAAgAVABMAAAASAPf/AgAVABIAAAASAPj/AgAVABMAAAACAPX/AgAVABQAAAACAPb/AgAVABUAAAD+//f/AgAVABAAAAD+//j/AgAVABEAAAAOAPT/AgAVABAAAAAOAPX/AgAVABEAAAAaAM3/AgAVABQAAAAaAM7/AgAVABUAAAAWAND/AgAVABAAAAAWANH/AgAVABEAAAAQAL7/AgAVABIAAAAQAL//AgAVABMAAAAYAL7/AgAVABIAAAAYAL//AgAVABMAAAAWAK7/AgAVABQAAAAWAK//AgAVABUAAAAAALH/AgAVABQAAAAAALL/AgAVABUAAAD7/7H/AgAVABIAAAD7/7L/AgAVABMAAAAAALj/AgAVABQAAAAAALn/AgAVABUAAAAOAAsAAgAUABYAAAAPAAsAAgAVABYAAAARAPn/AgAUABYAAAASAPn/AgAVABYAAAABAPT/AgAUABYAAAACAPT/AgAVABYAAAAKAOj/AgAUABYAAAALAOj/AgAVABYAAAAFAOj/AgAUABYAAAAGAOj/AgAVABYAAAAMANv/AgAUABYAAAANANv/AgAVABYAAAADANv/AgAUABYAAAAEANv/AgAVABYAAAD8/77/AgAUABYAAAD9/77/AgAVABYAAAD+/77/AgAUABYAAAD//77/AgAVABYAAAASAL//AgAUABYAAAATAL//AgAVABYAAAAVAL//AgAUABYAAAAWAL//AgAVABYAAAA=")
 tile_set = ExtResource("1_yqt6i")
 
 [node name="Entities" type="Node2D" parent="." unique_id=921507487]
@@ -79,7 +119,7 @@ position = Vector2(136, 199)
 arrival_id = "stairs"
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("4_nd6su")]
-position = Vector2(32, 128)
+position = Vector2(80, -344)
 
 [node name="Plates" type="Node2D" parent="." unique_id=1996157882]
 y_sort_enabled = true
@@ -87,7 +127,7 @@ y_sort_enabled = true
 [node name="PlateGroup1" type="Node2D" parent="Plates" unique_id=1250258352]
 y_sort_enabled = true
 
-[node name="PressurePlate1" parent="Plates/PlateGroup1" unique_id=1144011582 instance=ExtResource("5_afdmx")]
+[node name="PressurePlate1a" parent="Plates/PlateGroup1" unique_id=1144011582 instance=ExtResource("5_afdmx")]
 position = Vector2(-8, 168)
 
 [node name="PressurePlate2" parent="Plates/PlateGroup1" unique_id=1546276928 instance=ExtResource("5_afdmx")]
@@ -98,6 +138,12 @@ position = Vector2(280, -168)
 
 [node name="PressurePlate4" parent="Plates/PlateGroup1" unique_id=1585151715 instance=ExtResource("5_afdmx")]
 position = Vector2(-8, -168)
+
+[node name="PlateGroup2" type="Node2D" parent="Plates" unique_id=1743612261]
+y_sort_enabled = true
+
+[node name="PressurePlate2a" parent="Plates/PlateGroup2" unique_id=714146779 instance=ExtResource("5_afdmx")]
+position = Vector2(136, -344)
 
 [node name="Spikes" type="Node2D" parent="." unique_id=1723263181]
 y_sort_enabled = true
@@ -121,7 +167,171 @@ position = Vector2(152, 104)
 [node name="Spike5" parent="Spikes/SpikeGroup1" unique_id=1883485222 instance=ExtResource("4_afdmx")]
 position = Vector2(168, 104)
 
-[connection signal="activated" from="Plates/PlateGroup1/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]
+[node name="SpikeGroup2" type="Node2D" parent="Spikes" unique_id=1928848114]
+y_sort_enabled = true
+position = Vector2(0, -16)
+script = ExtResource("5_3w72p")
+
+[node name="Spike" parent="Spikes/SpikeGroup2" unique_id=954982546 instance=ExtResource("4_afdmx")]
+position = Vector2(120, -248)
+
+[node name="Spike2" parent="Spikes/SpikeGroup2" unique_id=1353088527 instance=ExtResource("4_afdmx")]
+position = Vector2(136, -248)
+
+[node name="Spike3" parent="Spikes/SpikeGroup2" unique_id=896602939 instance=ExtResource("4_afdmx")]
+position = Vector2(152, -248)
+
+[node name="Spike4" parent="Spikes/SpikeGroup2" unique_id=1675605710 instance=ExtResource("4_afdmx")]
+position = Vector2(72, -389)
+
+[node name="Spike5" parent="Spikes/SpikeGroup2" unique_id=218478843 instance=ExtResource("4_afdmx")]
+position = Vector2(56, -389)
+
+[node name="Spike6" parent="Spikes/SpikeGroup2" unique_id=1438168567 instance=ExtResource("4_afdmx")]
+position = Vector2(200, -389)
+
+[node name="Spike7" parent="Spikes/SpikeGroup2" unique_id=825779338 instance=ExtResource("4_afdmx")]
+position = Vector2(216, -389)
+
+[node name="Markers" type="Node2D" parent="." unique_id=1052311306]
+
+[node name="tp-purple-south" parent="Markers" unique_id=371804597 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(136, 85)
+arrival_id = "tp-purple-south"
+
+[node name="tp-purple-north" parent="Markers" unique_id=1673308045 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(136, -367)
+arrival_id = "tp-purple-north"
+
+[node name="tp-blue-east" parent="Markers" unique_id=665582503 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(328, -1062)
+arrival_id = "tp-blue-east"
+
+[node name="tp-blue-west" parent="Markers" unique_id=2100281489 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(-40, -1254)
+arrival_id = "tp-blue-west"
+
+[node name="tp-green-north" parent="Markers" unique_id=380627208 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(328, -1298)
+arrival_id = "tp-green-north"
+
+[node name="tp-green-south" parent="Markers" unique_id=349422728 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(392, -806)
+arrival_id = "tp-green-south"
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=2096966907 node_paths=PackedStringArray("target")]
+script = ExtResource("10_a0r8r")
+alias = "crypt"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="Teleports" type="Node" parent="." unique_id=518521603]
+
+[node name="PN" type="Node2D" parent="Teleports" unique_id=1714306232]
+
+[node name="Dialogue" type="Area2D" parent="Teleports/PN" unique_id=385472154]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("8_re1hj")
+dialogue_resource = ExtResource("9_a0r8r")
+dialogue_cue = "teleport_pn"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleports/PN/Dialogue" unique_id=1945252015]
+position = Vector2(135, -392)
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="BE" type="Node2D" parent="Teleports" unique_id=1950744918]
+position = Vector2(192, -688)
+
+[node name="Dialogue" type="Area2D" parent="Teleports/BE" unique_id=1038352085]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("8_re1hj")
+dialogue_resource = ExtResource("9_a0r8r")
+dialogue_cue = "teleport_be"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleports/BE/Dialogue" unique_id=97622016]
+position = Vector2(135, -392)
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="GS" type="Node2D" parent="Teleports" unique_id=2079696001]
+position = Vector2(256, -432)
+
+[node name="Dialogue" type="Area2D" parent="Teleports/GS" unique_id=871393233]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("8_re1hj")
+dialogue_resource = ExtResource("9_a0r8r")
+dialogue_cue = "teleport_gs"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleports/GS/Dialogue" unique_id=710019488]
+position = Vector2(135, -392)
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="GN" type="Node2D" parent="Teleports" unique_id=1830424106]
+position = Vector2(193, -928)
+
+[node name="Dialogue" type="Area2D" parent="Teleports/GN" unique_id=268830833]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("8_re1hj")
+dialogue_resource = ExtResource("9_a0r8r")
+dialogue_cue = "teleport_gn"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleports/GN/Dialogue" unique_id=1971839528]
+position = Vector2(135, -392)
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="BW" type="Node2D" parent="Teleports" unique_id=1962613058]
+position = Vector2(192, -688)
+
+[node name="Dialogue" type="Area2D" parent="Teleports/BW" unique_id=1026681902]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("8_re1hj")
+dialogue_resource = ExtResource("9_a0r8r")
+dialogue_cue = "teleport_bw"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleports/BW/Dialogue" unique_id=1510716445]
+position = Vector2(-232, -586)
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="PS" type="Node2D" parent="Teleports" unique_id=1566832463]
+position = Vector2(0, 462)
+
+[node name="Dialogue" type="Area2D" parent="Teleports/PS" unique_id=970293427]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("8_re1hj")
+dialogue_resource = ExtResource("9_a0r8r")
+dialogue_cue = "teleport_ps"
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleports/PS/Dialogue" unique_id=840993865]
+position = Vector2(135, -392)
+shape = SubResource("RectangleShape2D_buti2")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1883620079]
+
+[connection signal="activated" from="Plates/PlateGroup1/PressurePlate1a" to="." method="_on_pressure_plate_1_activated"]
 [connection signal="activated" from="Plates/PlateGroup1/PressurePlate2" to="." method="_on_pressure_plate_1_activated"]
 [connection signal="activated" from="Plates/PlateGroup1/PressurePlate3" to="." method="_on_pressure_plate_1_activated"]
 [connection signal="activated" from="Plates/PlateGroup1/PressurePlate4" to="." method="_on_pressure_plate_1_activated"]
+[connection signal="activated" from="Plates/PlateGroup2/PressurePlate2a" to="." method="_on_pressure_plate_2_activated"]

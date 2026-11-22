@@ -152,7 +152,8 @@ script = ExtResource("1_i4twe")
 position = Vector2(0, -11)
 sprite_frames = SubResource("SpriteFrames_buti2")
 animation = &"h_extend"
-autoplay = "h_extend"
+frame = 3
+frame_progress = 1.0
 
 [node name="DialogueActionable2D" type="Area2D" parent="." unique_id=990118049]
 collision_layer = 16

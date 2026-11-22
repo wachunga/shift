@@ -16,8 +16,9 @@ signal activated(value: bool)
 func apply_appearance() -> void:
 	sprite.play("down" if on else "up")
 		
+## we decided to make pressure plates "one shot" - they can't be turned off
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		on = !on
+	if body.is_in_group("player") and on == false:
+		on = true
 		apply_appearance()
 		activated.emit(on)

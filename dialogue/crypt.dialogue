@@ -4,3 +4,54 @@ if GameState.crypt_spikes1_down:
 else:
 	No way I'm squeezing through there. So sharp!
 => END
+
+
+~ teleport_ps
+Looks shiny. Should I touch it?
+- Yes
+	$> crypt.teleport("pn")
+	=> END
+- No way!
+=> END
+
+~ teleport_pn
+Go again?
+- Yes
+	$> crypt.teleport("ps")
+	=> END
+- No
+=> END
+
+
+~ teleport_be
+Looks familiar. Shall I?
+- Yes
+	$> crypt.teleport("bw")
+	=> END
+- No way!
+=> END
+
+~ teleport_bw
+I'm getting dizzy...
+- Let's go
+	$> crypt.teleport("be")
+	=> END
+- No thanks
+=> END
+
+
+~ teleport_gs
+Getting the hang of this!
+- Yes
+	$> crypt.teleport("gn")
+	=> END
+- Maybe later
+=> END
+
+~ teleport_gn
+Here we go.
+- Fine
+	$> crypt.teleport("gs")
+	=> END
+- ...
+=> END

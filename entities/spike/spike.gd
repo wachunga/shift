@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite
@@ -7,24 +8,46 @@ enum Direction {
 	HORIZONTAL,
 	VERTICAL
 }
+enum SpikeState {
+	UP,
+	DOWN
+}
 
-@export var direction: Direction = Direction.HORIZONTAL
+@export var direction: Direction = Direction.HORIZONTAL:
+	set(value):
+		direction = value
+		apply_appearance()
+	
+@export var state: SpikeState = SpikeState.UP:
+	set(value):
+		state = value
+		apply_appearance()
+
+func _enter_tree():
+	if Engine.is_editor_hint():
+		apply_appearance()
 
 func _ready() -> void:
-	update_sprite("extend")
-	player_collision.disabled = false
+	apply_appearance()
+	
+	if not Engine.is_editor_hint():
+		player_collision.disabled = state == SpikeState.DOWN
 
 func down():
-	update_sprite("retract")
+	state = SpikeState.DOWN
 	player_collision.set_deferred("disabled", true)
 	
 func up():
-	update_sprite("extend")
+	state = SpikeState.UP
 	player_collision.set_deferred("disabled", false)	
 
-func update_sprite(state: String) -> void:
-	var prefix = "h_" if direction == Direction.HORIZONTAL else "v_"
-	var new_animation = prefix + state
+func apply_appearance() -> void:
+	if not is_node_ready():
+		return
 	
-	if not sprite.animation == new_animation:
+	var prefix = "h_" if direction == Direction.HORIZONTAL else "v_"
+	var suffix = "extend" if state == SpikeState.UP else "retract"
+	var new_animation = prefix + suffix
+	
+	if sprite.animation != new_animation:
 		sprite.play(new_animation)

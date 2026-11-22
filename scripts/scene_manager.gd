@@ -21,6 +21,8 @@ var pending_arrival_marker := ""
 var pending_preserve_x := false
 var pending_preserve_y := false
 
+var current_map_id: MAPS
+var current_map: BaseMap
 
 func change_map(
 	map: MAPS,
@@ -44,10 +46,28 @@ func change_map(
 	await FadeTransition.on_fade_out_complete
 	
 	map_host.load_map(scene_to_load)
+	
+func teleport_player(
+	arrival_marker: String,
+	player_position: Vector2,
+	preserve_x: bool,
+	preserve_y: bool,
+) -> void:
+	assert(current_map, "A map must be loaded before teleporting")
+
+	FadeTransition.fade_out_in()
+	await FadeTransition.on_fade_out_complete
+
+	position_player(current_map, arrival_marker, player_position, preserve_x, preserve_y)
 
 # maps call this when they're ready
 # this announces the transition to other things like player
 func map_loaded(map: BaseMap) -> void:
+	var map_id: Variant = map_scenes.find_key(map.scene_file_path)
+	assert(map_id != null, "Map '%s' must be registered in map_scenes" % map.scene_file_path)
+	current_map_id = map_id
+	current_map = map
+
 	if pending_arrival_marker:
 		position_player(
 			map,

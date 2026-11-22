@@ -26,6 +26,8 @@ const ArrivalPoint = preload("res://lib/map_transfer/map_arrival.gd")
 ## Should the player arrive at the same Y coord as they left?
 @export var preserve_y := false
 
+@export var sound: String = ""
+
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "marker":
 		var arrival_ids := _get_arrival_ids()
@@ -109,10 +111,17 @@ func _on_body_entered(body: Node2D) -> void:
 func _transfer_player(player_position: Vector2) -> void:
 	if not is_inside_tree():
 		return
-	SceneManager.change_map(
-		destination,
-		marker,
-		player_position,
-		preserve_x,
-		preserve_y,
-	)
+	
+	if sound != "":
+		AudioManager.play_sfx(sound)
+		
+	if SceneManager.current_map_id == destination:
+		SceneManager.teleport_player(marker, player_position, preserve_x, preserve_y)
+	else:
+		SceneManager.change_map(
+			destination,
+			marker,
+			player_position,
+			preserve_x,
+			preserve_y,
+		)
