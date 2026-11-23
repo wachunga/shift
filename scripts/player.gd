@@ -62,21 +62,22 @@ func _on_dialogue_started(_resource):
 func _on_dialogue_ended(_resource):
 	Global.dialogue_in_progress = false
 
-func _unhandled_input(_event: InputEvent) -> void:
-	check_actionables()
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		check_actionables()
 
 func check_actionables():
-	if Input.is_action_just_pressed("interact"):
-		print('pressing interact')
-		var actionables = actionable_finder.get_overlapping_areas() + actionable_finder.get_overlapping_bodies()
-		for actionable in actionables:
-			if actionable.has_method("action"):
-				actionable.action()
-				return
-		#if actionables.size() > 0:
-			#var actionable = actionables.get(0)
-			#actionable.action()
-			#return
+	print('pressing interact')
+	var actionables = actionable_finder.get_overlapping_areas() + actionable_finder.get_overlapping_bodies()
+	for actionable in actionables:
+		if actionable.has_method("action"):
+			actionable.action()
+			return
+	#if actionables.size() > 0:
+		#var actionable = actionables.get(0)
+		#actionable.action()
+		#return
 
 func _physics_process(delta: float) -> void:
 	# lock movement while in dialogue or when swinging

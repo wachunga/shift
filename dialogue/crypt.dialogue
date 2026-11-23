@@ -1,6 +1,6 @@
 ~ spikes
-if GameState.crypt_spikes1_down:
-	Phew, not bad!
+if is_down():
+	Spikes can't stop me.
 else:
 	No way I'm squeezing through there. So sharp!
 => END

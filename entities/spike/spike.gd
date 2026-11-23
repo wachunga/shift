@@ -33,6 +33,10 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		player_collision.disabled = state == SpikeState.DOWN
 
+## Called from crypt.dialogue
+func is_down() -> bool:
+	return state == SpikeState.DOWN
+
 func down():
 	state = SpikeState.DOWN
 	player_collision.set_deferred("disabled", true)
