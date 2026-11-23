@@ -1,4 +1,6 @@
 ~ diesel
 % Diesel: Roll initiative!
 % Diesel: I am unstoppable!
+Diesel: Ok, I give up.
+$> crypt.open_door("boss_north")
 => END
