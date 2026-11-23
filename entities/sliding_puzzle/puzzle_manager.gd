@@ -79,20 +79,15 @@ func try_push(position_id: int) -> void:
 	if is_solved: return
 	
 	var direction := get_player_direction()
-	print('we are pushing piece, dir', position_id, direction)
-	
 	var cell := Vector2i(
 		position_id % GRID_SIZE,
 		position_id / GRID_SIZE
 	)
-	print('cell is', cell)
 	
 	# Find the empty cell in the push direction
 	var empty_cell := cell + direction
-	print('check empty start ', empty_cell)
 
 	while is_inside_grid(empty_cell):
-		print('checking empty ', empty_cell)
 		var target_index := cell_to_index(empty_cell)
 
 		if grid[target_index] == EMPTY:
@@ -127,7 +122,6 @@ func try_push(position_id: int) -> void:
 		move_cell = previous_cell
 	
 	AudioManager.play_sfx("success.wav")
-	#print_grid()
 	
 	# Animate all pieces to their new positions
 	is_moving = true
@@ -188,7 +182,8 @@ func puzzle_solved():
 		piece.glow()
 		AudioManager.play_sfx("fail.wav")
 		await get_tree().create_timer(0.5).timeout
-		
+	
+	CameraShake.shake(2.5)
 	puzzle_completed.emit()
 
 func print_grid():

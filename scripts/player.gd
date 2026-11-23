@@ -41,6 +41,7 @@ var enemy_attack_ready = true
 
 func _ready() -> void:
 	SceneManager.map_changed.connect(_on_map_changed)
+	CameraShake.register_camera(camera)
 
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
