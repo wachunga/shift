@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bwje4a043qwls"]
+
+[ext_resource type="Script" uid="uid://dt1l1d8h6j8d0" path="res://entities/sliding_puzzle/sliding_puzzle.gd" id="1_uiafr"]
+[ext_resource type="Script" uid="uid://d4ba767dy2xgp" path="res://entities/sliding_puzzle/puzzle_manager.gd" id="2_vwxtb"]
+[ext_resource type="PackedScene" uid="uid://bposwjevxtkxa" path="res://entities/sliding_puzzle/puzzle_piece.tscn" id="3_w5816"]
+
+[node name="SlidingPuzzle" type="Node2D" unique_id=1788780136]
+script = ExtResource("1_uiafr")
+
+[node name="PuzzleManager" type="Node" parent="." unique_id=151966287]
+script = ExtResource("2_vwxtb")
+piece_scene = ExtResource("3_w5816")
+
+[node name="Pieces" type="Node2D" parent="." unique_id=634651838]
+
+[connection signal="puzzle_completed" from="PuzzleManager" to="." method="_on_puzzle_manager_puzzle_completed"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bposwjevxtkxa"]
+
+[ext_resource type="Script" uid="uid://bengbyl24mb55" path="res://entities/sliding_puzzle/puzzle_piece.gd" id="1_2pd8l"]
+[ext_resource type="Texture2D" uid="uid://cmoddjhmb6um4" path="res://art/objects/puzzle-pieces.png" id="2_tpdlo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpdlo"]
+
+[node name="PuzzlePiece" type="StaticBody2D" unique_id=251941285]
+collision_layer = 18
+collision_mask = 0
+script = ExtResource("1_2pd8l")
+piece_id = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=978625258]
+texture = ExtResource("2_tpdlo")
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1043194876]
+shape = SubResource("RectangleShape2D_tpdlo")

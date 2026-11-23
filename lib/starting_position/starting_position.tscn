@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://2e8nga8tromi"]
 
 [ext_resource type="Script" uid="uid://chmy8b36qcqdu" path="res://lib/starting_position/starting_position.gd" id="1_xa7ar"]
+[ext_resource type="Texture2D" uid="uid://vjg81dvbkjlw" path="res://art/characters/PlayerSprite.png" id="2_y73gm"]
 
 [node name="StartingPosition" type="Marker2D" unique_id=1387291900]
 script = ExtResource("1_xa7ar")
+
+[node name="EditorPreviewSprite" type="Sprite2D" parent="." unique_id=856988675]
+modulate = Color(1, 1, 1, 0.5764706)
+texture = ExtResource("2_y73gm")
+offset = Vector2(0, -14)
+region_enabled = true
+region_rect = Rect2(17, 34, 13, 29)

@@ -67,11 +67,15 @@ func _unhandled_input(_event: InputEvent) -> void:
 func check_actionables():
 	if Input.is_action_just_pressed("interact"):
 		print('pressing interact')
-		var actionables = actionable_finder.get_overlapping_areas()
-		if actionables.size() > 0:
-			var actionable = actionables.get(0)
-			actionable.action()
-			return
+		var actionables = actionable_finder.get_overlapping_areas() + actionable_finder.get_overlapping_bodies()
+		for actionable in actionables:
+			if actionable.has_method("action"):
+				actionable.action()
+				return
+		#if actionables.size() > 0:
+			#var actionable = actionables.get(0)
+			#actionable.action()
+			#return
 
 func _physics_process(delta: float) -> void:
 	# lock movement while in dialogue or when swinging
