@@ -9,6 +9,7 @@ var show_spirit := false
 @onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
 @onready var external_motion: ExternalMotion = $ExternalMotion
 @onready var camera: Camera2D = $MapCamera
+#@onready var dissolve_component: DissolveComponent = $DissolveComponent
 
 enum ActionState {
 	FREE,
@@ -238,3 +239,8 @@ func _on_death_timer_timeout() -> void:
 	#$load_game.visible = true
 	#
 	#show_spirit = true
+
+## like when teleporting
+func dissolve() -> void:
+	pass
+	#dissolve_component.run()

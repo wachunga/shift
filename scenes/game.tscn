@@ -7,3 +7,4 @@
 script = ExtResource("1_game")
 
 [node name="Player" parent="." unique_id=299526748 instance=ExtResource("2_player")]
+z_index = 1
