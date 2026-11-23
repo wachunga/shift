@@ -2,7 +2,7 @@
 if is_down():
 	Spikes can't stop me.
 else:
-	No way I'm squeezing through there. So sharp!
+	No way I'm squeezing through there.
 => END
 
 
@@ -24,7 +24,7 @@ Go again?
 
 
 ~ teleport_be
-Looks familiar. Shall I?
+Shall I?
 - Yes
 	$> crypt.teleport("bw")
 	=> END
@@ -32,7 +32,7 @@ Looks familiar. Shall I?
 => END
 
 ~ teleport_bw
-I'm getting dizzy...
+I could get used to this.
 - Let's go
 	$> crypt.teleport("be")
 	=> END

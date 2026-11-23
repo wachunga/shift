@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://du0whb37uvfxa"]
+
+[ext_resource type="Script" uid="uid://biqq5trxe8uow" path="res://entities/teleporter/teleporter.gd" id="1_hyoed"]
+[ext_resource type="Texture2D" uid="uid://4mdfqg4hdjwk" path="res://art/objects/tp-purple.png" id="2_hyoed"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqlhw"]
+atlas = ExtResource("2_hyoed")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_476rn"]
+atlas = ExtResource("2_hyoed")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auu0v"]
+atlas = ExtResource("2_hyoed")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_buti2"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_sqlhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_476rn")
+}],
+"loop": 1,
+"name": &"p-glow",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auu0v")
+}],
+"loop": 0,
+"name": &"p-idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
+size = Vector2(64, 64)
+
+[node name="Teleporter" type="Node2D" unique_id=9760975]
+script = ExtResource("1_hyoed")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=712354756]
+sprite_frames = SubResource("SpriteFrames_buti2")
+animation = &"p-glow"
+autoplay = "p-idle"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=441733801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1459485252]
+shape = SubResource("RectangleShape2D_buti2")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

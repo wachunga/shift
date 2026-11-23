@@ -53,5 +53,8 @@ func apply_appearance() -> void:
 	var suffix = "extend" if state == SpikeState.UP else "retract"
 	var new_animation = prefix + suffix
 	
+	# Retracted spikes are flush with the floor, so draw them beneath anything walking over them
+	sprite.z_index = -1 if state == SpikeState.DOWN else 0
+
 	if sprite.animation != new_animation:
 		sprite.play(new_animation)

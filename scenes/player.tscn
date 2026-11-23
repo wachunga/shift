@@ -25,6 +25,7 @@ radius = 8.0
 radius = 7.0
 
 [node name="player" type="CharacterBody2D" unique_id=1107603309 groups=["player"]]
+y_sort_enabled = true
 collision_mask = 10
 script = ExtResource("1_g2els")
 
