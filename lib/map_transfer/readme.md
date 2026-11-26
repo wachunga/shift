@@ -14,4 +14,5 @@ Arrival points display a pink target ring and their Arrival Id above map tiles i
 4. Select the **Destination** map in the Inspector, then choose its arrival point from the **Marker** dropdown. Choices come from the saved destination scene, so save new arrival points before configuring the transfer.
 5. Enable **Preserve X** or **Preserve Y** for coordinates that should remain unchanged during transfer.
 
-If a selected arrival is renamed or removed, its saved ID remains visible and the transfer displays a configuration warning. Select a valid arrival rather than retyping the ID. After editing arrivals in another scene, reselect the transfer to refresh its Inspector.
+If a selected arrival is renamed or removed, its saved ID remains visible and the transfer displays a configuration warning. Select a valid arrival rather than retyping the ID. 
+After editing arrivals in another scene, reselect the transfer to refresh its Inspector.

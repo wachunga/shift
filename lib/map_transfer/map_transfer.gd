@@ -3,7 +3,7 @@
 class_name RPGMapTransfer
 extends Area2D
 
-const ArrivalPoint = preload("res://lib/map_transfer/map_arrival.gd")
+const MapArrival = preload("res://lib/map_transfer/map_arrival.gd")
 
 ## The map the player should be transferred to.
 @export var destination: SceneManager.MAPS:
@@ -62,7 +62,7 @@ func _collect_arrival_ids(state: SceneState, arrival_ids: PackedStringArray, roo
 		var instance := state.get_node_instance(node_index)
 		if instance:
 			_collect_arrival_ids(instance.get_state(), arrival_ids, arrival_id)
-		elif node_script == ArrivalPoint and arrival_id is String:
+		elif node_script == MapArrival and arrival_id is String:
 			if not arrival_id.is_empty() and not arrival_ids.has(arrival_id):
 				arrival_ids.append(arrival_id)
 

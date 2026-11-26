@@ -1,7 +1,7 @@
 class_name BaseMap
 extends Node2D
 
-const ArrivalPoint = preload("res://lib/map_transfer/map_arrival.gd")
+const MapArrival = preload("res://lib/map_transfer/map_arrival.gd")
 
 # TileMapLayer named "base" is used to determine camera limits
 @onready var tile_map: TileMapLayer = $base
@@ -12,7 +12,7 @@ func _ready() -> void:
 func get_arrival_marker_position(marker_name: String) -> Vector2:
 	if marker_name:
 		for node in find_children("*", "Marker2D", true, false):
-			if node is ArrivalPoint and node.arrival_id == marker_name:
+			if node is MapArrival and node.arrival_id == marker_name:
 				return node.global_position
 		assert(
 			false,

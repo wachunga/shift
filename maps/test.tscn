@@ -1,0 +1,116 @@
+[gd_scene format=4 uid="uid://xbr0kvqg8cxn"]
+
+[ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_cncnj"]
+[ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="2_b6wm1"]
+[ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="2_cncnj"]
+[ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="3_rxjhf"]
+[ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="4_brsxd"]
+[ext_resource type="SpriteFrames" uid="uid://yoa4wojqd81q" path="res://spriteframes/captain.tres" id="4_hxeyo"]
+[ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="5_4vmtp"]
+[ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/raider/raider.tscn" id="6_3w228"]
+[ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="7_q0wla"]
+[ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="8_gtqww"]
+[ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="9_78iws"]
+[ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="10_l4h3m"]
+
+[sub_resource type="GDScript" id="GDScript_og3y8"]
+script/source = "extends BaseMap
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xepax"]
+resource_local_to_scene = true
+size = Vector2(20, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjhf"]
+resource_local_to_scene = true
+size = Vector2(24, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxeyo"]
+resource_local_to_scene = true
+size = Vector2(32, 32)
+
+[node name="TestMap" type="Node2D" unique_id=444327619]
+y_sort_enabled = true
+script = SubResource("GDScript_og3y8")
+
+[node name="base" type="TileMapLayer" parent="." unique_id=1178275691]
+z_index = -2
+tile_map_data = PackedByteArray("AAD+//7/BAAAAAYAAAD+////BAABAAYAAAD+/wAABAABAAYAAAD+/wEABAAAAAYAAAD+/wIABAAAAAcAAAD///7/BAABAAcAAAD/////BAAAAAcAAAD//wAABAAAAAYAAAD//wEABAABAAcAAAD//wIABAAAAAYAAAAAAP7/BAABAAcAAAAAAP//BAAAAAYAAAAAAAAABAAAAAYAAAAAAAEABAABAAYAAAAAAAIABAAAAAcAAAABAP7/BAABAAcAAAABAP//BAABAAcAAAABAAAABAABAAYAAAABAAEABAAAAAcAAAABAAIABAABAAcAAAACAP7/BAABAAcAAAACAP//BAABAAcAAAACAAAABAAAAAYAAAACAAEABAAAAAYAAAACAAIABAABAAYAAAD9//3/BAABAAcAAAD9//7/BAAAAAcAAAD9////BAABAAcAAAD9/wAABAAAAAYAAAD9/wEABAAAAAcAAAD9/wIABAABAAcAAAD+//3/BAABAAYAAAD///3/BAABAAcAAAAAAP3/BAAAAAYAAAABAP3/BAAAAAYAAAACAP3/BAABAAYAAAD//wMABAABAAcAAAAAAAMABAABAAcAAAD//wQABAABAAcAAAAAAAQABAABAAcAAAD//wUABAABAAcAAAAAAAUABAABAAcAAAACAAYABAABAAcAAAADAAYABAABAAcAAAAEAAYABAABAAcAAAAFAAYABAABAAcAAAAGAAYABAABAAcAAAAHAAYABAABAAcAAAAHAAcABAABAAcAAAAIAAcABAABAAcAAAAJAAcABAABAAcAAAAJAAgABAABAAcAAAAKAAgABAABAAcAAAAKAAkABAABAAcAAAALAAoABAABAAcAAAALAAsABAABAAcAAAAAAAYABAABAAcAAAAAAAcABAABAAcAAAAAAAgABAABAAcAAAD//wgABAABAAcAAAD//wkABAABAAcAAAD//woABAABAAcAAAD//wsABAABAAcAAAD//wwABAABAAcAAAD//w0ABAABAAcAAAD//w4ABAABAAcAAAD//w8ABAABAAcAAAD//xAABAABAAcAAAD//xEABAABAAcAAAAAABEABAABAAcAAAAAABIABAABAAcAAAAAABMABAABAAcAAAABABMABAABAAcAAAABABQABAABAAcAAAACABQABAABAAcAAAADABUABAABAAcAAAAEABUABAABAAcAAAAEABYABAABAAcAAAAFABYABAABAAcAAAAGABYABAABAAcAAAAHABcABAABAAcAAAAIABcABAABAAcAAAAJABYABAABAAcAAAAKABYABAABAAcAAAALABYABAABAAcAAAAMABYABAABAAcAAAANABYABAABAAcAAAANABUABAABAAcAAAANABQABAABAAcAAAAOABQABAABAAcAAAAOABMABAABAAcAAAAOABIABAABAAcAAAAOABEABAABAAcAAAAPABEABAABAAcAAAAPABAABAABAAcAAAAPAA8ABAABAAcAAAAPAA4ABAABAAcAAAAPAA0ABAABAAcAAAAPAAwABAABAAcAAAAPAAsABAABAAcAAAAOAAsABAABAAcAAAAOAAoABAABAAcAAAANAAoABAABAAcAAAANAAkABAABAAcAAAAMAAkABAABAAcAAAAMAAgABAABAAcAAAALAAgABAABAAcAAAALAAcABAABAAcAAAAKAAcABAABAAcAAAAJAAYABAABAAcAAAAIAAYABAABAAcAAAABAAYABAABAAcAAAAEAAcABAABAAcAAAADAAcABAABAAcAAAACAAcABAABAAcAAAABAAcABAABAAcAAAAFAAcABAABAAcAAAAGAAcABAABAAcAAAAIAAgABAABAAcAAAAHAAgABAABAAcAAAAGAAgABAABAAcAAAAFAAgABAABAAcAAAAEAAgABAABAAcAAAADAAgABAABAAcAAAACAAgABAABAAcAAAABAAgABAABAAcAAAAIAAkABAABAAcAAAAJAAkABAABAAcAAAAHAAkABAABAAcAAAAGAAkABAABAAcAAAAFAAkABAABAAcAAAAEAAkABAABAAcAAAADAAkABAABAAcAAAACAAkABAABAAcAAAABAAoABAABAAcAAAACAAoABAABAAcAAAADAAsABAABAAcAAAAEAAsABAABAAcAAAAFAAsABAABAAcAAAAGAAsABAABAAcAAAAHAAsABAABAAcAAAAIAAsABAABAAcAAAAJAAsABAABAAcAAAAKAAsABAABAAcAAAAMAAsABAABAAcAAAANAAsABAABAAcAAAAEAAoABAABAAcAAAADAAoABAABAAcAAAAAAAoABAABAAcAAAD+/woABAABAAcAAAD+/wkABAABAAcAAAAAAAkABAABAAcAAAABAAkABAABAAcAAAALAAkABAABAAcAAAAOAAkABAABAAcAAAAMAAoABAABAAcAAAAKAAoABAABAAcAAAAJAAoABAABAAcAAAAIAAoABAABAAcAAAAHAAoABAABAAcAAAAGAAoABAABAAcAAAAFAAoABAABAAcAAAAEAA4ABAABAAcAAAAEAA0ABAABAAcAAAAEAAwABAABAAcAAAADAAwABAABAAcAAAACAAwABAABAAcAAAACAAsABAABAAcAAAABAAsABAABAAcAAAAAAAsABAABAAcAAAAAAAwABAABAAcAAAAAAA0ABAABAAcAAAAAAA4ABAABAAcAAAAAAA8ABAABAAcAAAAAABAABAABAAcAAAABABAABAABAAcAAAABAA8ABAABAAcAAAABAA4ABAABAAcAAAABAA0ABAABAAcAAAABAAwABAABAAcAAAACAA0ABAABAAcAAAACAA4ABAABAAcAAAACAA8ABAABAAcAAAACABAABAABAAcAAAACABEABAABAAcAAAABABEABAABAAcAAAABABIABAABAAcAAAACABIABAABAAcAAAACABMABAABAAcAAAADABMABAABAAcAAAADABIABAABAAcAAAADABEABAABAAcAAAADABAABAABAAcAAAADAA8ABAABAAcAAAADAA4ABAABAAcAAAADAA0ABAABAAcAAAAEAA8ABAABAAcAAAAEABAABAABAAcAAAAEABEABAABAAcAAAAEABIABAABAAcAAAAEABMABAABAAcAAAAEABQABAABAAcAAAADABQABAABAAcAAAAFABQABAABAAcAAAAFABMABAABAAcAAAAFABIABAABAAcAAAAFABEABAABAAcAAAAFABAABAABAAcAAAAFAA8ABAABAAcAAAAFAA4ABAABAAcAAAAFAA0ABAABAAcAAAAFAAwABAABAAcAAAAGAAwABAABAAcAAAAGAA0ABAABAAcAAAAGAA4ABAABAAcAAAAGAA8ABAABAAcAAAAGABAABAABAAcAAAAGABEABAABAAcAAAAGABIABAABAAcAAAAGABMABAABAAcAAAAGABQABAABAAcAAAAGABUABAABAAcAAAAFABUABAABAAcAAAAHABUABAABAAcAAAAHABQABAABAAcAAAAHABMABAABAAcAAAAHABIABAABAAcAAAAHABEABAABAAcAAAAHABAABAABAAcAAAAHAA8ABAABAAcAAAAHAA4ABAABAAcAAAAHAA0ABAABAAcAAAAHAAwABAABAAcAAAAIAAwABAABAAcAAAAIAA0ABAABAAcAAAAIAA4ABAABAAcAAAAIAA8ABAABAAcAAAAIABAABAABAAcAAAAIABEABAABAAcAAAAIABIABAABAAcAAAAIABMABAABAAcAAAAIABQABAABAAcAAAAIABUABAABAAcAAAAIABYABAABAAcAAAAHABYABAABAAcAAAAJABUABAABAAcAAAAJABQABAABAAcAAAAJABMABAABAAcAAAAJABIABAABAAcAAAAJABEABAABAAcAAAAJABAABAABAAcAAAAJAA8ABAABAAcAAAAJAA4ABAABAAcAAAAJAA0ABAABAAcAAAAJAAwABAABAAcAAAAKAAwABAABAAcAAAAKAA0ABAABAAcAAAAKAA4ABAABAAcAAAAKAA8ABAABAAcAAAAKABAABAABAAcAAAAKABEABAABAAcAAAAKABIABAABAAcAAAAKABMABAABAAcAAAAKABQABAABAAcAAAAKABUABAABAAcAAAALABUABAABAAcAAAALABQABAABAAcAAAALABMABAABAAcAAAALABIABAABAAcAAAALABEABAABAAcAAAALABAABAABAAcAAAALAA8ABAABAAcAAAALAA4ABAABAAcAAAALAA0ABAABAAcAAAALAAwABAABAAcAAAAMAAwABAABAAcAAAAMAA0ABAABAAcAAAAMAA4ABAABAAcAAAAMAA8ABAABAAcAAAAMABAABAABAAcAAAAMABEABAABAAcAAAAMABIABAABAAcAAAAMABMABAABAAcAAAAMABQABAABAAcAAAAMABUABAABAAcAAAANABMABAABAAcAAAANABIABAABAAcAAAANABEABAABAAcAAAANABAABAABAAcAAAANAA8ABAABAAcAAAANAA4ABAABAAcAAAANAA0ABAABAAcAAAANAAwABAABAAcAAAAOAAwABAABAAcAAAAOAA0ABAABAAcAAAAOAA4ABAABAAcAAAAOAA8ABAABAAcAAAAOABAABAABAAcAAAD//wYABAABAAcAAAD//wcABAABAAcAAAA=")
+tile_set = ExtResource("1_cncnj")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=847044086]
+tile_set = ExtResource("1_cncnj")
+
+[node name="Objects" type="TileMapLayer" parent="." unique_id=618899534]
+tile_map_data = PackedByteArray("AAD9/wAAAgAVAAIAAAD9//3/AgAZAA4AAAA=")
+tile_set = ExtResource("1_cncnj")
+
+[node name="Entities" type="Node2D" parent="." unique_id=921507487]
+y_sort_enabled = true
+
+[node name="CactusNormal" parent="Entities" unique_id=152268598 instance=ExtResource("2_b6wm1")]
+position = Vector2(45, 6)
+
+[node name="Captain" parent="Entities" unique_id=1618558699 instance=ExtResource("3_rxjhf")]
+position = Vector2(80, 256)
+sprite_frames = ExtResource("4_hxeyo")
+starting_direction = 2
+dialogue_resource = ExtResource("5_4vmtp")
+dialogue_key = "captain"
+
+[node name="Raider" parent="Entities" unique_id=661908714 instance=ExtResource("6_3w228")]
+position = Vector2(32, 288)
+
+[node name="Sandstorm" parent="Entities" unique_id=373617705 instance=ExtResource("7_q0wla")]
+position = Vector2(136, 288)
+
+[node name="CactusNormal2" parent="Entities" unique_id=361732462 instance=ExtResource("2_b6wm1")]
+position = Vector2(152, 120)
+
+[node name="CactusBaby" parent="Entities" unique_id=416697454 instance=ExtResource("8_gtqww")]
+position = Vector2(112, 128)
+
+[node name="CactusBaby2" parent="Entities" unique_id=2136515623 instance=ExtResource("8_gtqww")]
+position = Vector2(24, 152)
+
+[node name="CactusChild" parent="Entities" unique_id=1342446130 instance=ExtResource("9_78iws")]
+position = Vector2(48, 152)
+
+[node name="CactusChild2" parent="Entities" unique_id=1112239160 instance=ExtResource("9_78iws")]
+position = Vector2(40, 208)
+
+[node name="EvilCactus" parent="Entities" unique_id=871710470 instance=ExtResource("10_l4h3m")]
+position = Vector2(144, 176)
+
+[node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("2_cncnj")]
+position = Vector2(-3, 2)
+
+[node name="MapTransfer - Desert" parent="." unique_id=518634955 instance=ExtResource("4_brsxd")]
+position = Vector2(37, -6)
+destination = 1
+marker = "desert-west"
+
+[node name="shape" parent="MapTransfer - Desert" index="0" unique_id=1205507659]
+position = Vector2(1, 4.5)
+shape = SubResource("RectangleShape2D_xepax")
+
+[node name="MapTransfer - Stairs" parent="." unique_id=1916927547 instance=ExtResource("4_brsxd")]
+position = Vector2(-44, 1)
+destination = 2
+marker = "stairs"
+
+[node name="shape" parent="MapTransfer - Stairs" index="0" unique_id=1205507659]
+position = Vector2(4, 10)
+shape = SubResource("RectangleShape2D_rxjhf")
+
+[node name="MapTransfer - Puzzle" parent="." unique_id=1261571638 instance=ExtResource("4_brsxd")]
+position = Vector2(-40, -41)
+destination = 2
+marker = "puzzle"
+
+[node name="shape" parent="MapTransfer - Puzzle" index="0" unique_id=1205507659]
+shape = SubResource("RectangleShape2D_hxeyo")
+
+[editable path="MapTransfer - Desert"]
+[editable path="MapTransfer - Stairs"]
+[editable path="MapTransfer - Puzzle"]

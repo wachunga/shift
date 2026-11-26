@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bwje4a043qwls" path="res://entities/sliding_puzzle/sliding_puzzle.tscn" id="14_eb2df"]
 [ext_resource type="PackedScene" uid="uid://cxaboss8m65et" path="res://entities/cube/cube.tscn" id="15_u45k7"]
 [ext_resource type="PackedScene" uid="uid://du0whb37uvfxa" path="res://entities/teleporter/teleporter.tscn" id="16_kyqwy"]
+[ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="17_05od2"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -133,6 +134,10 @@ size = Vector2(49, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(50, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64ovb"]
+resource_local_to_scene = true
+size = Vector2(16, 8)
+
 [node name="Crypt" type="Node2D" unique_id=444327619]
 y_sort_enabled = true
 script = SubResource("GDScript_og3y8")
@@ -203,11 +208,17 @@ sprite_frames = ExtResource("11_qveoe")
 dialogue_resource = ExtResource("12_eb2df")
 dialogue_key = "diesel"
 
-[node name="MapArrival" parent="." unique_id=1031078801 instance=ExtResource("3_s7hj8")]
+[node name="MapArrival - stairs" parent="." unique_id=1031078801 instance=ExtResource("3_s7hj8")]
 z_index = 4096
 z_as_relative = false
-position = Vector2(136, 199)
+position = Vector2(136, 189)
 arrival_id = "stairs"
+
+[node name="MapArrival - puzzle" parent="." unique_id=1257944738 instance=ExtResource("3_s7hj8")]
+z_index = 4096
+z_as_relative = false
+position = Vector2(136, -1376)
+arrival_id = "puzzle"
 
 [node name="Plates" type="Node2D" parent="." unique_id=1996157882]
 y_sort_enabled = true
@@ -524,6 +535,15 @@ position = Vector2(86, 136)
 [node name="Teleporter" parent="Teleporter Overlays" unique_id=9760975 instance=ExtResource("16_kyqwy")]
 position = Vector2(136, 56)
 
+[node name="MapTransfer - desert" parent="." unique_id=518634955 instance=ExtResource("17_05od2")]
+position = Vector2(144, 216)
+destination = 1
+marker = "desert-stairs"
+
+[node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]
+position = Vector2(-8, -12)
+shape = SubResource("RectangleShape2D_64ovb")
+
 [connection signal="body_entered" from="Doors/DoorSouthCloser" to="." method="_on_door_south_closer_body_entered"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate2" to="." method="_on_pressure_plate_1_activated"]
@@ -534,3 +554,5 @@ position = Vector2(136, 56)
 [connection signal="activated" from="Plates/PlateGroup-BW2/PressurePlate" to="." method="_on_pressure_plate_bw2_activated"]
 [connection signal="activated" from="Plates/PlateGroup-GS/PressurePlate" to="." method="_on_pressure_plate_gs_activated"]
 [connection signal="puzzle_complete" from="SlidingPuzzle" to="." method="_on_sliding_puzzle_puzzle_complete"]
+
+[editable path="MapTransfer - desert"]
