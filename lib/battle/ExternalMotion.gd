@@ -13,6 +13,7 @@ func add_force(source: Node2D) -> void:
 func remove_force(source: Node2D) -> void:
 	force_sources.erase(source)
 
+# called by Player
 func get_force_velocity(position: Vector2) -> Vector2:
 	var total := Vector2.ZERO
 	

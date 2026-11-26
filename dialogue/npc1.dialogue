@@ -8,10 +8,10 @@ You look like you could use a bandana.
 => END
 
 ~ mage
-% George: Foi!
-% George: Gifoi!
-% George: NAFOI!
-George: Why isn't it working? I was sure it was going to work. But now I'm not sure and I'm confused.
+Mage: Want a Sandstorm!?
+- Sure?
+	$> desert.start_sandstorm()
+- No thanks
 => END
 
 ~ captain
