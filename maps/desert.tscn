@@ -5,47 +5,19 @@
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="5_fiw1n"]
 [ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="5_jx1o8"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
+[ext_resource type="PackedScene" uid="uid://cflmqrud6g5vo" path="res://entities/storm/storm.tscn" id="10_bq566"]
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="14_fiw1n"]
-[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="15_f7jvg"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="16_pq1yd"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
 
-@onready var warm_tint: ColorRect = $Sandstorm/CanvasLayer/WarmTint
-@onready var sand_particles: GPUParticles2D = $Sandstorm/CanvasLayer/GPUParticles2D
-
-var alpha_tween: Tween
-
-func start_sandstorm() -> void:
-	warm_tint.visible = true
-	sand_particles.emitting = true
-	
-	var player = get_tree().get_first_node_in_group(\"player\")
-	var motion = player.get_node_or_null('ExternalMotion') as ExternalMotion
-	motion.add_force(self)
-	
-	randomize_storm()
-
-func end_sandstorm() -> void:
-	warm_tint.visible = false
-	sand_particles.emitting = false
-	
-	if alpha_tween and alpha_tween.is_running():
-		alpha_tween.kill()
-
-
-func randomize_storm():
-	alpha_tween = create_tween()
-	alpha_tween.tween_property(warm_tint, \"modulate:a\", randf_range(0.7, 0.95), randf_range(0.5, 2.0))
-	alpha_tween.tween_callback(randomize_storm)
-
-# pushes back the player
-func get_external_velocity(pos: Vector2) -> Vector2:
-	return Vector2(randi_range(-60, -30), 0)
+func _ready() -> void:
+	super()
+	DialogueManager.register_state_context(\"Storm\", $Storm)
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
@@ -53,18 +25,6 @@ size = Vector2(810, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_buti2"]
-particle_flag_disable_z = true
-emission_shape_scale = Vector3(200, 100, 1)
-emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
-direction = Vector3(-1, 0, 0)
-spread = 36.685
-initial_velocity_min = 74.99
-initial_velocity_max = 126.61
-gravity = Vector3(0, 0, 0)
-color = Color(0.53333336, 0.43137255, 0.41568628, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p5rjp"]
 resource_local_to_scene = true
@@ -217,42 +177,8 @@ shape = SubResource("RectangleShape2D_buti2")
 position = Vector2(-189, -108)
 shape = SubResource("RectangleShape2D_l1xio")
 
-[node name="Sandstorm" type="Node2D" parent="." unique_id=630619025]
-z_index = 2
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Sandstorm" unique_id=187879009]
-
-[node name="WarmTint" type="ColorRect" parent="Sandstorm/CanvasLayer" unique_id=48434644]
-visible = false
-modulate = Color(1, 1, 1, 0.3137255)
-z_index = 5
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.8509804, 0.6431373, 0.35686275, 1)
-
-[node name="VisibilityRadius" type="ColorRect" parent="Sandstorm/CanvasLayer" unique_id=433907736]
-visible = false
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="Sandstorm/CanvasLayer" unique_id=1224249068]
-position = Vector2(166, 96)
-emitting = false
-amount = 800
-amount_ratio = 0.7326
-lifetime = 2.59
-randomness = 0.3
-process_material = SubResource("ParticleProcessMaterial_buti2")
-
-[node name="DialogueStateContext" type="Node" parent="." unique_id=1788722018 node_paths=PackedStringArray("target")]
-script = ExtResource("15_f7jvg")
-alias = "desert"
-target = NodePath("..")
-metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+[node name="Storm" parent="." unique_id=500898352 instance=ExtResource("10_bq566")]
+push_player = true
 
 [node name="MapTransfer - Crypt" parent="." unique_id=518634955 instance=ExtResource("14_fiw1n")]
 position = Vector2(298, 152)

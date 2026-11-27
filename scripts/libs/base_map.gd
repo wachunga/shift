@@ -1,5 +1,4 @@
-class_name BaseMap
-extends Node2D
+class_name BaseMap extends Node2D
 
 const MapArrival = preload("res://lib/map_transfer/map_arrival.gd")
 

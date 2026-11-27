@@ -5,17 +5,17 @@ signal map_changed(map: Node2D)
 # NOTE: add new maps to the MAPS enum and map_scenes dictionary
 enum MAPS {
 	test,
+	intro,
 	desert,
 	crypt
 }
 
 const map_scenes = {
 	MAPS.test: "res://maps/test.tscn",
+	MAPS.intro: "res://maps/intro.tscn",
 	MAPS.desert: "res://maps/desert.tscn",
 	MAPS.crypt: "res://maps/crypt.tscn",
 	#MAPS.world: "res://maps/world.tscn",
-	#MAPS.camp: "res://maps/camp.tscn",
-	#MAPS.shore: "res://maps/shore.tscn",
 }
 
 var pending_player_position := Vector2.ZERO

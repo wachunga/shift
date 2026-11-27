@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://dcg3eyfnwlu84"]
 
 [ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_w8s7r"]
-[ext_resource type="Texture2D" uid="uid://cm0vham86cw8w" path="res://art/bgs/desert.png" id="2_0n54y"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -23,13 +22,3 @@ tile_set = ExtResource("1_w8s7r")
 
 [node name="Entities" type="Node2D" parent="." unique_id=921507487]
 y_sort_enabled = true
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1604056986]
-z_index = -5
-texture_filter = 1
-
-[node name="Desert" type="Sprite2D" parent="Parallax2D" unique_id=1068194039]
-texture_filter = 1
-position = Vector2(200, 48)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_0n54y")

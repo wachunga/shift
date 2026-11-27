@@ -4,8 +4,10 @@ signal on_fade_out_complete
 signal on_fade_in_complete
 signal on_fade_transition_complete
 
+@onready var anim: AnimationPlayer = $AnimationPlayer
+
 func _ready() -> void:
-	$AnimationPlayer.animation_finished.connect(on_animation_finished)
+	anim.animation_finished.connect(on_animation_finished)
 
 func on_animation_finished(animation_name):
 	if animation_name == "fade_out":
@@ -13,16 +15,36 @@ func on_animation_finished(animation_name):
 	if animation_name == "fade_in":
 		on_fade_in_complete.emit()
 	
-	if $AnimationPlayer.get_queue().is_empty():
+	if anim.get_queue().is_empty():
 		on_fade_transition_complete.emit()
 
-
-func fade_out_in():
-	$AnimationPlayer.play("fade_out")
-	$AnimationPlayer.queue("fade_in")
-
-func fade_out():
-	$AnimationPlayer.play("fade_out")
+func fade_out_in(seconds: float = 0.5):
+	reset_speed()
 	
-func fade_in():
-	$AnimationPlayer.play("fade_in")
+	if seconds:
+		var original_duration = anim.get_animation("fade_out").length
+		anim.speed_scale = original_duration / seconds
+	
+	anim.play("fade_out")
+	anim.queue("fade_in")
+
+func fade_out(seconds: float = 0.5):
+	reset_speed()
+	
+	if seconds:
+		var original_duration = anim.get_animation("fade_out").length
+		anim.speed_scale = original_duration / seconds
+
+	anim.play("fade_out")
+	
+func fade_in(seconds: float = 0.5):
+	reset_speed()
+
+	if seconds:
+		var original_duration = anim.get_animation("fade_in").length
+		anim.speed_scale = original_duration / seconds
+		
+	anim.play("fade_in")
+	
+func reset_speed():
+	anim.speed_scale = 1

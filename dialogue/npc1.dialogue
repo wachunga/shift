@@ -10,7 +10,7 @@ You look like you could use a bandana.
 ~ mage
 Mage: Want a Sandstorm!?
 - Sure?
-	$> desert.start_sandstorm()
+	$> Storm.start_sandstorm()
 - No thanks
 => END
 

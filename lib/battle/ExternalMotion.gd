@@ -6,11 +6,11 @@ class_name ExternalMotion extends Node
 var force_sources: Array[Node2D] = []
 var knockback_velocity := Vector2.ZERO
 
-func add_force(source: Node2D) -> void:
+func add_force(source: Node) -> void:
 	if not force_sources.has(source):
 		force_sources.append(source)
 
-func remove_force(source: Node2D) -> void:
+func remove_force(source: Node) -> void:
 	force_sources.erase(source)
 
 # called by Player
