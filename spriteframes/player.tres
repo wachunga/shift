@@ -138,6 +138,20 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2u0q")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ffc6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjkcu")
+}],
+"loop": 0,
+"name": &"down",
+"speed": 6.0
+}, {
+"frames": [{
 "duration": 2.5,
 "texture": SubResource("AtlasTexture_swlvm")
 }, {

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ml3yjpanpu3t"]
 
-[ext_resource type="Script" uid="uid://bfyulwpwhmdgb" path="res://dialogue/ui/balloon.gd" id="1_6vkd1"]
+[ext_resource type="Script" uid="uid://bp5waw6u6kd6j" path="res://dialogue/ui/balloon-intro.gd" id="1_6vkd1"]
 [ext_resource type="Texture2D" uid="uid://dw6mk513c0kl0" path="res://art/windowskin.png" id="2_8hs2k"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="3_nsbmd"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="4_riwkg"]
@@ -185,18 +185,21 @@ size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.34901962, 0.3019608, 0.3019608, 1)
 text = "Dialogue...
 "
+seconds_per_step = 0.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1699779279]
 layout_mode = 2
 alignment = 1
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=418507161]
+visible = false
 custom_minimum_size = Vector2(3, 3)
 layout_mode = 2
 size_flags_vertical = 8
 
 [node name="Progress" type="Node2D" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=1510495642]
 unique_name_in_owner = true
+visible = false
 position = Vector2(0, 6)
 scale = Vector2(0.4, 0.4)
 
@@ -219,6 +222,7 @@ layout_mode = 2
 mouse_filter = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="Balloon" unique_id=1087901387]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.971

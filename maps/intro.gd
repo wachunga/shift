@@ -12,17 +12,21 @@ var player: Player
 func _ready() -> void:
 	super()
 	
-	# CameraShake.shake()
 	player = get_tree().get_first_node_in_group("player")
+	player.lock_movement()
+	await wait(0.1)
+	player.cutscene_walk_right(0.5)
 	
 	storm.start_sandstorm()
 	# TODO: get the player walking right
 	
+	CameraShake.shake_forever(1.5, 2.0)
 	FadeTransition.fade_in(2)
 	
 	await wait(1)
 	play_dialogue()
 	await dialogue_done
+	player.cutscene_down()
 	
 	end_intro()
 	
@@ -30,7 +34,6 @@ func wait(seconds: float):
 	await get_tree().create_timer(seconds).timeout
 	
 func play_dialogue() -> void:
-	# TODO: should we autoadvance the dialogue?
 	var balloon = DialogueManager.show_dialogue_balloon_scene(
 		SIMPLE_BALLOON_PATH,
 		INTRO_DIALOGUE, "start")
@@ -46,5 +49,7 @@ func end_intro() -> void:
 
 	FadeTransition.fade_out(5)
 	await FadeTransition.on_fade_transition_complete
+	CameraShake.stop_shake()
 	transfer._on_body_entered(player)
+	player.unlock_movement()
 	

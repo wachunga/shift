@@ -1,5 +1,10 @@
 ~ start
-[center]I was walking for a long time.[/center]
-[center]The cube was calling to me.[/center]
-[center]I had sand up my nose.[/center]
+[next=1]
+[speed=2][center]The storms kept getting stronger.[/center][next=4]
+[next=1]
+[speed=2][center]I had to keep going.[/center][next=4]
+[next=1]
+[speed=2][center]The cube was calling to me.[/center][next=4]
+[next=1]
+[speed=2][center]I had sand up my nose.[/center][next=4]
 => END

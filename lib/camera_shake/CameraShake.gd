@@ -3,6 +3,7 @@ extends Node
 var camera: Camera2D
 var original_position: Vector2
 var shake_tween: Tween
+var stop_requested := false
 
 func register_camera(cam: Camera2D):
 	camera = cam
@@ -45,3 +46,18 @@ func shake(intensity: float = 2.0, duration: float = 0.35):
 		original_position,
 		shake_time
 	)
+
+func shake_forever(intensity, duration):
+	while true:
+		if stop_requested:
+			stop_requested = false
+			if shake_tween and shake_tween.is_running():
+				shake_tween.kill()
+			break
+		shake(intensity, duration)
+		await get_tree().create_timer(duration).timeout
+
+func stop_shake():
+	stop_requested = true
+	if shake_tween and shake_tween.is_running():
+		shake_tween.kill()
