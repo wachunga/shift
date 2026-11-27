@@ -1,7 +1,25 @@
 [gd_scene format=3 uid="uid://du0whb37uvfxa"]
 
 [ext_resource type="Script" uid="uid://biqq5trxe8uow" path="res://entities/teleporter/teleporter.gd" id="1_hyoed"]
+[ext_resource type="Texture2D" uid="uid://css4hn2clasa5" path="res://art/objects/tp-blue.png" id="2_476rn"]
 [ext_resource type="Texture2D" uid="uid://4mdfqg4hdjwk" path="res://art/objects/tp-purple.png" id="2_hyoed"]
+[ext_resource type="Texture2D" uid="uid://g436x3w21f6f" path="res://art/objects/tp-green.png" id="3_sqlhw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hywbo"]
+atlas = ExtResource("2_476rn")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82pgn"]
+atlas = ExtResource("2_476rn")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2o03o"]
+atlas = ExtResource("3_sqlhw")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlps4"]
+atlas = ExtResource("3_sqlhw")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sqlhw"]
 atlas = ExtResource("2_hyoed")
@@ -17,6 +35,44 @@ region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_buti2"]
 animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_hywbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82pgn")
+}],
+"loop": 1,
+"name": &"b-glow",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82pgn")
+}],
+"loop": 0,
+"name": &"b-idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_2o03o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlps4")
+}],
+"loop": 1,
+"name": &"g-glow",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlps4")
+}],
+"loop": 0,
+"name": &"g-idle",
+"speed": 3.0
+}, {
 "frames": [{
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_sqlhw")
@@ -46,9 +102,8 @@ script = ExtResource("1_hyoed")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=712354756]
 position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_buti2")
-animation = &"p-glow"
+animation = &"b-idle"
 autoplay = "p-idle"
-frame_progress = 0.38781986
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=441733801]
 
