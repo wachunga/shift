@@ -5,6 +5,7 @@ class_name DamageFlashComponent extends Node
 
 var flash_tween: Tween
 var shader_material: ShaderMaterial
+var previous_material: Material
 
 const DAMAGE_FLASH_SHADER = preload("res://lib/battle/DamageFlash.gdshader")
 const SHADER_PARAMETER_NAME := "flash_amount"
@@ -12,12 +13,17 @@ const SHADER_PARAMETER_NAME := "flash_amount"
 func _ready() -> void:
 	shader_material = ShaderMaterial.new()
 	shader_material.shader = DAMAGE_FLASH_SHADER
-	sprite.material = shader_material
+	shader_material.set_shader_parameter(SHADER_PARAMETER_NAME, 0.0)
 
 func flash() -> void:
 	# stop anything running
 	if flash_tween and flash_tween.is_running():
 		flash_tween.kill()
+
+	# the sprite can only have one material, so only apply ours while flashing
+	if sprite.material != shader_material:
+		previous_material = sprite.material
+		sprite.material = shader_material
 	
 	# instantly turn white
 	shader_material.set_shader_parameter(SHADER_PARAMETER_NAME, 1.0)
@@ -25,3 +31,9 @@ func flash() -> void:
 	# gradually fade
 	flash_tween = create_tween()
 	flash_tween.tween_property(shader_material, "shader_parameter/" + SHADER_PARAMETER_NAME, 0.0, flash_duration)
+	flash_tween.finished.connect(_restore_material)
+
+func _restore_material() -> void:
+	if sprite.material == shader_material:
+		sprite.material = previous_material
+	previous_material = null

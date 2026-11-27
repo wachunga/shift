@@ -9,7 +9,7 @@ var show_spirit := false
 @onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
 @onready var external_motion: ExternalMotion = $ExternalMotion
 @onready var camera: Camera2D = $MapCamera
-#@onready var dissolve_component: DissolveComponent = $DissolveComponent
+@onready var dissolve_component: DissolveComponent = $DissolveComponent
 
 enum ActionState {
 	FREE,
@@ -29,6 +29,10 @@ enum MovementState {
 var action_state: ActionState = ActionState.FREE
 var facing: Facing = Facing.DOWN
 var movement_state: MovementState = MovementState.IDLE
+
+## lock movement during cutscenes etc
+var locked = false
+
 
 # FIXME: all the below need updating
 var enemy_attack_range = false
@@ -62,7 +66,14 @@ func _on_dialogue_started(_resource):
 func _on_dialogue_ended(_resource):
 	Global.dialogue_in_progress = false
 
+func lock_movement():
+	locked = true
+	
+func unlock_movement():
+	locked = false
+
 func _unhandled_input(event: InputEvent) -> void:
+	if locked: return
 	if event.is_action_pressed("interact") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		check_actionables()
@@ -81,7 +92,7 @@ func check_actionables():
 
 func _physics_process(delta: float) -> void:
 	# lock movement while in dialogue or when swinging
-	if Global.dialogue_in_progress or action_state == ActionState.ATTACK:
+	if Global.dialogue_in_progress or action_state == ActionState.ATTACK or locked:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -248,5 +259,6 @@ func _on_death_timer_timeout() -> void:
 
 ## like when teleporting
 func dissolve() -> void:
-	pass
-	#dissolve_component.run()
+	await dissolve_component.run()
+func undissolve() -> void:
+	await dissolve_component.undo()

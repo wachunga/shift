@@ -167,6 +167,7 @@ script = ExtResource("5_3w72p")
 
 [node name="Spike1" parent="Spikes/SpikeGroup1" unique_id=1636539726 instance=ExtResource("4_afdmx")]
 position = Vector2(104, 104)
+state = 1
 
 [node name="Spike2" parent="Spikes/SpikeGroup1" unique_id=681269158 instance=ExtResource("4_afdmx")]
 position = Vector2(120, 104)
@@ -421,14 +422,15 @@ position = Vector2(136, -1753)
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("4_nd6su")]
 position = Vector2(86, 136)
 
-[node name="Teleporter Overlays" type="Node" parent="." unique_id=550348599]
+[node name="Teleporter Overlays" type="Node2D" parent="." unique_id=1403705389]
+y_sort_enabled = true
 
 [node name="Teleporter" parent="Teleporter Overlays" unique_id=9760975 instance=ExtResource("16_kyqwy")]
-position = Vector2(136, 56)
+position = Vector2(140, 80)
 
 [node name="MapTransfer - desert" parent="." unique_id=518634955 instance=ExtResource("17_05od2")]
 position = Vector2(144, 216)
-destination = 1
+destination = 2
 marker = "desert-stairs"
 
 [node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]

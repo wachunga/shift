@@ -18,7 +18,7 @@ region = Rect2(0, 0, 48, 48)
 [sub_resource type="SpriteFrames" id="SpriteFrames_buti2"]
 animations = [{
 "frames": [{
-"duration": 3.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_sqlhw")
 }, {
 "duration": 1.0,
@@ -26,7 +26,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"p-glow",
-"speed": 2.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -37,21 +37,25 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
-size = Vector2(64, 64)
+[sub_resource type="CircleShape2D" id="CircleShape2D_hyoed"]
+radius = 34.0
 
 [node name="Teleporter" type="Node2D" unique_id=9760975]
 script = ExtResource("1_hyoed")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=712354756]
+position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_buti2")
 animation = &"p-glow"
 autoplay = "p-idle"
+frame_progress = 0.38781986
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=441733801]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1459485252]
-shape = SubResource("RectangleShape2D_buti2")
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_hyoed")
+debug_color = Color(0.48250145, 0.5844296, 0.15886903, 0.41960785)
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

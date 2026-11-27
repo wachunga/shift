@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://db7ve05xw76jv" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="SpriteFrames" uid="uid://dilqex3muqpa8" path="res://spriteframes/player.tres" id="2_qlg0r"]
+[ext_resource type="Shader" uid="uid://cya3g3aqjxpfp" path="res://lib/dissolve/Dissolve.gdshader" id="2_y4r1p"]
 [ext_resource type="PackedScene" uid="uid://cihb0g5y4kdtb" path="res://scenes/spirit.tscn" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://bovhw7gkbmcrk" path="res://lib/battle/attack_hitbox.gd" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="4_qlg0r"]
@@ -12,6 +13,13 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0juu"]
 radius = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ur7pv"]
+shader = ExtResource("2_y4r1p")
+shader_parameter/progress = 0.0
+shader_parameter/glitch_strength = 0.025
+shader_parameter/band_height = 3.0
+shader_parameter/shift_color = Color(1, 0.94, 0.54, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(11, 30)
@@ -49,6 +57,7 @@ position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_k0juu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1705380157]
+material = SubResource("ShaderMaterial_ur7pv")
 position = Vector2(0, -16)
 sprite_frames = ExtResource("2_qlg0r")
 animation = &"idle_down"

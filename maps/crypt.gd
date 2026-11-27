@@ -64,11 +64,18 @@ func teleport(key: String):
 		_: push_error("unknown teleport: " + key)
 
 func transfer(marker_key: String):
-	AudioManager.play_sfx("success.wav")
-	
 	var player = get_tree().get_first_node_in_group("player") as Player	
-	player.dissolve()
-	SceneManager.teleport_player(marker_key, player.global_position, false, false)
+	player.lock_movement()
+	
+	AudioManager.play_sfx("powerup.wav", -24.0, 0.6)
+	await player.dissolve()
+	
+	await SceneManager.teleport_player(marker_key, player.global_position, false, false)
+	
+	AudioManager.play_sfx("powerup.wav", -24.0, 0.6)
+	await player.undissolve()
+	
+	player.unlock_movement()
 
 # Doors
 

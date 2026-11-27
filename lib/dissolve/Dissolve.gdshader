@@ -5,8 +5,15 @@ uniform float glitch_strength : hint_range(0.0, 0.1) = 0.025;
 uniform float band_height : hint_range(1.0, 16.0) = 3.0;
 uniform vec4 shift_color : source_color = vec4(1.0, 0.94, 0.54, 1.0);
 
+// fragment()'s COLOR is already multiplied by the texture, so keep the plain modulate color
+varying vec4 modulate;
+
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+void vertex() {
+	modulate = COLOR;
 }
 
 void fragment() {
@@ -35,18 +42,19 @@ void fragment() {
     // Pixel-based dissolve pattern.
     float noise = hash(pixel);
 
+    // Scaled so progress 0 is fully visible and progress 1 is fully gone.
+    float threshold = progress * 1.16;
     float visibility = smoothstep(
-        progress - 0.08,
-        progress + 0.08,
+        threshold - 0.16,
+        threshold,
         noise
     );
 
     // Blend toward the shift color as the player disappears.
-    float tint_amount = progress * 0.65;
-
-    tex.rgb = mix(tex.rgb, shift_color.rgb, tint_amount);
+    //float tint_amount = progress * 0.65;
+    //tex.rgb = mix(tex.rgb, shift_color.rgb, tint_amount);
 
     tex.a *= visibility;
 
-    COLOR = tex * COLOR;
+    COLOR = tex * modulate;
 }
