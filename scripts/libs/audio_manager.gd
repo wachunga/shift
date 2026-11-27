@@ -14,7 +14,7 @@ func _ready():
 ## 0 mean original volume
 ## 6.0 is louder
 ## -3.0 is quieter (71%)
-func play_sfx(path: String, volume_db: float = 0.0):
+func play_sfx(path: String, volume_db: float = -24.0):
 	var actual_path = path
 	if not path.begins_with("res://"):
 		actual_path = "res://audio/" + path
