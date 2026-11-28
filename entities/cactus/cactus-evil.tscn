@@ -78,7 +78,5 @@ script = ExtResource("9_tbl8o")
 sprite = NodePath("../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://bavplkljuiy7r"
 
-[connection signal="damaged" from="HurtBoxComponent" to="." method="_on_hurt_box_component_damaged"]
-[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
 [connection signal="died" from="HealthComponent" to="CactusAI" method="_on_health_component_died"]
 [connection signal="hurt" from="HealthComponent" to="." method="_on_health_component_hurt"]

@@ -3,8 +3,6 @@ class_name Player
 
 const SPEED: int = 100
 
-var show_spirit := false
-
 @onready var health: HealthComponent = $HealthComponent
 @onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
 @onready var external_motion: ExternalMotion = $ExternalMotion
@@ -33,12 +31,10 @@ var movement_state: MovementState = MovementState.IDLE
 ## lock movement during cutscenes etc
 var locked = false
 
-
 @onready var directional_stuff: Node2D = $DirectionalStuff
 @onready var actionable_finder: Area2D = %ActionableFinder
 
-# TODO: let's use proper HitboxComponent instead of this
-@onready var attack_hitbox: Area2D = %AttackHitbox
+@onready var attack_hitbox: HitBoxComponent = %AttackHitBoxComponent
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
@@ -123,8 +119,8 @@ func player_attack() -> void:
 		action_state = ActionState.ATTACK
 
 		#sprite.play("attack_" + get_facing_name())
+		attack_hitbox.enable()
 		sprite.play("attack_temp")
-		#attack_hitbox.begin_attack()
 
 func _on_map_changed(map: Node2D) -> void:
 	var bounds = map.get_camera_bounds()
@@ -147,7 +143,6 @@ func player_movement(delta: float):
 		"move_up",
 		"move_down"
 	)
-
 
 	if external_motion.is_knocked_back():
 		# Knockback overrides player control
@@ -196,9 +191,7 @@ func get_facing_name() -> String:
 			return "right"
 	return "down"
 
-
 #func death():
-	#if show_spirit:
 		#if Input.is_action_just_pressed("Yes"):
 			#FileExport.load_game()
 			#Global.player_alive = true
@@ -222,20 +215,18 @@ func _on_died() -> void:
 	Global.player_alive = false
 	sprite.play("dead")
 	$health_bar.visible = false
-	#print("you show_spirit!")
 	$death_timer.start()
 
 func _on_animation_finished() -> void:
 	if action_state == ActionState.ATTACK:
 		action_state = ActionState.FREE
-		attack_hitbox.end_attack()
+		attack_hitbox.disable()
 
 func _on_health_regen_timer_timeout() -> void:
 	health.heal(5)
 
 func _on_death_timer_timeout() -> void:
 	pass
-	#show_spirit = true
 
 ## like when teleporting
 func dissolve() -> void:

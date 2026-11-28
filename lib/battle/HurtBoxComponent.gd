@@ -21,6 +21,7 @@ func is_own_hitbox(hitbox: Area2D) -> bool:
 
 ## Single entry point for all incoming damage
 func receive_hit(damage: int) -> void:
+	print('receiving hits')
 	if invincible:
 		return
 
