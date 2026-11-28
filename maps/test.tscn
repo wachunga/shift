@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="4_brsxd"]
 [ext_resource type="SpriteFrames" uid="uid://yoa4wojqd81q" path="res://spriteframes/captain.tres" id="4_hxeyo"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="5_4vmtp"]
-[ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/raider/raider.tscn" id="6_3w228"]
+[ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="6_3w228"]
 [ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="7_q0wla"]
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="8_gtqww"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="9_78iws"]

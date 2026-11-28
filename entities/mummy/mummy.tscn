@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmy0gfg3cbplh"]
 
-[ext_resource type="Script" uid="uid://dtv3qi1vyibkf" path="res://entities/raider/raider.gd" id="1_23dto"]
+[ext_resource type="Script" uid="uid://dtv3qi1vyibkf" path="res://entities/mummy/mummy.gd" id="1_23dto"]
 [ext_resource type="Shader" uid="uid://cwbt5qm6lkl8l" path="res://lib/battle/DamageFlash.gdshader" id="2_7t2cc"]
 [ext_resource type="SpriteFrames" uid="uid://da2f1skbxur5w" path="res://spriteframes/fighter.tres" id="2_dke34"]
 [ext_resource type="Script" uid="uid://dnfpq0r242g4b" path="res://lib/enemy/BasicEnemyAI.gd" id="3_7x7mf"]
@@ -47,8 +47,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_7t2cc"]
 radius = 12.012012
 
-[node name="Raider" type="CharacterBody2D" unique_id=661908714]
-scale = Vector2(0.333, 0.333)
+[node name="Mummy" type="CharacterBody2D" unique_id=661908714]
 collision_layer = 8
 collision_mask = 11
 motion_mode = 1
@@ -56,10 +55,10 @@ script = ExtResource("1_23dto")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1607198415]
 material = SubResource("ShaderMaterial_buti2")
-position = Vector2(-11.666668, -47.333336)
+position = Vector2(-12, -24)
 scale = Vector2(1, 1.0565584)
 sprite_frames = ExtResource("2_dke34")
-animation = &"idle_down"
+animation = &"walk_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93319856]
 position = Vector2(-12.012012, -9.009008)

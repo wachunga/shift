@@ -27,7 +27,7 @@ size = Vector2(810, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5rjp"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8hng"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
@@ -350,7 +350,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Crypt" index="0" unique_id=1205507659]
 position = Vector2(-194, -431)
-shape = SubResource("RectangleShape2D_p5rjp")
+shape = SubResource("RectangleShape2D_k8hng")
 
 [node name="MapArrival - Stairs" parent="." unique_id=356577702 instance=ExtResource("16_pq1yd")]
 z_index = 4096
