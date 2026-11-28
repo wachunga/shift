@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
+[ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="13_bq566"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="14_fiw1n"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="16_pq1yd"]
 
@@ -363,5 +364,20 @@ z_index = 4096
 z_as_relative = false
 position = Vector2(-1528, -508)
 arrival_id = "desert-west"
+
+[node name="Mummy" parent="." unique_id=661908714 instance=ExtResource("13_bq566")]
+position = Vector2(-570, -140)
+
+[node name="Mummy2" parent="." unique_id=2063151897 instance=ExtResource("13_bq566")]
+position = Vector2(-156, -111)
+
+[node name="Mummy3" parent="." unique_id=855540543 instance=ExtResource("13_bq566")]
+position = Vector2(-74, -275)
+
+[node name="Mummy4" parent="." unique_id=24992672 instance=ExtResource("13_bq566")]
+position = Vector2(8, -194)
+
+[node name="Mummy5" parent="." unique_id=1969806459 instance=ExtResource("13_bq566")]
+position = Vector2(177, -141)
 
 [editable path="MapTransfer - Crypt"]
