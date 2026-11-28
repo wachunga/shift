@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cxaboss8m65et" path="res://entities/cube/cube.tscn" id="15_u45k7"]
 [ext_resource type="PackedScene" uid="uid://du0whb37uvfxa" path="res://entities/teleporter/teleporter.tscn" id="16_kyqwy"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="17_05od2"]
+[ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="19_ypl2l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(49, 20)
@@ -25,7 +26,7 @@ size = Vector2(49, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(50, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_64ovb"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r57d"]
 resource_local_to_scene = true
 size = Vector2(16, 8)
 
@@ -86,7 +87,7 @@ tile_set = ExtResource("1_yqt6i")
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=618899534]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAIAAwAAgAVAAIAAAAMAAQAAgAaAAsAAAAEAAQAAwAAAAAAAAARAAQAAwAAAAAAAAASAAQAAwAAAAAAAAARAPL/AwAAAAAAAAAPAPL/AwAAAAAAAAAFAPX/AwAAAAAAAAADAPX/AwAAAAAAAAD+//L/AwAAAAAAAAAAAPL/AwAAAAAAAAABAPL/AwAAAAAAAAAGAOb/AwAAAAAAAAALANn/AwAAAAAAAAAWAMv/AwAAAAAAAAAaAMv/AwAAAAAAAAAGAMT/AwAAAAAAAAAGAMn/AwAAAAAAAAALAMX/AwAAAAAAAAAMAMX/AwAAAAAAAAAEALH/AwAAAAAAAAADALH/AwAAAAAAAAAFAKD/AwAAAAAAAAD+/wYAAgAVABAAAAD+/wcAAgAVABEAAAACAAoAAgAVABIAAAACAAsAAgAVABMAAAASAAcAAgAVABIAAAASAAgAAgAVABMAAAASAPf/AgAVABIAAAASAPj/AgAVABMAAAACAPX/AgAVABQAAAACAPb/AgAVABUAAAD+//f/AgAVABAAAAD+//j/AgAVABEAAAAOAPT/AgAVABAAAAAOAPX/AgAVABEAAAAQAL7/AgAVABIAAAAQAL//AgAVABMAAAAYAL7/AgAVABIAAAAYAL//AgAVABMAAAAWAK7/AgAVABQAAAAWAK//AgAVABUAAAAAALH/AgAVABQAAAAAALL/AgAVABUAAAD7/7H/AgAVABIAAAD7/7L/AgAVABMAAAAAALj/AgAVABQAAAAAALn/AgAVABUAAAAOAAsAAgAUABcAAAAPAAsAAgAVABcAAAARAPn/AgAUABcAAAASAPn/AgAVABcAAAABAPT/AgAUABYAAAACAPT/AgAVABYAAAAKAOj/AgAUABYAAAALAOj/AgAVABYAAAAFAOj/AgAUABYAAAAGAOj/AgAVABYAAAAMANv/AgAUABYAAAANANv/AgAVABYAAAADANv/AgAUABYAAAAEANv/AgAVABYAAAD8/77/AgAUABYAAAD9/77/AgAVABYAAAD+/77/AgAUABYAAAD//77/AgAVABYAAAASAL//AgAUABcAAAATAL//AgAVABcAAAAVAL//AgAUABcAAAAWAL//AgAVABcAAAAOAAkAAgAVABAAAAAOAAoAAgAVABEAAAAaAM3/AgAVABQAAAAaAM7/AgAVABUAAAAWANH/AgAVABEAAAAWAND/AgAVABAAAAA=")
+tile_map_data = PackedByteArray("AAAIAAwAAgAVAAIAAAAMAAQAAgAaAAsAAAAEAAQAAwAAAAAAAAARAAQAAwAAAAAAAAASAAQAAwAAAAAAAAARAPL/AwAAAAAAAAAPAPL/AwAAAAAAAAAFAPX/AwAAAAAAAAADAPX/AwAAAAAAAAD+//L/AwAAAAAAAAAAAPL/AwAAAAAAAAABAPL/AwAAAAAAAAAGAOb/AwAAAAAAAAALANn/AwAAAAAAAAAWAMv/AwAAAAAAAAAaAMv/AwAAAAAAAAAGAMT/AwAAAAAAAAAGAMn/AwAAAAAAAAALAMX/AwAAAAAAAAAMAMX/AwAAAAAAAAAEALH/AwAAAAAAAAADALH/AwAAAAAAAAAFAKD/AwAAAAAAAAD+/wYAAgAVABAAAAD+/wcAAgAVABEAAAACAAoAAgAVABIAAAACAAsAAgAVABMAAAASAAcAAgAVABIAAAASAAgAAgAVABMAAAAOAPT/AgAVABAAAAAOAPX/AgAVABEAAAAQAL7/AgAVABIAAAAQAL//AgAVABMAAAAYAL7/AgAVABIAAAAYAL//AgAVABMAAAAWAK7/AgAVABQAAAAWAK//AgAVABUAAAAAALH/AgAVABQAAAAAALL/AgAVABUAAAD7/7H/AgAVABIAAAD7/7L/AgAVABMAAAAAALj/AgAVABQAAAAAALn/AgAVABUAAAAOAAsAAgAUABcAAAAPAAsAAgAVABcAAAAKAOj/AgAUABYAAAALAOj/AgAVABYAAAAFAOj/AgAUABYAAAAGAOj/AgAVABYAAAAMANv/AgAUABcAAAANANv/AgAVABcAAAADANv/AgAUABcAAAAEANv/AgAVABcAAAD8/77/AgAUABYAAAD9/77/AgAVABYAAAD+/77/AgAUABYAAAD//77/AgAVABYAAAASAL//AgAUABcAAAATAL//AgAVABcAAAAVAL//AgAUABcAAAAWAL//AgAVABcAAAAOAAkAAgAVABAAAAAOAAoAAgAVABEAAAAaAM3/AgAVABQAAAAaAM7/AgAVABUAAAAWANH/AgAVABEAAAAWAND/AgAVABAAAAARAPn/AgAUABYAAAASAPn/AgAVABYAAAACAPT/AgAVABQAAAACAPX/AgAVABUAAAD+//j/AgAVABAAAAD+//n/AgAVABEAAAA=")
 tile_set = ExtResource("1_yqt6i")
 
 [node name="Entities" type="Node2D" parent="." unique_id=921507487]
@@ -453,7 +454,52 @@ marker = "desert-stairs"
 
 [node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]
 position = Vector2(-8, -12)
-shape = SubResource("RectangleShape2D_64ovb")
+shape = SubResource("RectangleShape2D_4r57d")
+
+[node name="Mummy" parent="." unique_id=661908714 instance=ExtResource("19_ypl2l")]
+position = Vector2(23, 133)
+
+[node name="Mummy2" parent="." unique_id=1822652233 instance=ExtResource("19_ypl2l")]
+position = Vector2(270, 149)
+
+[node name="Mummy3" parent="." unique_id=1057563769 instance=ExtResource("19_ypl2l")]
+position = Vector2(44, -51)
+
+[node name="Mummy4" parent="." unique_id=23045459 instance=ExtResource("19_ypl2l")]
+position = Vector2(268, -127)
+
+[node name="Mummy5" parent="." unique_id=799271223 instance=ExtResource("19_ypl2l")]
+position = Vector2(425, -740)
+
+[node name="Mummy6" parent="." unique_id=1936420948 instance=ExtResource("19_ypl2l")]
+position = Vector2(378, -779)
+
+[node name="Mummy7" parent="." unique_id=61429440 instance=ExtResource("19_ypl2l")]
+position = Vector2(16, -1199)
+
+[node name="Mummy8" parent="." unique_id=622505921 instance=ExtResource("19_ypl2l")]
+position = Vector2(317, -1261)
+
+[node name="Mummy9" parent="." unique_id=1400580476 instance=ExtResource("19_ypl2l")]
+position = Vector2(7, -1074)
+
+[node name="Mummy10" parent="." unique_id=1072593437 instance=ExtResource("19_ypl2l")]
+position = Vector2(284, -1079)
+
+[node name="Mummy11" parent="." unique_id=606829602 instance=ExtResource("19_ypl2l")]
+position = Vector2(379, -1048)
+
+[node name="Mummy12" parent="." unique_id=439130876 instance=ExtResource("19_ypl2l")]
+position = Vector2(254, 34)
+
+[node name="Mummy13" parent="." unique_id=1253955480 instance=ExtResource("19_ypl2l")]
+position = Vector2(38, -136)
+
+[node name="Mummy14" parent="." unique_id=280681423 instance=ExtResource("19_ypl2l")]
+position = Vector2(73, -468)
+
+[node name="Mummy15" parent="." unique_id=195626468 instance=ExtResource("19_ypl2l")]
+position = Vector2(184, -564)
 
 [connection signal="body_entered" from="Doors/DoorSouthCloser" to="." method="_on_door_south_closer_body_entered"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]
