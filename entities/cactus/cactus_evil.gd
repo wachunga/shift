@@ -1,5 +1,8 @@
 extends StaticBody2D
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
+
 var CACTUS_BULLET = preload("res://entities/cactus/cactus-bullet.tscn")
 
 enum dir_degrees {
@@ -51,4 +54,6 @@ func _on_cooldown_timeout():
 		shoot_batch_compass()
 	else:
 		shoot_batch_diagonal()
-	
+
+func _on_health_component_hurt(_amount: int) -> void:
+	damage_flash.flash()

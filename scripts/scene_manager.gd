@@ -2,12 +2,14 @@ extends Node
 
 signal map_changed(map: Node2D)
 
-# NOTE: add new maps to the MAPS enum and map_scenes dictionary
+# NOTE: add new maps to the MAPS enum and map_scenes dictionary.
+# Scenes save exported MAPS values as integers, so never change an existing
+# value; give new maps the next unused number.
 enum MAPS {
-	test,
-	intro,
-	desert,
-	crypt
+	test = 0,
+	intro = 1,
+	desert = 2,
+	crypt = 3,
 }
 
 const map_scenes = {

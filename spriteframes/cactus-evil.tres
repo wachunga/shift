@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cfcguinb2yey7"]
 
 [ext_resource type="Texture2D" uid="uid://bvqhaos12pm4b" path="res://art/characters/cacti-tall.png" id="1_flt7e"]
+[ext_resource type="Texture2D" uid="uid://dm54yamnomvdi" path="res://art/characters/cactus-extra.png" id="2_a5auj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_flt7e"]
 atlas = ExtResource("1_flt7e")
@@ -13,6 +14,14 @@ region = Rect2(0, 32, 16, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_kmrhb"]
 atlas = ExtResource("1_flt7e")
 region = Rect2(32, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32mbr"]
+atlas = ExtResource("2_a5auj")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dsh8"]
+atlas = ExtResource("2_a5auj")
+region = Rect2(32, 0, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxd5t"]
 atlas = ExtResource("1_flt7e")
@@ -75,6 +84,17 @@ animations = [{
 }],
 "loop": 1,
 "name": &"awake",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_32mbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dsh8")
+}],
+"loop": 0,
+"name": &"dead",
 "speed": 3.0
 }, {
 "frames": [{

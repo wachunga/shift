@@ -34,12 +34,10 @@ var movement_state: MovementState = MovementState.IDLE
 var locked = false
 
 
-# FIXME: all the below need updating
-var enemy_attack_range = false
-var enemy_attack_ready = true
-
 @onready var directional_stuff: Node2D = $DirectionalStuff
 @onready var actionable_finder: Area2D = %ActionableFinder
+
+# TODO: let's use proper HitboxComponent instead of this
 @onready var attack_hitbox: Area2D = %AttackHitbox
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -99,9 +97,6 @@ func _physics_process(delta: float) -> void:
 	
 	player_movement(delta)
 	
-	# FIXME: enemy attack logic doesn't belong here
-	incoming_attack()
-	
 	rotate_hitboxes()
 	player_attack()
 
@@ -123,10 +118,12 @@ func player_attack() -> void:
 	if not health.is_alive: return
 
 	# FIXME: need a new attack animation	
-	#if Input.is_action_just_pressed("attack"):
-		#action_state = ActionState.ATTACK
-#
+	if Input.is_action_just_pressed("attack"):
+		print('we are attacking')
+		action_state = ActionState.ATTACK
+
 		#sprite.play("attack_" + get_facing_name())
+		sprite.play("attack_temp")
 		#attack_hitbox.begin_attack()
 
 func _on_map_changed(map: Node2D) -> void:
@@ -206,14 +203,6 @@ func get_facing_name() -> String:
 			#FileExport.load_game()
 			#Global.player_alive = true
 
-func incoming_attack():
-	if not health.is_alive: return
-	
-	if enemy_attack_range and enemy_attack_ready:
-		health.take_damage(10)
-		enemy_attack_ready = false
-		$attack_cooldown.start()
-
 # SIGNALS -----------------------------------------
 
 # TIMERS -----------------------------------------
@@ -241,20 +230,11 @@ func _on_animation_finished() -> void:
 		action_state = ActionState.FREE
 		attack_hitbox.end_attack()
 
-func _on_attack_cooldown_timeout() -> void:
-	enemy_attack_ready = true
-	$attack_cooldown.stop()
-
 func _on_health_regen_timer_timeout() -> void:
-	health.heal(15)
-
+	health.heal(5)
 
 func _on_death_timer_timeout() -> void:
 	pass
-	#print('showing spirit')
-	#$spirit.visible = true
-	#$load_game.visible = true
-	#
 	#show_spirit = true
 
 ## like when teleporting

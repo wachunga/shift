@@ -25,6 +25,9 @@ func _physics_process(_delta: float) -> void:
 
 	# Note: these states don't do much internally — we do everything here
 	match (state_machine.current_state.name):
+		"Dead":
+			# do nothing when dead
+			pass
 		"Asleep":
 			if distance <= wake_range:
 				# waking up
@@ -50,3 +53,7 @@ func _physics_process(_delta: float) -> void:
 func play_if_available(anim: String) -> void:
 	if sprite.sprite_frames.has_animation(anim) and sprite.animation != anim:
 		sprite.play(anim)
+
+func _on_health_component_died() -> void:
+	character.stop_shooting()
+	state_machine.change_state("Dead")

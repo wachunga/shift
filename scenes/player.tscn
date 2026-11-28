@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bqg8cs6gmvfpb" path="res://lib/battle/ExternalMotion.gd" id="6_fjrip"]
 [ext_resource type="Script" uid="uid://b4kh8ngxbvmtw" path="res://lib/dissolve/DissolveComponent.gd" id="6_ur7pv"]
 [ext_resource type="Script" uid="uid://chwpq2s48dtvk" path="res://lib/battle/HurtBoxComponent.gd" id="7_smehm"]
+[ext_resource type="Script" uid="uid://b7x4f8r16jrvc" path="res://lib/battle/HitBoxComponent.gd" id="10_d2wvv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0juu"]
 radius = 5.0
@@ -23,8 +24,6 @@ shader_parameter/shift_color = Color(1, 0.94, 0.54, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(11, 30)
-
-[sub_resource type="Theme" id="Theme_buti2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pf34l"]
 radius = 8.0
@@ -60,7 +59,7 @@ shape = SubResource("CircleShape2D_k0juu")
 material = SubResource("ShaderMaterial_ur7pv")
 position = Vector2(0, -16)
 sprite_frames = ExtResource("2_qlg0r")
-animation = &"idle_down"
+animation = &"attack_temp"
 autoplay = "idle_down"
 
 [node name="spirit" parent="." unique_id=439362046 instance=ExtResource("3_qhqgy")]
@@ -107,7 +106,7 @@ metadata/_custom_type_script = "uid://bqg8cs6gmvfpb"
 
 [node name="HurtBoxComponent" type="Area2D" parent="." unique_id=458574628 node_paths=PackedStringArray("health")]
 collision_layer = 512
-collision_mask = 384
+collision_mask = 256
 script = ExtResource("7_smehm")
 health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://chwpq2s48dtvk"
@@ -131,23 +130,24 @@ autostart = true
 [node name="death_timer" type="Timer" parent="." unique_id=430832103]
 wait_time = 5.0
 
-[node name="load_game" type="TextEdit" parent="." unique_id=519862819]
-visible = false
-top_level = true
-offset_left = -55.0
-offset_top = -55.0
-offset_right = 56.0
-offset_bottom = -34.0
-theme = SubResource("Theme_buti2")
-theme_override_constants/line_spacing = -1
-theme_override_font_sizes/font_size = 10
-text = "Load Game? Press Y"
-
 [node name="DirectionalStuff" type="Node2D" parent="." unique_id=1684006904]
 position = Vector2(0, -11)
 
+[node name="HitBoxComponent" type="Area2D" parent="DirectionalStuff" unique_id=1261384371]
+position = Vector2(0, 11)
+collision_layer = 128
+collision_mask = 512
+script = ExtResource("10_d2wvv")
+metadata/_custom_type_script = "uid://b7x4f8r16jrvc"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DirectionalStuff/HitBoxComponent" unique_id=947959626]
+position = Vector2(8, -11)
+shape = SubResource("CircleShape2D_pf34l")
+debug_color = Color(0.7848062, 0.23908862, 0.88906443, 0.41960785)
+
 [node name="AttackHitbox" type="Area2D" parent="DirectionalStuff" unique_id=1394624015]
 unique_name_in_owner = true
+visible = false
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_dqkch")

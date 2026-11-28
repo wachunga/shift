@@ -6,9 +6,16 @@
 [ext_resource type="Script" uid="uid://cfh0wghlka8ie" path="res://entities/cactus/CactusAI.gd" id="3_uv1fb"]
 [ext_resource type="Script" uid="uid://cruddi46icu8t" path="res://lib/state_machine/AsleepState.gd" id="4_aq2q1"]
 [ext_resource type="Script" uid="uid://cts17i8t2yvi2" path="res://lib/state_machine/AwakeState.gd" id="6_yjbvj"]
+[ext_resource type="Script" uid="uid://chwpq2s48dtvk" path="res://lib/battle/HurtBoxComponent.gd" id="7_61vd1"]
+[ext_resource type="Script" uid="uid://bdftrieg8qf2t" path="res://entities/cactus/deadstate.gd" id="7_mvio1"]
+[ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="8_tbl8o"]
+[ext_resource type="Script" uid="uid://bavplkljuiy7r" path="res://lib/battle/DamageFlashComponent.gd" id="9_tbl8o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
 radius = 4.013865
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh20s"]
+size = Vector2(9, 26)
 
 [node name="EvilCactus" type="StaticBody2D" unique_id=152268598]
 y_sort_enabled = true
@@ -22,7 +29,7 @@ shape = SubResource("CircleShape2D_buti2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963061650]
 sprite_frames = ExtResource("1_o8yqd")
-animation = &"sleep"
+animation = &"sleeping"
 autoplay = "sleeping"
 offset = Vector2(0, -12)
 
@@ -46,3 +53,32 @@ metadata/_custom_type_script = "uid://cruddi46icu8t"
 [node name="Awake" type="Node" parent="StateMachine" unique_id=1010009898]
 script = ExtResource("6_yjbvj")
 metadata/_custom_type_script = "uid://cts17i8t2yvi2"
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=1368284775]
+script = ExtResource("7_mvio1")
+
+[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=958703922 node_paths=PackedStringArray("health")]
+collision_layer = 512
+collision_mask = 128
+script = ExtResource("7_61vd1")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://chwpq2s48dtvk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=585726610]
+position = Vector2(-0.5, -11)
+shape = SubResource("RectangleShape2D_nh20s")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1833641646]
+script = ExtResource("8_tbl8o")
+max_health = 20
+metadata/_custom_type_script = "uid://cookrcsuwplwu"
+
+[node name="DamageFlashComponent" type="Node" parent="." unique_id=1757668124 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_tbl8o")
+sprite = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://bavplkljuiy7r"
+
+[connection signal="damaged" from="HurtBoxComponent" to="." method="_on_hurt_box_component_damaged"]
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
+[connection signal="died" from="HealthComponent" to="CactusAI" method="_on_health_component_died"]
+[connection signal="hurt" from="HealthComponent" to="." method="_on_health_component_hurt"]

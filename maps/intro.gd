@@ -18,7 +18,6 @@ func _ready() -> void:
 	player.cutscene_walk_right(0.5)
 	
 	storm.start_sandstorm()
-	# TODO: get the player walking right
 	
 	CameraShake.shake_forever(1.5, 2.0)
 	FadeTransition.fade_in(2)

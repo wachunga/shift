@@ -84,7 +84,7 @@ position = Vector2(48, 152)
 position = Vector2(40, 208)
 
 [node name="EvilCactus" parent="Entities" unique_id=871710470 instance=ExtResource("10_l4h3m")]
-position = Vector2(144, 176)
+position = Vector2(0, 64)
 
 [node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("2_cncnj")]
 position = Vector2(-3, 2)

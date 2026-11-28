@@ -22,6 +22,8 @@ func _physics_process(_delta: float) -> void:
 func _on_life_timer_timeout() -> void:
 	queue_free()
 
-func _on_hit_box_component_area_entered(_area: Area2D) -> void:
+func _on_hit_box_component_area_entered(area: Area2D) -> void:
+	if area is HurtBoxComponent and area.is_own_hitbox($HitBoxComponent):
+		return
 	# note: damage is applied by the HurtBoxComponent
 	queue_free()
