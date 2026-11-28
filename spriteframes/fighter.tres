@@ -1,6 +1,23 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://da2f1skbxur5w"]
 
 [ext_resource type="Texture2D" uid="uid://clva7rpe1jn6x" path="res://art/ShiftArt.png" id="1_is0qg"]
+[ext_resource type="Texture2D" uid="uid://dk7baiseh1bp" path="res://art/characters/mummy-extra.png" id="1_j68j5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5i1wc"]
+atlas = ExtResource("1_j68j5")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvspk"]
+atlas = ExtResource("1_j68j5")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogqdo"]
+atlas = ExtResource("1_j68j5")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ife8"]
+atlas = ExtResource("1_j68j5")
+region = Rect2(16, 32, 16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j68j5"]
 atlas = ExtResource("1_is0qg")
@@ -68,6 +85,23 @@ region = Rect2(128, 288, 16, 32)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5i1wc")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_xvspk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogqdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ife8")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j68j5")

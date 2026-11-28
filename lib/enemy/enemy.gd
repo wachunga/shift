@@ -14,15 +14,29 @@ class_name Enemy extends CharacterBody2D
 		if is_inside_tree():
 			update_configuration_warnings()
 
+@export var collision: CollisionShape2D
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var facing := "down"
+var is_dead := false
 
 func _ready() -> void:
 	# The setter runs before the node is ready when loading from a scene, so apply here.
 	apply_appearance()
 
+func die() -> void:
+	is_dead = true
+	velocity = Vector2.ZERO
+	if sprite.sprite_frames.has_animation("dead"):
+		sprite.play("dead")
+	if collision:
+		# don't block the player, eg in hallways
+		collision.set_deferred("disabled", true)
+
 func _physics_process(_delta: float) -> void:
+	if is_dead:
+		return
 	move_and_slide()
 	update_animation()
 

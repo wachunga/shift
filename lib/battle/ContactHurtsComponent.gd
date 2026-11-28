@@ -18,7 +18,7 @@ func _ready() -> void:
 	damage_timer.timeout.connect(_on_damage_timer_timeout)
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is HurtBoxComponent and damage_timer.is_stopped():
+	if area is HurtBoxComponent and not area.is_own_hitbox(self) and damage_timer.is_stopped():
 		damage_timer.start()
 
 func _on_area_exited(_area: Area2D) -> void:
@@ -32,6 +32,17 @@ func _on_damage_timer_timeout() -> void:
 func _get_overlapping_hurtboxes() -> Array[HurtBoxComponent]:
 	var hurtboxes: Array[HurtBoxComponent] = []
 	for area in get_overlapping_areas():
-		if area is HurtBoxComponent:
+		if area is HurtBoxComponent and not area.is_own_hitbox(self):
 			hurtboxes.append(area)
 	return hurtboxes
+	
+func disable():
+	_set_shapes_disabled(true)
+
+func _set_shapes_disabled(value: bool) -> void:
+	for child in get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			child.set_deferred("disabled", value)
+
+	
+	

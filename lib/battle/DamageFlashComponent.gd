@@ -2,6 +2,7 @@ class_name DamageFlashComponent extends Node
 
 @export var sprite: AnimatedSprite2D
 @export var flash_duration: float = 0.1
+@export var health_component: HealthComponent
 
 var flash_tween: Tween
 var shader_material: ShaderMaterial
@@ -14,6 +15,8 @@ func _ready() -> void:
 	shader_material = ShaderMaterial.new()
 	shader_material.shader = DAMAGE_FLASH_SHADER
 	shader_material.set_shader_parameter(SHADER_PARAMETER_NAME, 0.0)
+	if health_component:
+		health_component.hurt.connect(_on_hurt)
 
 func flash() -> void:
 	# stop anything running
@@ -37,3 +40,6 @@ func _restore_material() -> void:
 	if sprite.material == shader_material:
 		sprite.material = previous_material
 	previous_material = null
+
+func _on_hurt(_amount: int):
+	flash()
