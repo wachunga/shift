@@ -24,15 +24,143 @@ texture = ExtResource("1_4ignj")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1336112716]
+[node name="title small" type="RichTextLabel" parent="." unique_id=1336112716]
+visible = false
 texture_filter = 1
 layout_mode = 0
 offset_left = 3.0
-offset_top = 88.0
+offset_top = 96.0
 offset_right = 317.0
-offset_bottom = 117.0
+offset_bottom = 125.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[color=#eee]the[/color]"
+horizontal_alignment = 1
+
+[node name="title medium" type="RichTextLabel" parent="." unique_id=979456843]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 105.0
+offset_right = 317.0
+offset_bottom = 134.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[tornado radius=1.7]Cube[/tornado]"
+horizontal_alignment = 1
+
+[node name="title small2" type="RichTextLabel" parent="." unique_id=1535929219]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 121.0
+offset_right = 317.0
+offset_bottom = 132.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[color=#eee]of[/color]"
+horizontal_alignment = 1
+
+[node name="title xl" type="RichTextLabel" parent="." unique_id=1292637312]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 132.0
+offset_right = 317.0
+offset_bottom = 161.0
 theme_override_fonts/normal_font = ExtResource("2_wosw1")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[wave amp=15 freq=2]eliri[/wave]"
+text = "[wave amp=15 freq=2]Eliri[/wave]"
+horizontal_alignment = 1
+
+[node name="Title" type="Control" parent="." unique_id=1316198474]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title small" type="RichTextLabel" parent="Title" unique_id=1625267875]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 96.0
+offset_right = 317.0
+offset_bottom = 125.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[tornado radius=0.25 freq=-1][color=#ffffffbb]the[/color][/tornado]"
+horizontal_alignment = 1
+
+[node name="title medium" type="RichTextLabel" parent="Title" unique_id=862240047]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 105.0
+offset_right = 317.0
+offset_bottom = 134.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[tornado radius=1]Cube[/tornado]"
+horizontal_alignment = 1
+
+[node name="title small2" type="RichTextLabel" parent="Title" unique_id=73551592]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 121.0
+offset_right = 317.0
+offset_bottom = 152.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[tornado radius=0.25 freq=-1][color=#ffffffbb]of[/color][/tornado]"
+horizontal_alignment = 1
+
+[node name="title xl" type="RichTextLabel" parent="Title" unique_id=406424654]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 131.0
+offset_right = 317.0
+offset_bottom = 160.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[tornado radius=1.4 freq=-1]Eliri[/tornado]"
+horizontal_alignment = 1
+
+[node name="Instructions" type="Control" parent="." unique_id=46311899]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="press play" type="RichTextLabel" parent="Instructions" unique_id=2017361246]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 163.0
+offset_right = 317.0
+offset_bottom = 179.0
+theme_override_fonts/normal_font = ExtResource("2_wosw1")
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[pulse freq=1 color=#ffffffdd]press any key to start[/pulse]"
 horizontal_alignment = 1
