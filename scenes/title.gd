@@ -1,5 +1,24 @@
 extends Control
 
+@onready var title: Control = $Title
+@onready var instructions: Control = $Instructions
+
+func _ready() -> void:
+	title.modulate.a = 0.0
+	instructions.modulate.a = 0.0
+	
+	await get_tree().create_timer(0.5).timeout
+	
+	var fade_in = create_tween()
+	fade_in.tween_property(title, "modulate:a", 1.0, 4)
+	
+	await get_tree().create_timer(6).timeout
+	
+	var fade_in2 = create_tween()
+	fade_in2.tween_property(instructions, "modulate:a", 1.0, 1)
+	#instructions.modulate.a = 1.0
+
+
 func _input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		start_game()
