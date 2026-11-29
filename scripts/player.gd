@@ -110,17 +110,23 @@ func rotate_hitboxes() -> void:
 		Facing.LEFT:
 			directional_stuff.rotation_degrees = 180
 
+# we save this because it needs to vary according to the sword art
+var DEFAULT_HITBOX_POSITION = Vector2(0, 11)
+
 func player_attack() -> void:
 	if not health.is_alive: return
 
-	# FIXME: need a new attack animation	
 	if Input.is_action_just_pressed("attack"):
 		print('we are attacking')
 		action_state = ActionState.ATTACK
-
-		#sprite.play("attack_" + get_facing_name())
+		
+		sprite.play("attack_" + get_facing_name())
+		# FIXME: other directions
+		if facing == Facing.UP:
+			attack_hitbox.position.x = 7
+		else:
+			attack_hitbox.position = DEFAULT_HITBOX_POSITION
 		attack_hitbox.enable()
-		sprite.play("attack_temp")
 
 func _on_map_changed(map: Node2D) -> void:
 	var bounds = map.get_camera_bounds()
@@ -221,6 +227,7 @@ func _on_animation_finished() -> void:
 	if action_state == ActionState.ATTACK:
 		action_state = ActionState.FREE
 		attack_hitbox.disable()
+		print('attack over')
 
 func _on_health_regen_timer_timeout() -> void:
 	health.heal(5)

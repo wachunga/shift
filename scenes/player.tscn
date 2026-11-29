@@ -23,8 +23,8 @@ shader_parameter/shift_color = Color(1, 0.94, 0.54, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(11, 30)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pf34l"]
-radius = 8.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ur7pv"]
+size = Vector2(17.000004, 29)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mfi6g"]
 radius = 7.0
@@ -57,10 +57,8 @@ shape = SubResource("CircleShape2D_k0juu")
 material = SubResource("ShaderMaterial_ur7pv")
 position = Vector2(0, -16)
 sprite_frames = ExtResource("2_qlg0r")
-animation = &"attack_temp"
+animation = &"attack_up"
 autoplay = "idle_down"
-frame = 1
-frame_progress = 1.0
 
 [node name="MapCamera" type="Camera2D" parent="." unique_id=480392670]
 limit_left = 0
@@ -135,8 +133,8 @@ active_on_start = false
 metadata/_custom_type_script = "uid://b7x4f8r16jrvc"
 
 [node name="AttackCollisionShape" type="CollisionShape2D" parent="DirectionalStuff/AttackHitBoxComponent" unique_id=947959626]
-position = Vector2(8, -11)
-shape = SubResource("CircleShape2D_pf34l")
+position = Vector2(11.5, -12.500001)
+shape = SubResource("RectangleShape2D_ur7pv")
 debug_color = Color(0.7848062, 0.23908862, 0.88906443, 0.41960785)
 
 [node name="InteractDirection" type="Marker2D" parent="DirectionalStuff" unique_id=1482070419]

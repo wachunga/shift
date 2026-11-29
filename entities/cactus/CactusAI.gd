@@ -47,9 +47,8 @@ func _physics_process(_delta: float) -> void:
 			else:
 				# if not already, start shooting
 				if sprite.animation != "shoot":
-					pass
-					#character.start_shooting()
-					#play_if_available("shoot")
+					character.start_shooting()
+					play_if_available("shoot")
 
 func play_if_available(anim: String) -> void:
 	if sprite.sprite_frames.has_animation(anim) and sprite.animation != anim:
