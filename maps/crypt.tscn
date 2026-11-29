@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dcfibwl16bysr" path="res://maps/crypt.gd" id="1_64ovb"]
 [ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_yqt6i"]
+[ext_resource type="AudioStream" uid="uid://dojh5r6k555d1" path="res://audio/CryptSong.wav" id="2_4r57d"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="3_s7hj8"]
 [ext_resource type="PackedScene" uid="uid://b3khe7vxk70t4" path="res://entities/spike/spike.tscn" id="4_afdmx"]
 [ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="4_nd6su"]
@@ -26,13 +27,14 @@ size = Vector2(49, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(50, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r57d"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypl2l"]
 resource_local_to_scene = true
 size = Vector2(16, 8)
 
 [node name="Crypt" type="Node2D" unique_id=444327619]
 y_sort_enabled = true
 script = ExtResource("1_64ovb")
+music = ExtResource("2_4r57d")
 
 [node name="Darkness" type="CanvasLayer" parent="." unique_id=1603625966]
 layer = -1
@@ -98,6 +100,51 @@ position = Vector2(136, -856)
 sprite_frames = ExtResource("11_qveoe")
 dialogue_resource = ExtResource("12_eb2df")
 dialogue_key = "diesel"
+
+[node name="Mummy" parent="Entities" unique_id=661908714 instance=ExtResource("19_ypl2l")]
+position = Vector2(23, 133)
+
+[node name="Mummy2" parent="Entities" unique_id=1822652233 instance=ExtResource("19_ypl2l")]
+position = Vector2(270, 149)
+
+[node name="Mummy3" parent="Entities" unique_id=1057563769 instance=ExtResource("19_ypl2l")]
+position = Vector2(44, -51)
+
+[node name="Mummy4" parent="Entities" unique_id=23045459 instance=ExtResource("19_ypl2l")]
+position = Vector2(268, -127)
+
+[node name="Mummy5" parent="Entities" unique_id=799271223 instance=ExtResource("19_ypl2l")]
+position = Vector2(425, -740)
+
+[node name="Mummy6" parent="Entities" unique_id=1936420948 instance=ExtResource("19_ypl2l")]
+position = Vector2(378, -779)
+
+[node name="Mummy7" parent="Entities" unique_id=61429440 instance=ExtResource("19_ypl2l")]
+position = Vector2(16, -1199)
+
+[node name="Mummy8" parent="Entities" unique_id=622505921 instance=ExtResource("19_ypl2l")]
+position = Vector2(317, -1261)
+
+[node name="Mummy9" parent="Entities" unique_id=1400580476 instance=ExtResource("19_ypl2l")]
+position = Vector2(7, -1074)
+
+[node name="Mummy10" parent="Entities" unique_id=1072593437 instance=ExtResource("19_ypl2l")]
+position = Vector2(284, -1079)
+
+[node name="Mummy11" parent="Entities" unique_id=606829602 instance=ExtResource("19_ypl2l")]
+position = Vector2(379, -1048)
+
+[node name="Mummy12" parent="Entities" unique_id=439130876 instance=ExtResource("19_ypl2l")]
+position = Vector2(254, 34)
+
+[node name="Mummy13" parent="Entities" unique_id=1253955480 instance=ExtResource("19_ypl2l")]
+position = Vector2(38, -136)
+
+[node name="Mummy14" parent="Entities" unique_id=280681423 instance=ExtResource("19_ypl2l")]
+position = Vector2(73, -468)
+
+[node name="Mummy15" parent="Entities" unique_id=195626468 instance=ExtResource("19_ypl2l")]
+position = Vector2(184, -564)
 
 [node name="MapArrival - stairs" parent="." unique_id=1031078801 instance=ExtResource("3_s7hj8")]
 z_index = 4096
@@ -454,52 +501,7 @@ marker = "desert-stairs"
 
 [node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]
 position = Vector2(-8, -12)
-shape = SubResource("RectangleShape2D_4r57d")
-
-[node name="Mummy" parent="." unique_id=661908714 instance=ExtResource("19_ypl2l")]
-position = Vector2(23, 133)
-
-[node name="Mummy2" parent="." unique_id=1822652233 instance=ExtResource("19_ypl2l")]
-position = Vector2(270, 149)
-
-[node name="Mummy3" parent="." unique_id=1057563769 instance=ExtResource("19_ypl2l")]
-position = Vector2(44, -51)
-
-[node name="Mummy4" parent="." unique_id=23045459 instance=ExtResource("19_ypl2l")]
-position = Vector2(268, -127)
-
-[node name="Mummy5" parent="." unique_id=799271223 instance=ExtResource("19_ypl2l")]
-position = Vector2(425, -740)
-
-[node name="Mummy6" parent="." unique_id=1936420948 instance=ExtResource("19_ypl2l")]
-position = Vector2(378, -779)
-
-[node name="Mummy7" parent="." unique_id=61429440 instance=ExtResource("19_ypl2l")]
-position = Vector2(16, -1199)
-
-[node name="Mummy8" parent="." unique_id=622505921 instance=ExtResource("19_ypl2l")]
-position = Vector2(317, -1261)
-
-[node name="Mummy9" parent="." unique_id=1400580476 instance=ExtResource("19_ypl2l")]
-position = Vector2(7, -1074)
-
-[node name="Mummy10" parent="." unique_id=1072593437 instance=ExtResource("19_ypl2l")]
-position = Vector2(284, -1079)
-
-[node name="Mummy11" parent="." unique_id=606829602 instance=ExtResource("19_ypl2l")]
-position = Vector2(379, -1048)
-
-[node name="Mummy12" parent="." unique_id=439130876 instance=ExtResource("19_ypl2l")]
-position = Vector2(254, 34)
-
-[node name="Mummy13" parent="." unique_id=1253955480 instance=ExtResource("19_ypl2l")]
-position = Vector2(38, -136)
-
-[node name="Mummy14" parent="." unique_id=280681423 instance=ExtResource("19_ypl2l")]
-position = Vector2(73, -468)
-
-[node name="Mummy15" parent="." unique_id=195626468 instance=ExtResource("19_ypl2l")]
-position = Vector2(184, -564)
+shape = SubResource("RectangleShape2D_ypl2l")
 
 [connection signal="body_entered" from="Doors/DoorSouthCloser" to="." method="_on_door_south_closer_body_entered"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]
