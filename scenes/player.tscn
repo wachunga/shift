@@ -57,8 +57,10 @@ shape = SubResource("CircleShape2D_k0juu")
 material = SubResource("ShaderMaterial_ur7pv")
 position = Vector2(0, -16)
 sprite_frames = ExtResource("2_qlg0r")
-animation = &"attack_up"
+animation = &"attack_right"
 autoplay = "idle_down"
+frame = 2
+frame_progress = 1.0
 
 [node name="MapCamera" type="Camera2D" parent="." unique_id=480392670]
 limit_left = 0
@@ -121,7 +123,7 @@ autostart = true
 wait_time = 5.0
 
 [node name="DirectionalStuff" type="Node2D" parent="." unique_id=1684006904]
-position = Vector2(0, -11)
+position = Vector2(0, -11.000001)
 
 [node name="AttackHitBoxComponent" type="Area2D" parent="DirectionalStuff" unique_id=1261384371]
 unique_name_in_owner = true

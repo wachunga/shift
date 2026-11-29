@@ -121,11 +121,14 @@ func player_attack() -> void:
 		action_state = ActionState.ATTACK
 		
 		sprite.play("attack_" + get_facing_name())
-		# FIXME: other directions
+		attack_hitbox.position = DEFAULT_HITBOX_POSITION
 		if facing == Facing.UP:
 			attack_hitbox.position.x = 7
-		else:
-			attack_hitbox.position = DEFAULT_HITBOX_POSITION
+		elif facing == Facing.DOWN:
+			attack_hitbox.position.x = -3
+		elif facing == Facing.RIGHT:
+			attack_hitbox.position.y = 5
+		
 		attack_hitbox.enable()
 
 func _on_map_changed(map: Node2D) -> void:
