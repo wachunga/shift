@@ -236,7 +236,20 @@ func _on_health_regen_timer_timeout() -> void:
 	health.heal(5)
 
 func _on_death_timer_timeout() -> void:
-	pass
+	await SceneManager.restart_current_map(2.0)
+
+## called by SceneManager when the map restarts after death
+func revive() -> void:
+	health.revive()
+	Global.player_alive = true
+	action_state = ActionState.FREE
+	attack_hitbox.disable()
+	external_motion.knockback_velocity = Vector2.ZERO
+	velocity = Vector2.ZERO
+	facing = Facing.DOWN
+	movement_state = MovementState.IDLE
+	sprite.play("idle_down")
+	unlock_movement()
 
 ## like when teleporting
 func dissolve() -> void:

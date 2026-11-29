@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://djcg4t17ig0xt"]
+
+[ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_fdpe3"]
+[ext_resource type="Script" uid="uid://cfwe5htbqtjo2" path="res://lib/map_transfer/map_arrival.gd" id="2_ov0mq"]
+[ext_resource type="FontFile" uid="uid://dfpqej60t7331" path="res://art/fonts/perfect-dos-vga-437.woff" id="3_6a2y6"]
+
+[sub_resource type="GDScript" id="GDScript_og3y8"]
+script/source = "extends BaseMap
+
+func _input(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		restart()
+
+	elif event is InputEventMouseButton and event.pressed:
+		restart()
+
+func restart():
+	FadeTransition.fade_out()
+	await FadeTransition.on_fade_out_complete
+	get_tree().reload_current_scene()
+"
+
+[node name="GameOver" type="Node2D" unique_id=444327619]
+y_sort_enabled = true
+script = SubResource("GDScript_og3y8")
+
+[node name="Control" type="Control" parent="." unique_id=1653954860]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -157.0
+offset_top = -80.0
+offset_right = 163.0
+offset_bottom = 100.0
+
+[node name="TitleLabel" type="RichTextLabel" parent="Control" unique_id=1993935937]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 41.0
+offset_right = 317.0
+offset_bottom = 70.0
+theme_override_fonts/normal_font = ExtResource("3_6a2y6")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave amp=15 freq=2]Game Over[/wave]"
+horizontal_alignment = 1
+
+[node name="base" type="TileMapLayer" parent="." unique_id=1178275691]
+z_index = -2
+tile_set = ExtResource("1_fdpe3")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=847044086]
+tile_set = ExtResource("1_fdpe3")
+
+[node name="Objects" type="TileMapLayer" parent="." unique_id=618899534]
+
+[node name="Entities" type="Node2D" parent="." unique_id=921507487]
+y_sort_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=616446851]
+visible = false
+
+[node name="Blackness" type="ColorRect" parent="CanvasLayer" unique_id=617979587]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.3137255)
+z_index = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RPGMapArrival" type="Marker2D" parent="." unique_id=2023969758]
+z_index = 4096
+z_as_relative = false
+position = Vector2(2, 32)
+script = ExtResource("2_ov0mq")
+arrival_id = "start"
+metadata/_custom_type_script = "uid://cfwe5htbqtjo2"

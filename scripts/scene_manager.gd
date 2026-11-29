@@ -3,13 +3,13 @@ extends Node
 signal map_changed(map: Node2D)
 
 # NOTE: add new maps to the MAPS enum and map_scenes dictionary.
-# Scenes save exported MAPS values as integers, so never change an existing
-# value; give new maps the next unused number.
+# Scenes save exported MAPS values as integers, so never change an existing value
 enum MAPS {
 	test = 0,
 	intro = 1,
 	desert = 2,
 	crypt = 3,
+	gameover = 4,
 }
 
 const map_scenes = {
@@ -17,7 +17,7 @@ const map_scenes = {
 	MAPS.intro: "res://maps/intro.tscn",
 	MAPS.desert: "res://maps/desert.tscn",
 	MAPS.crypt: "res://maps/crypt.tscn",
-	#MAPS.world: "res://maps/world.tscn",
+	MAPS.gameover: "res://maps/gameover.tscn",
 }
 
 var pending_player_position := Vector2.ZERO
@@ -27,6 +27,10 @@ var pending_preserve_y := false
 
 var current_map_id: MAPS
 var current_map: BaseMap
+
+## Where the player entered the current map; used to respawn after death
+var respawn_position := Vector2.ZERO
+var pending_respawn := false
 
 func change_map(
 	map: MAPS,
@@ -64,6 +68,22 @@ func teleport_player(
 
 	position_player(current_map, arrival_marker, player_position, preserve_x, preserve_y)
 
+## Reloads a fresh copy of the current map and respawns the player where they entered it
+func restart_current_map(fade_seconds: float = 0.5) -> void:
+	assert(current_map, "A map must be loaded before restarting")
+
+	var map_host = get_tree().get_first_node_in_group("map_host")
+	assert(map_host, "Map host must exist")
+
+	FadeTransition.fade_out(fade_seconds)
+	await FadeTransition.on_fade_out_complete
+
+	pending_respawn = true
+	map_host.load_map(map_scenes[current_map_id])
+
+	FadeTransition.fade_in()
+	await FadeTransition.on_fade_in_complete
+
 # maps call this when they're ready
 # this announces the transition to other things like player
 func map_loaded(map: BaseMap) -> void:
@@ -72,7 +92,13 @@ func map_loaded(map: BaseMap) -> void:
 	current_map_id = map_id
 	current_map = map
 
-	if pending_arrival_marker:
+	var player = get_tree().get_first_node_in_group("player")
+
+	if pending_respawn:
+		if player:
+			player.global_position = respawn_position
+			player.revive()
+	elif pending_arrival_marker:
 		position_player(
 			map,
 			pending_arrival_marker,
@@ -80,7 +106,16 @@ func map_loaded(map: BaseMap) -> void:
 			pending_preserve_x,
 			pending_preserve_y,
 		)
+		if player:
+			respawn_position = player.global_position
+	else:
+		var start := find_starting_position(map)
+		if start:
+			respawn_position = start.global_position
+			if player:
+				player.global_position = respawn_position
 
+	pending_respawn = false
 	pending_player_position = Vector2.ZERO
 	pending_arrival_marker = ""
 	pending_preserve_x = false
@@ -98,3 +133,10 @@ func position_player(map: BaseMap, marker: String, old_position: Vector2, preser
 		player.global_position = Vector2(destX, destY)
 	else:
 		push_error("Persistent player not found")
+
+
+func find_starting_position(map: BaseMap) -> StartingPosition:
+	for node in map.find_children("*", "Marker2D", true, false):
+		if node is StartingPosition:
+			return node
+	return null

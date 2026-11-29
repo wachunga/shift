@@ -40,7 +40,7 @@ func play_dialogue() -> void:
 	await balloon.tree_exited
 	
 	dialogue_done.emit()
-	
+
 @onready var transfer: RPGMapTransfer = $RPGMapTransfer
 
 func end_intro() -> void:

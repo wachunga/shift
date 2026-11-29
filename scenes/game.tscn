@@ -2,8 +2,29 @@
 
 [ext_resource type="Script" uid="uid://dqnv1sjkuoh5v" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" uid="uid://7s7rilp87l3v" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://ca11ecnya0qjr" path="res://lib/map_transfer/map_transfer.gd" id="3_lnu2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+resource_local_to_scene = true
+size = Vector2(32, 32)
 
 [node name="Game" type="Node2D" unique_id=231189078 groups=["map_host"]]
 script = ExtResource("1_game")
 
 [node name="Player" parent="." unique_id=299526748 instance=ExtResource("2_player")]
+
+[node name="GameOverTransfer" type="Area2D" parent="." unique_id=905771149]
+unique_name_in_owner = true
+position = Vector2(0, 136)
+script = ExtResource("3_lnu2h")
+destination = 4
+marker = "start"
+metadata/_custom_type_script = "uid://ca11ecnya0qjr"
+
+[node name="shape" type="CollisionShape2D" parent="GameOverTransfer" unique_id=2014012040]
+z_index = 4096
+z_as_relative = false
+position = Vector2(-204, 131)
+shape = SubResource("RectangleShape2D_lbhrr")
+disabled = true
+debug_color = Color(0.9411765, 0, 0.6156863, 0.41960785)

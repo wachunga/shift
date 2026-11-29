@@ -19,13 +19,16 @@ func take_damage(amount: int) -> void:
 	if not is_alive or amount <= 0:
 		return
 
-	print("damage! ", amount)
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	hurt.emit(amount)
 
 	if not is_alive:
 		died.emit()
+
+func revive() -> void:
+	health = max_health
+	health_changed.emit(health, max_health)
 
 func heal(amount: int) -> void:
 	if not is_alive or amount <= 0:
