@@ -1,9 +1,13 @@
 extends Control
 
+@export var title_music: AudioStream
+
 @onready var title: Control = $Title
 @onready var instructions: Control = $Instructions
 
 func _ready() -> void:
+	AudioManager.play_bgm(title_music, "title", 1.0)
+	
 	title.modulate.a = 0.0
 	instructions.modulate.a = 0.0
 	

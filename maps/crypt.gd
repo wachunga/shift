@@ -1,5 +1,7 @@
 extends BaseMap
 
+@export var music: AudioStream
+
 @onready var plate_group_ps: Node2D = $"Plates/PlateGroup-PS"
 
 @onready var spike_group_1: Node2D = $Spikes/SpikeGroup1
@@ -8,6 +10,9 @@ extends BaseMap
 @onready var spike_group_4: Node2D = $Spikes/SpikeGroup4
 @onready var spike_group_5: Node2D = $Spikes/SpikeGroup5
 
+func _ready() -> void:
+	super()
+	AudioManager.change_bgm(music, "crypt")
 
 ## called when any plates in PlateGroup1 are activated
 func _on_pressure_plate_1_activated(_value: bool) -> void:

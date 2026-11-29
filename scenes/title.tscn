@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dlo35qg6kecvr" path="res://art/bgs/title.png" id="1_4ignj"]
 [ext_resource type="Script" uid="uid://b0yxskacgkots" path="res://scenes/title.gd" id="1_p6dhs"]
+[ext_resource type="AudioStream" uid="uid://b27xlshm3t434" path="res://audio/TitleSong.wav" id="2_pyl7j"]
 [ext_resource type="FontFile" uid="uid://dfpqej60t7331" path="res://art/fonts/perfect-dos-vga-437.woff" id="2_wosw1"]
 
 [node name="TitleScreen" type="Control" unique_id=633652120]
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_p6dhs")
+title_music = ExtResource("2_pyl7j")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1937038682]
 layout_mode = 1

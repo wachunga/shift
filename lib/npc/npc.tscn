@@ -21,7 +21,6 @@ script = ExtResource("1_v7238")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
 position = Vector2(0, -39.393936)
-animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976924209]
 position = Vector2(-3.0303028, 0)
