@@ -1,10 +1,10 @@
 ~ start
 [next=1]
-[speed=2][center]The storms kept getting stronger.[/center][next=4]
+[speed=2][center]Deep in the Sirocco Desert lies the fabled Cube of Eliri, whose ancient magic does something cool..[/center][next=7]
 [next=1]
-[speed=2][center]I had to keep going.[/center][next=4]
+[speed=2][center]The exact whereabouts of the cube have been lost to time, but many still seek its power.[/center][next=7]
 [next=1]
-[speed=2][center]The cube was calling to me.[/center][next=4]
+[speed=2][center]Raya, a young but capable warrior, also seeks the cube, intent on harnessing it's power to save her tribe.[/center][next=7]
 [next=1]
-[speed=2][center]I had sand up my nose.[/center][next=4]
+[speed=2][center]But the Sirocco Desert is harsh and unwelcoming, and there are others who seek the cube for themselves.[/center][next=7]
 => END
