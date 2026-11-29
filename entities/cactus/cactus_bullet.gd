@@ -8,6 +8,12 @@ var spawnPos: Vector2
 
 var direction: Vector2
 
+## Global rect of the shooter's sprite; the bullet stays y-sorted (behind it) until it leaves this
+var shooter_rect: Rect2
+
+## Drawn above tilemap layers (z 0) once clear of the shooter
+const ABOVE_TILES_Z_INDEX := 1
+
 func _ready() -> void:
 	global_position = spawnPos
 	
@@ -18,6 +24,8 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	velocity = direction
 	move_and_slide()
+	if z_index != ABOVE_TILES_Z_INDEX and not shooter_rect.grow(4).has_point(global_position):
+		z_index = ABOVE_TILES_Z_INDEX
 
 func _on_life_timer_timeout() -> void:
 	queue_free()

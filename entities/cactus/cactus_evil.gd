@@ -46,7 +46,14 @@ func shoot(angle: float):
 	instance.angle = angle
 	# 1px above cactus base so y-sort draws the bullet behind
 	instance.spawnPos = global_position + Vector2(0, -1)
+	instance.shooter_rect = _sprite_global_rect()
 	add_child(instance)
+
+func _sprite_global_rect() -> Rect2:
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var size := texture.get_size() * sprite.global_scale.abs()
+	var center := sprite.global_position + sprite.offset * sprite.global_scale
+	return Rect2(center - size / 2, size)
 
 func _on_cooldown_timeout():
 	count += 1
