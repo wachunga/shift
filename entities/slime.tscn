@@ -1,7 +1,6 @@
-[gd_scene format=3 uid="uid://8i1o51gl5qst"]
+[gd_scene format=3 uid="uid://x2kfnq0xxbk"]
 
 [ext_resource type="Texture2D" uid="uid://c52ifwmdgbqoi" path="res://art/characters/slime.png" id="1_371uh"]
-[ext_resource type="Script" uid="uid://bse6fiyunsi7a" path="res://scripts/slime.gd" id="1_p2gj0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aq06o"]
 atlas = ExtResource("1_371uh")
@@ -296,7 +295,6 @@ radius = 48.0
 radius = 16.0
 
 [node name="slime" type="CharacterBody2D" unique_id=1992285551]
-script = ExtResource("1_p2gj0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1430358135]
 position = Vector2(0, -3)

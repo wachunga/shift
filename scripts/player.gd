@@ -191,11 +191,6 @@ func get_facing_name() -> String:
 			return "right"
 	return "down"
 
-#func death():
-		#if Input.is_action_just_pressed("Yes"):
-			#FileExport.load_game()
-			#Global.player_alive = true
-
 # SIGNALS -----------------------------------------
 
 # TIMERS -----------------------------------------
