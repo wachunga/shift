@@ -15,6 +15,7 @@ class_name Enemy extends CharacterBody2D
 			update_configuration_warnings()
 
 @export var collision: CollisionShape2D
+@export var external_motion: ExternalMotion
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -34,10 +35,18 @@ func die() -> void:
 		# don't block the player, eg in hallways
 		collision.set_deferred("disabled", true)
 
-func _physics_process(_delta: float) -> void:
-	if is_dead:
-		return
+func _physics_process(delta: float) -> void:
+	if is_dead: return
+	
+	if external_motion and external_motion.is_knocked_back():
+		# Knockback overrides everything else
+		velocity = external_motion.knockback_velocity
+
 	move_and_slide()
+
+	if external_motion:
+		external_motion.update_motion(delta)
+	
 	update_animation()
 
 func apply_appearance() -> void:

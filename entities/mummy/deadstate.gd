@@ -1,6 +1,7 @@
 extends State
 
-@onready var character: Enemy = $"../.."
+@export var character: CharacterBody2D
 
 func enter():
-	character.die()
+	if character:
+		character.die()

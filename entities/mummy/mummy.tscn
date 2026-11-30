@@ -55,12 +55,13 @@ radius = 7.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(9, 31)
 
-[node name="Mummy" type="CharacterBody2D" unique_id=661908714 node_paths=PackedStringArray("collision")]
+[node name="Mummy" type="CharacterBody2D" unique_id=661908714 node_paths=PackedStringArray("collision", "external_motion")]
 collision_layer = 8
 collision_mask = 11
 motion_mode = 1
 script = ExtResource("1_23dto")
 collision = NodePath("CollisionShape2D")
+external_motion = NodePath("ExternalMotion")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1607198415]
 material = SubResource("ShaderMaterial_buti2")
@@ -96,13 +97,15 @@ metadata/_custom_type_script = "uid://bwucnh8mtq42o"
 [node name="Follow" type="Node" parent="StateMachine" unique_id=223131518 node_paths=PackedStringArray("character")]
 script = ExtResource("5_dke34")
 character = NodePath("../..")
+move_speed = 35.0
 metadata/_custom_type_script = "uid://ghhvcp1y1wx5"
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1679215720]
 script = ExtResource("9_y5mfw")
 
-[node name="Dead" type="Node" parent="StateMachine" unique_id=1498646096]
+[node name="Dead" type="Node" parent="StateMachine" unique_id=1498646096 node_paths=PackedStringArray("character")]
 script = ExtResource("10_f2p8c")
+character = NodePath("../..")
 
 [node name="ContactHurtsComponent" type="Area2D" parent="." unique_id=1548827809]
 position = Vector2(0, -1)
