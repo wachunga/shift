@@ -8,12 +8,12 @@
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_o1157"]
 [ext_resource type="Script" uid="uid://ghhvcp1y1wx5" path="res://lib/state_machine/FollowState.gd" id="5_dke34"]
 [ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="5_kvfc5"]
-[ext_resource type="Script" uid="uid://do75jo4osyf4f" path="res://lib/state_machine/AttackPlayerState.gd" id="7_7t2cc"]
 [ext_resource type="Script" uid="uid://k8y2aag0r76d" path="res://entities/mummy/bump_attack.gd" id="9_y5mfw"]
 [ext_resource type="Script" uid="uid://kxu8lixaomxk" path="res://entities/mummy/deadstate.gd" id="10_f2p8c"]
 [ext_resource type="Script" uid="uid://chwpq2s48dtvk" path="res://lib/battle/HurtBoxComponent.gd" id="10_q7evx"]
 [ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="11_jihb2"]
 [ext_resource type="Script" uid="uid://bavplkljuiy7r" path="res://lib/battle/DamageFlashComponent.gd" id="12_mevhn"]
+[ext_resource type="Script" uid="uid://bqg8cs6gmvfpb" path="res://lib/battle/ExternalMotion.gd" id="15_cy5kh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_buti2"]
 shader = ExtResource("2_7t2cc")
@@ -98,13 +98,7 @@ script = ExtResource("5_dke34")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://ghhvcp1y1wx5"
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=962399319 node_paths=PackedStringArray("character")]
-script = ExtResource("7_7t2cc")
-character = NodePath("../..")
-damage = 0
-metadata/_custom_type_script = "uid://do75jo4osyf4f"
-
-[node name="BumpAttack" type="Node" parent="StateMachine" unique_id=1679215720]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1679215720]
 script = ExtResource("9_y5mfw")
 
 [node name="Dead" type="Node" parent="StateMachine" unique_id=1498646096]
@@ -116,18 +110,18 @@ collision_layer = 256
 collision_mask = 512
 script = ExtResource("5_kvfc5")
 damage_interval = 0.75
-damage = 2
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=1189559610]
 shape = SubResource("CircleShape2D_7t2cc")
 debug_color = Color(0.91934186, 0.1318962, 0.6196589, 0.41960785)
 
-[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=833216886 node_paths=PackedStringArray("health")]
+[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=833216886 node_paths=PackedStringArray("health", "motion")]
 collision_layer = 1024
 collision_mask = 128
 script = ExtResource("10_q7evx")
 health = NodePath("../HealthComponent")
+motion = NodePath("../ExternalMotion")
 metadata/_custom_type_script = "uid://chwpq2s48dtvk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=1751550234]
@@ -136,7 +130,7 @@ shape = SubResource("RectangleShape2D_buti2")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1229085882]
 script = ExtResource("11_jihb2")
-max_health = 10
+max_health = 30
 metadata/_custom_type_script = "uid://cookrcsuwplwu"
 
 [node name="DamageFlashComponent" type="Node" parent="." unique_id=1221255676 node_paths=PackedStringArray("sprite", "health_component")]
@@ -144,5 +138,9 @@ script = ExtResource("12_mevhn")
 sprite = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bavplkljuiy7r"
+
+[node name="ExternalMotion" type="Node" parent="." unique_id=1786532301]
+script = ExtResource("15_cy5kh")
+metadata/_custom_type_script = "uid://bqg8cs6gmvfpb"
 
 [connection signal="died" from="HealthComponent" to="BasicEnemyAI" method="_on_health_component_died"]
