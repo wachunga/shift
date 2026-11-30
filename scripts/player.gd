@@ -46,7 +46,7 @@ func _ready() -> void:
 
 	sprite.animation_finished.connect(_on_animation_finished)
 	
-	health.health_changed.connect(_on_health_changed)
+	#health.health_changed.connect(_on_health_changed)
 	health.hurt.connect(_on_hurt)
 	health.died.connect(_on_died)
 
@@ -194,14 +194,14 @@ func get_facing_name() -> String:
 # SIGNALS -----------------------------------------
 
 # TIMERS -----------------------------------------
-
-func _on_health_changed(hp: int, max_hp: int) -> void:
-	$health_bar.value = hp
-	
-	if hp >= max_hp:
-		$health_bar.visible = false
-	else:
-		$health_bar.visible = true	
+#
+#func _on_health_changed(hp: int, max_hp: int) -> void:
+	#$health_bar.value = hp
+	#
+	#if hp >= max_hp:
+		#$health_bar.visible = false
+	#else:
+		#$health_bar.visible = true	
 
 func _on_hurt(_amount: int) -> void:
 	damage_flash.flash()
@@ -209,7 +209,7 @@ func _on_hurt(_amount: int) -> void:
 func _on_died() -> void:
 	Global.player_alive = false
 	sprite.play("dead")
-	$health_bar.visible = false
+	#$health_bar.visible = false
 	$death_timer.start()
 
 func _on_animation_finished() -> void:
@@ -219,7 +219,8 @@ func _on_animation_finished() -> void:
 		print('attack over')
 
 func _on_health_regen_timer_timeout() -> void:
-	health.heal(5)
+	pass
+	#health.heal(5)
 
 func _on_death_timer_timeout() -> void:
 	await SceneManager.restart_current_map(2.0)
@@ -254,4 +255,6 @@ func cutscene_down():
 
 func turn_down():
 	facing = Facing.DOWN
+	movement_state = MovementState.IDLE
+	#velocity = Vector2.ZERO
 	update_movement_animation()

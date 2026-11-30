@@ -1,6 +1,6 @@
 ~ start
-$> cutscene.wait(1)
 $> player.turn_down()
+$> cutscene.wait(1)
 $> cutscene.pan_camera(camera_position)
 $> cutscene.wait(1)
 $> npc1.play_animation("flex_down")

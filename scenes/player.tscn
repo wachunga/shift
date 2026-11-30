@@ -21,7 +21,7 @@ shader_parameter/band_height = 3.0
 shader_parameter/shift_color = Color(1, 0.94, 0.54, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
-size = Vector2(11, 31)
+size = Vector2(11, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ur7pv"]
 size = Vector2(17.000004, 29)
@@ -107,7 +107,7 @@ metadata/_custom_type_script = "uid://chwpq2s48dtvk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=1971897759]
 z_index = -1
-position = Vector2(-0.5, -15.5)
+position = Vector2(-0.5, -11)
 shape = SubResource("RectangleShape2D_buti2")
 debug_color = Color(0.9283309, 0.25495282, 0.22032094, 0.41960785)
 

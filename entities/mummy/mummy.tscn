@@ -20,7 +20,7 @@ shader = ExtResource("2_7t2cc")
 shader_parameter/flash_amount = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_leohr"]
-radius = 6.0
+radius = 2.0
 height = 12.0
 
 [sub_resource type="Animation" id="Animation_5i74r"]
@@ -49,9 +49,6 @@ _data = {
 &"walk": SubResource("Animation_6ok4a")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7t2cc"]
-radius = 7.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(9, 31)
 
@@ -70,7 +67,8 @@ sprite_frames = ExtResource("3_f2p8c")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93319856]
-position = Vector2(0, -2)
+position = Vector2(1, -2)
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_leohr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1912136064]
@@ -115,9 +113,11 @@ script = ExtResource("5_kvfc5")
 damage_interval = 0.75
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=1189559610]
-shape = SubResource("CircleShape2D_7t2cc")
-debug_color = Color(0.91934186, 0.1318962, 0.6196589, 0.41960785)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=1168960457]
+position = Vector2(1, -1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_leohr")
+debug_color = Color(0.8124292, 0.23045146, 0.83614296, 0.41960785)
 
 [node name="HurtBoxComponent" type="Area2D" parent="." unique_id=833216886 node_paths=PackedStringArray("health", "motion")]
 collision_layer = 1024
