@@ -89,6 +89,8 @@ func _physics_process(delta: float) -> void:
 	if Global.dialogue_in_progress or action_state == ActionState.ATTACK or locked:
 		velocity = Vector2.ZERO
 		move_and_slide()
+		movement_state = MovementState.IDLE
+		update_movement_animation()
 		return
 	
 	player_movement(delta)
