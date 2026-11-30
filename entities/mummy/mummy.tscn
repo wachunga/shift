@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_o1157"]
 [ext_resource type="Script" uid="uid://ghhvcp1y1wx5" path="res://lib/state_machine/FollowState.gd" id="5_dke34"]
 [ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="5_kvfc5"]
-[ext_resource type="Script" uid="uid://do75jo4osyf4f" path="res://lib/state_machine/AttackPlayerState.gd" id="7_7t2cc"]
 [ext_resource type="Script" uid="uid://k8y2aag0r76d" path="res://entities/mummy/bump_attack.gd" id="9_y5mfw"]
 [ext_resource type="Script" uid="uid://kxu8lixaomxk" path="res://entities/mummy/deadstate.gd" id="10_f2p8c"]
 [ext_resource type="Script" uid="uid://chwpq2s48dtvk" path="res://lib/battle/HurtBoxComponent.gd" id="10_q7evx"]
@@ -99,13 +98,7 @@ script = ExtResource("5_dke34")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://ghhvcp1y1wx5"
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=962399319 node_paths=PackedStringArray("character")]
-script = ExtResource("7_7t2cc")
-character = NodePath("../..")
-damage = 0
-metadata/_custom_type_script = "uid://do75jo4osyf4f"
-
-[node name="BumpAttack" type="Node" parent="StateMachine" unique_id=1679215720]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1679215720]
 script = ExtResource("9_y5mfw")
 
 [node name="Dead" type="Node" parent="StateMachine" unique_id=1498646096]
@@ -117,7 +110,6 @@ collision_layer = 256
 collision_mask = 512
 script = ExtResource("5_kvfc5")
 damage_interval = 0.75
-damage = 2
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=1189559610]
