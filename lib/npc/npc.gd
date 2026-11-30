@@ -117,7 +117,6 @@ func _physics_process(delta: float) -> void:
 	# check if cutscene is controlling
 	if is_guided:
 		var direction = global_position.direction_to(destination)
-		print('moving toward dest', walking)
 		velocity = direction * move_speed
 		move_and_slide()
 		update_facing(velocity)
