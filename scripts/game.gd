@@ -17,6 +17,9 @@ func _ready() -> void:
 	var spawn := find_player_start()
 	if spawn:
 		player.global_position = spawn.global_position
+		
+		
+	
 
 func load_map(scene_path: String) -> void:
 	var map_scene := load(scene_path) as PackedScene

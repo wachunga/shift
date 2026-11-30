@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c47x0tx4tc3o5"]
+
+[ext_resource type="Texture2D" uid="uid://befevfuxj035p" path="res://art/ui/Heart-Full.png" id="1_s8lmh"]
+
+[node name="Heart" type="TextureRect" unique_id=1225902871]
+texture = ExtResource("1_s8lmh")
+stretch_mode = 5

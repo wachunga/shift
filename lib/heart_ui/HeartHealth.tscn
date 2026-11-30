@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://qa6t6yp02f5m"]
+
+[ext_resource type="Script" uid="uid://m8jvhx2kx6wx" path="res://lib/heart_ui/h_box_container.gd" id="1_gkx1i"]
+[ext_resource type="Script" uid="uid://bne347hi6vby4" path="res://lib/heart_ui/heart_health.gd" id="1_k753m"]
+[ext_resource type="PackedScene" uid="uid://c47x0tx4tc3o5" path="res://lib/heart_ui/Heart.tscn" id="3_yrl14"]
+
+[node name="HeartHealth" type="CanvasLayer" unique_id=1294474853 groups=["hud"]]
+script = ExtResource("1_k753m")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1692730786]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -56.0
+offset_right = -4.0
+offset_bottom = 16.0
+grow_horizontal = 0
+theme_override_constants/margin_right = -4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1820319689]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 2
+script = ExtResource("1_gkx1i")
+heart_scene = ExtResource("3_yrl14")
+
+[node name="Heart" parent="MarginContainer/HBoxContainer" unique_id=1225902871 instance=ExtResource("3_yrl14")]
+layout_mode = 2
+
+[node name="Heart2" parent="MarginContainer/HBoxContainer" unique_id=238234400 instance=ExtResource("3_yrl14")]
+layout_mode = 2
+
+[node name="Heart3" parent="MarginContainer/HBoxContainer" unique_id=477356189 instance=ExtResource("3_yrl14")]
+layout_mode = 2

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uwelgvucdouu"
-path="res://.godot/imported/buttons_pushed1.png-ed8879f7f10293439719dad36f9ba0a2.ctex"
+uid="uid://befevfuxj035p"
+path="res://.godot/imported/Heart-Full.png-2147e22cbfab7decebf5538769030a7c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ui/buttons_pushed1.png"
-dest_files=["res://.godot/imported/buttons_pushed1.png-ed8879f7f10293439719dad36f9ba0a2.ctex"]
+source_file="res://art/ui/Heart-Full.png"
+dest_files=["res://.godot/imported/Heart-Full.png-2147e22cbfab7decebf5538769030a7c.ctex"]
 
 [params]
 

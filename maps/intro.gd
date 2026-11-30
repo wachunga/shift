@@ -14,6 +14,7 @@ func _ready() -> void:
 	
 	player = get_tree().get_first_node_in_group("player")
 	player.lock_movement()
+	get_tree().call_group("hud", "hide")
 	await wait(0.1)
 	player.cutscene_walk_right(0.5)
 	
@@ -50,5 +51,6 @@ func end_intro() -> void:
 	await FadeTransition.on_fade_transition_complete
 	CameraShake.stop_shake()
 	transfer._on_body_entered(player)
+	get_tree().call_group("hud", "show")
 	player.unlock_movement()
 	

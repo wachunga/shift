@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ytfa6trn1u1j"
-path="res://.godot/imported/Menu_english.png-3b95f5a362d0ca9d9b2dc363c43373b2.ctex"
+uid="uid://m1871w8xmq5d"
+path="res://.godot/imported/Heart-Empty.png-b57d4b3c6e4114bcbae9f99cd749223f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ui/Menu_english.png"
-dest_files=["res://.godot/imported/Menu_english.png-3b95f5a362d0ca9d9b2dc363c43373b2.ctex"]
+source_file="res://art/ui/Heart-Empty.png"
+dest_files=["res://.godot/imported/Heart-Empty.png-b57d4b3c6e4114bcbae9f99cd749223f.ctex"]
 
 [params]
 

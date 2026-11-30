@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ru7y8jkdfh87"
-path="res://.godot/imported/background.png-761898b5313f7c45e6ea28d878605395.ctex"
+uid="uid://barokd06pti5q"
+path="res://.godot/imported/Heart-Half.png-188434f5eaf2f1527410501369d65a0a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ui/background.png"
-dest_files=["res://.godot/imported/background.png-761898b5313f7c45e6ea28d878605395.ctex"]
+source_file="res://art/ui/Heart-Half.png"
+dest_files=["res://.godot/imported/Heart-Half.png-188434f5eaf2f1527410501369d65a0a.ctex"]
 
 [params]
 
