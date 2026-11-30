@@ -6,6 +6,8 @@ class_name HitBoxComponent extends Area2D
 ## Bullets should be active always, swords only when swung
 @export var active_on_start := true
 
+@export var knockback_strength: float = 200.0
+
 func _ready() -> void:
 	_set_shapes_disabled(!active_on_start)
 

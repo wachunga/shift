@@ -75,10 +75,6 @@ func check_actionables():
 		if actionable.has_method("action"):
 			actionable.action()
 			return
-	#if actionables.size() > 0:
-		#var actionable = actionables.get(0)
-		#actionable.action()
-		#return
 
 func _physics_process(delta: float) -> void:
 	# lock movement while in dialogue or when swinging

@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://chwpq2s48dtvk" path="res://lib/battle/HurtBoxComponent.gd" id="10_q7evx"]
 [ext_resource type="Script" uid="uid://cookrcsuwplwu" path="res://lib/battle/HealthComponent.gd" id="11_jihb2"]
 [ext_resource type="Script" uid="uid://bavplkljuiy7r" path="res://lib/battle/DamageFlashComponent.gd" id="12_mevhn"]
+[ext_resource type="Script" uid="uid://bqg8cs6gmvfpb" path="res://lib/battle/ExternalMotion.gd" id="15_cy5kh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_buti2"]
 shader = ExtResource("2_7t2cc")
@@ -123,11 +124,12 @@ metadata/_custom_type_script = "uid://db6clctmbm5ol"
 shape = SubResource("CircleShape2D_7t2cc")
 debug_color = Color(0.91934186, 0.1318962, 0.6196589, 0.41960785)
 
-[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=833216886 node_paths=PackedStringArray("health")]
+[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=833216886 node_paths=PackedStringArray("health", "motion")]
 collision_layer = 1024
 collision_mask = 128
 script = ExtResource("10_q7evx")
 health = NodePath("../HealthComponent")
+motion = NodePath("../ExternalMotion")
 metadata/_custom_type_script = "uid://chwpq2s48dtvk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=1751550234]
@@ -136,7 +138,7 @@ shape = SubResource("RectangleShape2D_buti2")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1229085882]
 script = ExtResource("11_jihb2")
-max_health = 10
+max_health = 30
 metadata/_custom_type_script = "uid://cookrcsuwplwu"
 
 [node name="DamageFlashComponent" type="Node" parent="." unique_id=1221255676 node_paths=PackedStringArray("sprite", "health_component")]
@@ -144,5 +146,9 @@ script = ExtResource("12_mevhn")
 sprite = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bavplkljuiy7r"
+
+[node name="ExternalMotion" type="Node" parent="." unique_id=1786532301]
+script = ExtResource("15_cy5kh")
+metadata/_custom_type_script = "uid://bqg8cs6gmvfpb"
 
 [connection signal="died" from="HealthComponent" to="BasicEnemyAI" method="_on_health_component_died"]

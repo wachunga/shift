@@ -29,7 +29,7 @@ func get_force_velocity(position: Vector2) -> Vector2:
 	
 	return total
 
-func apply_knockback(direction: Vector2, strength: float) -> void:
+func apply_knockback(direction: Vector2, strength: float = 20) -> void:
 	knockback_velocity = direction.normalized() * strength
 
 func is_knocked_back() -> bool:

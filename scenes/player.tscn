@@ -21,7 +21,7 @@ shader_parameter/band_height = 3.0
 shader_parameter/shift_color = Color(1, 0.94, 0.54, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
-size = Vector2(11, 30)
+size = Vector2(11, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ur7pv"]
 size = Vector2(17.000004, 29)
@@ -57,10 +57,8 @@ shape = SubResource("CircleShape2D_k0juu")
 material = SubResource("ShaderMaterial_ur7pv")
 position = Vector2(0, -16)
 sprite_frames = ExtResource("2_qlg0r")
-animation = &"attack_right"
+animation = &"walk_down"
 autoplay = "idle_down"
-frame = 2
-frame_progress = 1.0
 
 [node name="MapCamera" type="Camera2D" parent="." unique_id=480392670]
 limit_left = 0
@@ -99,16 +97,17 @@ metadata/_custom_type_script = "uid://b4kh8ngxbvmtw"
 script = ExtResource("6_fjrip")
 metadata/_custom_type_script = "uid://bqg8cs6gmvfpb"
 
-[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=458574628 node_paths=PackedStringArray("health")]
+[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=458574628 node_paths=PackedStringArray("health", "motion")]
 collision_layer = 512
 collision_mask = 256
 script = ExtResource("7_smehm")
 health = NodePath("../HealthComponent")
+motion = NodePath("../ExternalMotion")
 metadata/_custom_type_script = "uid://chwpq2s48dtvk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=1971897759]
 z_index = -1
-position = Vector2(-0.5, -16)
+position = Vector2(-0.5, -15.5)
 shape = SubResource("RectangleShape2D_buti2")
 debug_color = Color(0.9283309, 0.25495282, 0.22032094, 0.41960785)
 
