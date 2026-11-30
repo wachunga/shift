@@ -50,10 +50,6 @@ func _ready() -> void:
 	health.hurt.connect(_on_hurt)
 	health.died.connect(_on_died)
 
-# TODO: can we remove this now? other code should prefer get group "player"
-func player():
-	pass
-
 func _on_dialogue_started(_resource):
 	Global.dialogue_in_progress = true
 
@@ -89,16 +85,15 @@ func _physics_process(delta: float) -> void:
 	if Global.dialogue_in_progress or action_state == ActionState.ATTACK or locked:
 		velocity = Vector2.ZERO
 		move_and_slide()
-		movement_state = MovementState.IDLE
-		update_movement_animation()
+		# TODO: maybe locked needs this?
+		#movement_state = MovementState.IDLE
+		#update_movement_animation()
 		return
 	
 	player_movement(delta)
 	
 	rotate_hitboxes()
 	player_attack()
-
-	#death() 
 
 ## important for attacks and actionables
 func rotate_hitboxes() -> void:
@@ -182,8 +177,6 @@ func player_movement(delta: float):
 	update_movement_animation()
 
 func update_movement_animation() -> void:
-	#sprite.flip_h = facing == Facing.LEFT
-
 	var prefix := "walk_" if movement_state == MovementState.WALK else "idle_"
 	var anim_name = prefix + get_facing_name()
 	
