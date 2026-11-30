@@ -62,8 +62,8 @@ var facing := Vector2.DOWN
 var walking := false
 var is_interacting := false
 
-## controlled by a cutscene so don't update animations etc
-var locked := false
+## animation started by a cutscene; blocks automatic animation/movement until cleared
+var animation_override := ""
 var is_guided := false
 var destination := Vector2.ZERO
 var original_collision_layer: int
@@ -111,7 +111,7 @@ func apply_appearance() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint() or locked:
+	if Engine.is_editor_hint():
 		return
 	
 	# check if cutscene is controlling
@@ -125,6 +125,10 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(destination) < 3.0:
 			global_position = destination
 			stop_moving()
+		return
+	
+	if not animation_override.is_empty():
+		velocity = Vector2.ZERO
 		return
 	
 	if is_interacting or movement_mode == MovementMode.STATIONARY:
@@ -164,6 +168,9 @@ func update_animation() -> void:
 	if not is_node_ready() or sprite.sprite_frames == null:
 		return
 	
+	if not animation_override.is_empty() and not Engine.is_editor_hint():
+		return
+	
 	var direction_name := "down"
 
 	if facing == Vector2.UP:
@@ -195,6 +202,7 @@ func _on_actioned() -> void:
 		return
 		
 	is_interacting = true
+	animation_override = ""
 	
 	# turn to face the player
 	var player := get_tree().get_first_node_in_group("player") as Node2D
@@ -224,18 +232,13 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 # Cutscene stuff
 
-## lock the character so that specified animations will play instead of being overridden
-func lock():
-	locked = true
-
-func unlock():
-	locked = false
-	
 func turn_left():
+	animation_override = ""
 	facing = Vector2.LEFT
 	update_animation()
 
 func turn_right():
+	animation_override = ""
 	facing = Vector2.RIGHT
 	update_animation()
 
@@ -244,6 +247,7 @@ func turn_right():
 ## we skip collisions to avoid never arriving
 func move_to(target: Vector2):
 	print('moving to')
+	animation_override = ""
 	collision_layer = 0
 	collision_mask = 0
 	destination = target
@@ -257,15 +261,21 @@ func stop_moving():
 	collision_layer = original_collision_layer
 	collision_mask = original_collision_mask
 
-
-## find the facing direction from a speed (important for move_to)
-func update_facing(velocity: Vector2):
-	if velocity.length() > 0:
-		if abs(velocity.x) > abs(velocity.y):
-			facing = Vector2.RIGHT if velocity.x > 0 else Vector2.LEFT
+## find the facing direction from a velocity (important for move_to)
+func update_facing(vel: Vector2):
+	if vel.length() > 0:
+		if abs(vel.x) > abs(vel.y):
+			facing = Vector2.RIGHT if vel.x > 0 else Vector2.LEFT
 		else:
-			facing = Vector2.DOWN if velocity.y > 0 else Vector2.UP
+			facing = Vector2.DOWN if vel.y > 0 else Vector2.UP
 
+## play a cutscene animation
+## it stays until stop_animation(), a turn, move_to, or interaction
 func play_animation(anim_name: String):
+	animation_override = anim_name
 	sprite.play(anim_name)
+
+func stop_animation():
+	animation_override = ""
+	update_animation()
 	
