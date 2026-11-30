@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dtv3qi1vyibkf" path="res://entities/mummy/mummy.gd" id="1_23dto"]
 [ext_resource type="Shader" uid="uid://cwbt5qm6lkl8l" path="res://lib/battle/DamageFlash.gdshader" id="2_7t2cc"]
-[ext_resource type="SpriteFrames" uid="uid://da2f1skbxur5w" path="res://spriteframes/fighter.tres" id="2_dke34"]
 [ext_resource type="Script" uid="uid://dnfpq0r242g4b" path="res://lib/enemy/BasicEnemyAI.gd" id="3_7x7mf"]
+[ext_resource type="SpriteFrames" uid="uid://cjf1od1r6xek2" path="res://spriteframes/mummy.tres" id="3_f2p8c"]
 [ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="3_orlg0"]
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_o1157"]
 [ext_resource type="Script" uid="uid://ghhvcp1y1wx5" path="res://lib/state_machine/FollowState.gd" id="5_dke34"]
@@ -65,10 +65,8 @@ collision = NodePath("CollisionShape2D")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1607198415]
 material = SubResource("ShaderMaterial_buti2")
 position = Vector2(0, -15)
-sprite_frames = ExtResource("2_dke34")
-animation = &"dead"
-frame = 3
-frame_progress = 1.0
+sprite_frames = ExtResource("3_f2p8c")
+animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93319856]
 position = Vector2(0, -2)

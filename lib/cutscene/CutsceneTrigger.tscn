@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://75bjro6jykd1"]
+
+[ext_resource type="Script" uid="uid://d11uef35r7pn1" path="res://lib/cutscene/cutscene_trigger.gd" id="1_winvn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
+size = Vector2(26, 23)
+
+[node name="CutsceneTrigger" type="Area2D" unique_id=1794463548]
+collision_layer = 2
+script = ExtResource("1_winvn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2001532381]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_buti2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

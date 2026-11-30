@@ -1,29 +1,27 @@
 [gd_scene format=3 uid="uid://bv6vp34r3mnl7"]
 
 [ext_resource type="Script" uid="uid://bu0hypnra0ow1" path="res://lib/npc/npc.gd" id="1_v7238"]
+[ext_resource type="SpriteFrames" uid="uid://4rjoa1gglfar" path="res://spriteframes/diesel.tres" id="2_twd0r"]
 [ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="3_hd2q5"]
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_twd0r"]
 [ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="5_nfj3w"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l1xio"]
-radius = 6.0606055
-height = 36.363636
+radius = 2.9999998
+height = 13.939394
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
-radius = 36.363632
+radius = 9.0
 
 [node name="NPC" type="CharacterBody2D" unique_id=1618558699]
-scale = Vector2(0.33, 0.33)
 collision_layer = 8
 collision_mask = 11
 motion_mode = 1
 script = ExtResource("1_v7238")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
-position = Vector2(0, -39.393936)
+sprite_frames = ExtResource("2_twd0r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976924209]
-position = Vector2(-3.0303028, 0)
+position = Vector2(-0.030302763, -1)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_l1xio")
 
@@ -34,8 +32,15 @@ script = ExtResource("3_hd2q5")
 metadata/_custom_type_script = "uid://cqcur1rm7433g"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=153133365]
+position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_buti2")
 debug_color = Color(0.7419392, 0.33586353, 0.81623834, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
+position = Vector2(0, -15.393936)
+sprite_frames = ExtResource("2_twd0r")
+animation = &"idle_down"
+frame_progress = 0.0871872
 
 [node name="StateMachine" type="Node" parent="." unique_id=1197647325 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_nfj3w")

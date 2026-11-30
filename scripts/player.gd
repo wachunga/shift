@@ -267,3 +267,7 @@ func cutscene_walk_right(speed: float = 1.0):
 	
 func cutscene_down():
 	sprite.play("down")
+
+func turn_down():
+	facing = Facing.DOWN
+	update_movement_animation()

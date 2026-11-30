@@ -1,8 +1,7 @@
 @tool
-extends CharacterBody2D
 
 ## A reusable character that can talk and do simple things like wander.
-class_name NPC
+class_name NPC extends CharacterBody2D
 
 enum MovementMode {
 	STATIONARY,
@@ -45,8 +44,6 @@ var starting_direction: int = 0:
 @export_range(0.2, 10.0, 0.1) var min_wait := 1.0
 @export_range(0.2, 10.0, 0.1) var max_wait := 3.0
 
-# TODO: wander radius has bugs
-#@export_range(8.0, 256.0, 8.0) var wander_radius := 48.0
 
 @onready var actionable: DialogueActionable2D = $DialogueActionable2D
 
@@ -65,6 +62,14 @@ var facing := Vector2.DOWN
 var walking := false
 var is_interacting := false
 
+## controlled by a cutscene so don't update animations etc
+var locked := false
+var is_guided := false
+var destination := Vector2.ZERO
+var original_collision_layer: int
+var original_collision_mask: int
+
+
 # delay until choosing next action
 var action_timer := 0.0
 
@@ -78,6 +83,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
+	original_collision_layer = collision_layer
+	original_collision_mask = collision_mask
+	
 	rng.randomize()
 	motion_mode = MOTION_MODE_FLOATING
 	home_position = global_position
@@ -88,7 +96,9 @@ func _ready() -> void:
 	actionable.actioned.connect(_on_actioned)
 	actionable.dialogue_ended.connect(func(): is_interacting = false)
 
-	choose_next_action()
+	# Start idle so the editor-set starting_direction is respected
+	walking = false
+	action_timer = rng.randf_range(min_wait, max_wait)
 
 
 func apply_appearance() -> void:
@@ -101,7 +111,20 @@ func apply_appearance() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint():
+	if Engine.is_editor_hint() or locked:
+		return
+	
+	# check if cutscene is controlling
+	if is_guided:
+		var direction = global_position.direction_to(destination)
+		print('moving toward dest', walking)
+		velocity = direction * move_speed
+		move_and_slide()
+		update_facing(velocity)
+		update_animation()
+		if global_position.distance_to(destination) < 3.0:
+			global_position = destination
+			stop_moving()
 		return
 	
 	if is_interacting or movement_mode == MovementMode.STATIONARY:
@@ -116,12 +139,6 @@ func _physics_process(delta: float) -> void:
 		choose_next_action()
 
 	if walking:
-		# don't wander too far from starting position
-		#if global_position.distance_to(home_position) >= wander_radius:
-			#walking = false
-			#velocity = Vector2.ZERO
-			#action_timer = rng.randf_range(min_wait, max_wait)
-		#else:
 		velocity = facing * move_speed
 		move_and_slide()
 
@@ -204,3 +221,51 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append("NPC has no dialogue key.")
 
 	return warnings
+
+# Cutscene stuff
+
+## lock the character so that specified animations will play instead of being overridden
+func lock():
+	locked = true
+
+func unlock():
+	locked = false
+	
+func turn_left():
+	facing = Vector2.LEFT
+	update_animation()
+
+func turn_right():
+	facing = Vector2.RIGHT
+	update_animation()
+
+## move and animate as needed to arrive at destination
+## script can check is_guided to see if they've arrived yet
+## we skip collisions to avoid never arriving
+func move_to(target: Vector2):
+	print('moving to')
+	collision_layer = 0
+	collision_mask = 0
+	destination = target
+	walking = true
+	is_guided = true
+
+func stop_moving():
+	print('stopping')
+	is_guided = false
+	velocity = Vector2.ZERO
+	collision_layer = original_collision_layer
+	collision_mask = original_collision_mask
+
+
+## find the facing direction from a speed (important for move_to)
+func update_facing(velocity: Vector2):
+	if velocity.length() > 0:
+		if abs(velocity.x) > abs(velocity.y):
+			facing = Vector2.RIGHT if velocity.x > 0 else Vector2.LEFT
+		else:
+			facing = Vector2.DOWN if velocity.y > 0 else Vector2.UP
+
+func play_animation(anim_name: String):
+	sprite.play(anim_name)
+	

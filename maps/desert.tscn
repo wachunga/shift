@@ -10,10 +10,15 @@
 [ext_resource type="PackedScene" uid="uid://cflmqrud6g5vo" path="res://entities/storm/storm.tscn" id="10_bq566"]
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
+[ext_resource type="SpriteFrames" uid="uid://cudlhdi1rdqv6" path="res://spriteframes/seaceress.tres" id="11_jgljq"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="13_bq566"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="14_fiw1n"]
+[ext_resource type="PackedScene" uid="uid://75bjro6jykd1" path="res://lib/cutscene/CutsceneTrigger.tscn" id="15_vsu8o"]
+[ext_resource type="Resource" uid="uid://dso0f2pd6nrop" path="res://dialogue/desert-cutscene1.dialogue" id="16_b7wly"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="16_pq1yd"]
+[ext_resource type="Script" uid="uid://dmrsuys6n3lhu" path="res://lib/cutscene/CutsceneManager.gd" id="17_jgljq"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="18_b7wly"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
@@ -33,7 +38,7 @@ size = Vector2(810, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fiw1n"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jgljq"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
@@ -285,7 +290,7 @@ position = Vector2(-758, -497)
 position = Vector2(-845, -816)
 
 [node name="StartingPosition" parent="Objects" unique_id=1387291900 instance=ExtResource("5_fiw1n")]
-position = Vector2(-1532, -553)
+position = Vector2(-1564, -553)
 
 [node name="EvilCactus" parent="Objects" unique_id=2049271655 instance=ExtResource("6_k8hng")]
 position = Vector2(-1085, -755)
@@ -312,6 +317,7 @@ position = Vector2(87, -138)
 y_sort_enabled = true
 
 [node name="Mage" parent="Entities" unique_id=1618558699 instance=ExtResource("4_3113s")]
+visible = false
 position = Vector2(-472.00003, -136)
 sprite_frames = ExtResource("5_jx1o8")
 movement_mode = 1
@@ -320,6 +326,17 @@ min_wait = 3.0
 max_wait = 3.7
 dialogue_resource = ExtResource("7_kgo0y")
 dialogue_key = "mage"
+
+[node name="Diesel" parent="Entities" unique_id=1601891962 instance=ExtResource("4_3113s")]
+position = Vector2(-888, -189)
+starting_direction = 2
+move_speed = 40.0
+
+[node name="Blaze" parent="Entities" unique_id=431789604 instance=ExtResource("4_3113s")]
+position = Vector2(-816, -176)
+sprite_frames = ExtResource("11_jgljq")
+starting_direction = 2
+move_speed = 40.0
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=966126087]
 
@@ -357,7 +374,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Crypt" index="0" unique_id=1205507659]
 position = Vector2(-194, -431)
-shape = SubResource("RectangleShape2D_fiw1n")
+shape = SubResource("RectangleShape2D_jgljq")
 
 [node name="MapArrival - Stairs" parent="." unique_id=356577702 instance=ExtResource("16_pq1yd")]
 z_index = 4096
@@ -368,7 +385,7 @@ arrival_id = "desert-stairs"
 [node name="MapArrival - West" parent="." unique_id=665017737 instance=ExtResource("16_pq1yd")]
 z_index = 4096
 z_as_relative = false
-position = Vector2(-1528, -508)
+position = Vector2(-918, -368)
 arrival_id = "desert-west"
 
 [node name="Mummy" parent="." unique_id=661908714 instance=ExtResource("13_bq566")]
@@ -385,5 +402,33 @@ position = Vector2(8, -194)
 
 [node name="Mummy5" parent="." unique_id=1969806459 instance=ExtResource("13_bq566")]
 position = Vector2(177, -141)
+
+[node name="Cutscene stuff" type="Node2D" parent="." unique_id=1117635401]
+position = Vector2(-752, -256)
+
+[node name="CutsceneTrigger" parent="Cutscene stuff" unique_id=1794463548 node_paths=PackedStringArray("cutscene_manager") instance=ExtResource("15_vsu8o")]
+position = Vector2(-176, -76)
+dialogue = ExtResource("16_b7wly")
+cutscene_manager = NodePath("../CutsceneManager")
+
+[node name="CutsceneManager" type="Node" parent="Cutscene stuff" unique_id=73254098 node_paths=PackedStringArray("camera_position", "npc1", "npc2", "destination1")]
+script = ExtResource("17_jgljq")
+camera_position = NodePath("../CameraPosition")
+npc1 = NodePath("../../Entities/Diesel")
+npc2 = NodePath("../../Entities/Blaze")
+destination1 = NodePath("../WalkEastDestination")
+metadata/_custom_type_script = "uid://dmrsuys6n3lhu"
+
+[node name="DialogueStateContext" type="Node" parent="Cutscene stuff" unique_id=812385504 node_paths=PackedStringArray("target")]
+script = ExtResource("18_b7wly")
+alias = "cutscene"
+target = NodePath("../CutsceneManager")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="CameraPosition" type="Marker2D" parent="Cutscene stuff" unique_id=1712759190]
+position = Vector2(-101, 73)
+
+[node name="WalkEastDestination" type="Marker2D" parent="Cutscene stuff" unique_id=433484653]
+position = Vector2(64, 64)
 
 [editable path="MapTransfer - Crypt"]

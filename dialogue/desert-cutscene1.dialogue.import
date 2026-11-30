@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dso0f2pd6nrop"
+path="res://.godot/imported/desert-cutscene1.dialogue-d83e6d0963593d105d16ceec628754cb.tres"
+
+[deps]
+
+source_file="res://dialogue/desert-cutscene1.dialogue"
+dest_files=["res://.godot/imported/desert-cutscene1.dialogue-d83e6d0963593d105d16ceec628754cb.tres"]
+
+[params]
+
+defaults=true
