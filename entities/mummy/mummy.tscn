@@ -112,6 +112,7 @@ collision_layer = 256
 collision_mask = 512
 script = ExtResource("5_kvfc5")
 damage_interval = 0.75
+damage = 5
 metadata/_custom_type_script = "uid://db6clctmbm5ol"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="ContactHurtsComponent" unique_id=1168960457]
