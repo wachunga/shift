@@ -7,53 +7,29 @@ else:
 
 
 ~ teleport_ps
-Looks shiny. Should I touch it?
-- Yes
-	$> crypt.teleport("pn")
-	=> END
-- No way!
+$> crypt.teleport("pn")
 => END
 
 ~ teleport_pn
-Go again?
-- Yes
-	$> crypt.teleport("ps")
-	=> END
-- No
+$> crypt.teleport("ps")
 => END
 
 
 ~ teleport_be
-Shall I?
-- Yes
-	$> crypt.teleport("bw")
-	=> END
-- No way!
+$> crypt.teleport("bw")
 => END
 
 ~ teleport_bw
-I could get used to this.
-- Let's go
-	$> crypt.teleport("be")
-	=> END
-- No thanks
+$> crypt.teleport("be")
 => END
 
 
 ~ teleport_gs
-Getting the hang of this!
-- Yes
-	$> crypt.teleport("gn")
-	=> END
-- Maybe later
+$> crypt.teleport("gn")
 => END
 
 ~ teleport_gn
-Here we go.
-- Fine
-	$> crypt.teleport("gs")
-	=> END
-- ...
+$> crypt.teleport("gs")
 => END
 
 ~ cube_found
