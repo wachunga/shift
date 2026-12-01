@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bpl5rs3tcqlca"]
 
 [ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_bhknf"]
-[ext_resource type="AudioStream" uid="uid://ckcq8y72md560" path="res://audio/DesertSong.wav" id="1_fiw1n"]
+[ext_resource type="AudioStream" uid="uid://0l40j8ab8akc" path="res://audio/DesertSong 2.wav" id="1_mgddf"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="4_3113s"]
 [ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="5_jx1o8"]
 [ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="6_k8hng"]
@@ -200,7 +200,7 @@ region = Rect2(48, 0, 16, 32)
 atlas = ExtResource("14_fwc7p")
 region = Rect2(80, 0, 16, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8wjl6"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_lj8w5"]
 resource_local_to_scene = true
 animations = [{
 "frames": [{
@@ -436,14 +436,14 @@ size = Vector2(810, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2c4r"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5b4y4"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
 [node name="Desert" type="Node2D" unique_id=444327619]
 y_sort_enabled = true
 script = SubResource("GDScript_og3y8")
-music = ExtResource("1_fiw1n")
+music = ExtResource("1_mgddf")
 
 [node name="base" type="TileMapLayer" parent="." unique_id=1178275691]
 z_index = -2
@@ -730,7 +730,7 @@ move_speed = 40.0
 
 [node name="Blaze" parent="Entities" unique_id=431789604 instance=ExtResource("4_3113s")]
 position = Vector2(-816, -176)
-sprite_frames = SubResource("SpriteFrames_8wjl6")
+sprite_frames = SubResource("SpriteFrames_lj8w5")
 starting_direction = 2
 move_speed = 40.0
 
@@ -782,7 +782,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Crypt" index="0" unique_id=1205507659]
 position = Vector2(-194, -431)
-shape = SubResource("RectangleShape2D_x2c4r")
+shape = SubResource("RectangleShape2D_5b4y4")
 
 [node name="MapArrival - Stairs" parent="." unique_id=356577702 instance=ExtResource("16_pq1yd")]
 z_index = 4096
