@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED: int = 100
+@export var move_speed: float = 100.0
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var damage_flash: DamageFlashComponent = $DamageFlashComponent
@@ -24,12 +24,17 @@ enum MovementState {
 	WALK
 }
 
+
 var action_state: ActionState = ActionState.FREE
 var facing: Facing = Facing.DOWN
 var movement_state: MovementState = MovementState.IDLE
 
 ## lock movement during cutscenes etc
 var locked = false
+## animation started by a cutscene; blocks automatic animation/movement until cleared
+var is_guided := false
+var destination := Vector2.ZERO
+var original_speed: float
 
 @onready var directional_stuff: Node2D = $DirectionalStuff
 @onready var actionable_finder: Area2D = %ActionableFinder
@@ -38,6 +43,7 @@ var locked = false
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
+	original_speed = move_speed
 	SceneManager.map_changed.connect(_on_map_changed)
 	CameraShake.register_camera(camera)
 
@@ -76,14 +82,22 @@ func check_actionables():
 			actionable.action()
 			return
 
-func _physics_process(delta: float) -> void:
+func _physics_process(delta: float) -> void:	
+	if is_guided:
+		var direction = global_position.direction_to(destination)
+		velocity = direction * move_speed
+		movement_state = MovementState.WALK
+		move_and_slide()
+		update_movement_animation()
+		if global_position.distance_to(destination) < 3.0:
+			global_position = destination
+			stop_moving()
+		return
+		
 	# lock movement while in dialogue or when swinging
 	if Global.dialogue_in_progress or action_state == ActionState.ATTACK or locked:
 		velocity = Vector2.ZERO
 		move_and_slide()
-		# TODO: maybe locked needs this?
-		#movement_state = MovementState.IDLE
-		#update_movement_animation()
 		return
 	
 	player_movement(delta)
@@ -151,7 +165,7 @@ func player_movement(delta: float):
 		velocity = external_motion.knockback_velocity
 	else:
 		# Normal movement + environmental forces (eg sandstorm)
-		velocity = input_dir * SPEED
+		velocity = input_dir * move_speed
 		velocity += external_motion.get_force_velocity(global_position)
 
 	move_and_slide()
@@ -247,8 +261,8 @@ func undissolve() -> void:
 # Cutscene stuff
 
 ## Appear to walk right without actually moving
-func cutscene_walk_right(speed: float = 1.0):
-	sprite.play("walk_right", speed)
+#func cutscene_walk_right(speed: float = 1.0):
+	#sprite.play("walk_right", speed)
 	
 func cutscene_down():
 	sprite.play("down")
@@ -258,3 +272,20 @@ func turn_down():
 	movement_state = MovementState.IDLE
 	#velocity = Vector2.ZERO
 	update_movement_animation()
+
+## move and animate as needed to arrive at destination
+## script can check is_guided to see if they've arrived yet
+func move_to(target: Vector2, speed: float):
+	print('moving to')
+	if speed:
+		move_speed = speed
+	is_guided = true
+	destination = target
+	movement_state = MovementState.WALK
+
+func stop_moving():
+	print('stopping')
+	is_guided = false
+	move_speed = original_speed
+	movement_state = MovementState.IDLE
+	velocity = Vector2.ZERO

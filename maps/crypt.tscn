@@ -27,7 +27,7 @@ size = Vector2(49, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(50, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypl2l"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r57d"]
 resource_local_to_scene = true
 size = Vector2(16, 8)
 
@@ -501,7 +501,7 @@ marker = "desert-stairs"
 
 [node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]
 position = Vector2(-8, -12)
-shape = SubResource("RectangleShape2D_ypl2l")
+shape = SubResource("RectangleShape2D_4r57d")
 
 [connection signal="body_entered" from="Doors/DoorSouthCloser" to="." method="_on_door_south_closer_body_entered"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]

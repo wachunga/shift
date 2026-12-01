@@ -4,6 +4,7 @@ extends BaseMap
 
 const INTRO_DIALOGUE = preload("res://dialogue/intro.dialogue")
 const SIMPLE_BALLOON_PATH = "res://dialogue/ui/balloon-transparent.tscn"
+@onready var walk_destination: Marker2D = $WalkDestination
 
 signal dialogue_done
 
@@ -16,7 +17,7 @@ func _ready() -> void:
 	player.lock_movement()
 	get_tree().call_group("hud", "hide")
 	await wait(0.1)
-	player.cutscene_walk_right(0.5)
+	player.move_to(walk_destination.global_position, 20)
 	
 	storm.start_sandstorm()
 	
@@ -49,6 +50,7 @@ func end_intro() -> void:
 
 	FadeTransition.fade_out(5)
 	await FadeTransition.on_fade_transition_complete
+	player.stop_moving()
 	CameraShake.stop_shake()
 	transfer._on_body_entered(player)
 	get_tree().call_group("hud", "show")
