@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cflmqrud6g5vo" path="res://entities/storm/storm.tscn" id="10_bq566"]
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
+[ext_resource type="SpriteFrames" uid="uid://4rjoa1gglfar" path="res://spriteframes/diesel.tres" id="11_f7jvg"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
 [ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="12_8o0wo"]
 [ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="13_bq566"]
@@ -37,7 +38,7 @@ size = Vector2(810, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_b7wly"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jgljq"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
@@ -324,7 +325,8 @@ dialogue_resource = ExtResource("7_kgo0y")
 dialogue_key = "mage"
 
 [node name="Diesel" parent="Entities" unique_id=1601891962 instance=ExtResource("4_3113s")]
-position = Vector2(-904, -179)
+position = Vector2(-888, -189)
+sprite_frames = ExtResource("11_f7jvg")
 starting_direction = 2
 move_speed = 40.0
 
@@ -381,7 +383,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Crypt" index="0" unique_id=1205507659]
 position = Vector2(-194, -431)
-shape = SubResource("RectangleShape2D_b7wly")
+shape = SubResource("RectangleShape2D_jgljq")
 
 [node name="MapArrival - Stairs" parent="." unique_id=356577702 instance=ExtResource("16_pq1yd")]
 z_index = 4096
