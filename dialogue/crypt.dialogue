@@ -57,6 +57,18 @@ Here we go.
 => END
 
 ~ cube_found
-At long last!
-(Anna, we need to figure out what happens now!)
+$> cutscene.hide_hud()
+Karu: Finally! I have it.
+$> cutscene.hide_object(cutscene.object1)
+$> cutscene.wait(1)
+$> cutscene.player.turn_down()
+$> cutscene.wait(1.5)
+$> cutscene.player.cube_glow()
+$> cutscene.wait(1)
+Karu: Woah... All this power! I understand it.
+Karu: Now to save my tribe.
+$> cutscene.player.detach_camera()
+$> cutscene.move_npc(cutscene.player, cutscene.destination1)
+$> cutscene.fade_out_in()
+$> cutscene.show_credits()
 => END

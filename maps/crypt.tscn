@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://du0whb37uvfxa" path="res://entities/teleporter/teleporter.tscn" id="16_kyqwy"]
 [ext_resource type="PackedScene" uid="uid://dxkucleg2fh8a" path="res://lib/map_transfer/map_transfer.tscn" id="17_05od2"]
 [ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="19_ypl2l"]
+[ext_resource type="Script" uid="uid://dmrsuys6n3lhu" path="res://lib/cutscene/CutsceneManager.gd" id="21_bnvj3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(49, 20)
@@ -27,7 +28,7 @@ size = Vector2(49, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(50, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r57d"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnvj3"]
 resource_local_to_scene = true
 size = Vector2(16, 8)
 
@@ -155,7 +156,7 @@ arrival_id = "stairs"
 [node name="MapArrival - puzzle" parent="." unique_id=1257944738 instance=ExtResource("3_s7hj8")]
 z_index = 4096
 z_as_relative = false
-position = Vector2(136, -1360)
+position = Vector2(136, -1680)
 arrival_id = "puzzle"
 
 [node name="Plates" type="Node2D" parent="." unique_id=1996157882]
@@ -501,7 +502,24 @@ marker = "desert-stairs"
 
 [node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]
 position = Vector2(-8, -12)
-shape = SubResource("RectangleShape2D_4r57d")
+shape = SubResource("RectangleShape2D_bnvj3")
+
+[node name="FinalCutscene" type="Node" parent="." unique_id=1365103103]
+
+[node name="CutsceneManager" type="Node" parent="FinalCutscene" unique_id=1353450965 node_paths=PackedStringArray("destination1", "object1")]
+script = ExtResource("21_bnvj3")
+destination1 = NodePath("../WalkOffScreen")
+object1 = NodePath("../../Cube")
+metadata/_custom_type_script = "uid://dmrsuys6n3lhu"
+
+[node name="DialogueStateContext" type="Node" parent="FinalCutscene" unique_id=1489226566 node_paths=PackedStringArray("target")]
+script = ExtResource("10_a0r8r")
+alias = "cutscene"
+target = NodePath("../CutsceneManager")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="WalkOffScreen" type="Marker2D" parent="FinalCutscene" unique_id=1730495879]
+position = Vector2(135, -1584)
 
 [connection signal="body_entered" from="Doors/DoorSouthCloser" to="." method="_on_door_south_closer_body_entered"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]

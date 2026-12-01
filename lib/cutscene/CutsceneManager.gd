@@ -9,6 +9,7 @@ var camera: Camera2D
 @export var npc1: CharacterBody2D
 @export var npc2: CharacterBody2D
 @export var destination1: Marker2D
+@export var object1: Node2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
@@ -64,3 +65,26 @@ func move_npcs(npc_1: Node2D, dest1: Node2D, npc_2: Node2D, dest2: Node2D) -> vo
 
 	npc_1.stop_moving()
 	npc_2.stop_moving()
+
+func hide_object(obj: Node2D):
+	var tween = create_tween()
+	tween.tween_property(
+		obj,
+		"modulate:a",
+		0.0,
+		1.0
+	)
+	await tween.finished
+
+func hide_hud():
+	get_tree().call_group("hud", "hide")
+func show_hud():
+	get_tree().call_group("hud", "show")
+
+func fade_out_in(duration: float = 2):
+	FadeTransition.fade_out(duration)
+	await FadeTransition.on_fade_transition_complete
+	FadeTransition.fade_in()
+	
+func show_credits():
+	get_tree().change_scene_to_file("res://scenes/title.tscn")

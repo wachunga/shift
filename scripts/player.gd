@@ -275,10 +275,9 @@ func turn_down():
 
 ## move and animate as needed to arrive at destination
 ## script can check is_guided to see if they've arrived yet
-func move_to(target: Vector2, speed: float):
+func move_to(target: Vector2, speed: float = move_speed):
 	print('moving to')
-	if speed:
-		move_speed = speed
+	move_speed = speed
 	is_guided = true
 	destination = target
 	movement_state = MovementState.WALK
@@ -289,3 +288,19 @@ func stop_moving():
 	move_speed = original_speed
 	movement_state = MovementState.IDLE
 	velocity = Vector2.ZERO
+
+func cube_glow():
+	damage_flash.flash()
+	print("TODO: glow and stuff")
+
+## Freeze the camera in place so the player can walk off screen (e.g. cutscenes)
+func detach_camera() -> void:
+	var pos := camera.global_position
+	camera.top_level = true
+	camera.global_position = pos
+
+## Snap the camera back to following the player
+func attach_camera() -> void:
+	camera.top_level = false
+	camera.position = Vector2.ZERO
+	camera.reset_smoothing()

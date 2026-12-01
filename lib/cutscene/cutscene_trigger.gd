@@ -1,7 +1,6 @@
 extends Area2D
 
 @export var dialogue: DialogueResource
-#@export var cutscene_controller: CutsceneController
 @export var cutscene_manager: Node
 
 var triggered := false
