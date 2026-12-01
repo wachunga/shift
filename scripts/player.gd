@@ -270,7 +270,11 @@ func cutscene_down():
 func turn_down():
 	facing = Facing.DOWN
 	movement_state = MovementState.IDLE
-	#velocity = Vector2.ZERO
+	update_movement_animation()
+
+func turn_right():
+	facing = Facing.RIGHT
+	movement_state = MovementState.IDLE
 	update_movement_animation()
 
 ## move and animate as needed to arrive at destination

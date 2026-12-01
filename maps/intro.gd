@@ -14,6 +14,7 @@ func _ready() -> void:
 	super()
 	
 	player = get_tree().get_first_node_in_group("player")
+	player.turn_right()
 	player.lock_movement()
 	get_tree().call_group("hud", "hide")
 	await wait(0.1)
