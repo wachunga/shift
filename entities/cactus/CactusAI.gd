@@ -3,7 +3,7 @@ class_name CactusAI extends Node
 @export var state_machine: StateMachine
 @export var character: StaticBody2D
 
-@export var wake_range: float = 80.0
+@export var wake_range: float = 120.0
 
 var sprite: AnimatedSprite2D
 var player: Player

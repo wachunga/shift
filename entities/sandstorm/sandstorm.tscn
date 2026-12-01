@@ -87,7 +87,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_buti2"]
-radius = 66.0
+radius = 121.103264
 
 [node name="Sandstorm" type="CharacterBody2D" unique_id=661908714]
 collision_layer = 32
