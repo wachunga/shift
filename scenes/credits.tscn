@@ -41,10 +41,6 @@ text = "
 [font_size=32][color=#f8c53a]THE END[/color][/font_size]
 
 
-[font_size=17]Programming[/font_size]
-Events: wachunga
-Gameplay: wachunga
-
 [font_size=17]Art[/font_size]
 Tiles: wachunga, creative-penguin
 Characters: creative-penguin
@@ -57,8 +53,14 @@ Plot: creative-penguin, wachunga
 Dialogue: creative-penguin
 Naming: creative-penguin, wachunga
 
+[font_size=17]Code[/font_size]
+Events: wachunga
+Gameplay: wachunga
+Dialogue system: Nathan Hoad
+
 [font_size=17]Audio[/font_size]
 Music: creative-penguin
+Sound effects: wachunga
 
 
 Made in Godot for GitHub Game Off 2026
