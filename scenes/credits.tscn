@@ -36,32 +36,26 @@ theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "[font_size=32][color=#f8c53a]THE END[/color][/font_size]
 
-Something
-someone
+[font_size=17]Programming:[/font_size]
+Events: wachunga
+Gameplay: wachunga
 
-Something
-somone
+[font_size=17]Art:[/font_size]
+Tiles: wachunga, creative-penguin
+Characters: creative-penguin
+UI: creative-penguin
+Animations: wachunga
+Mapping: creative-penguin
 
-Something
-someone
+[font_size=17]Story:[/font_size]
+Plot: creative-penguin, wachunga
+Dialogue: creative-penguin
+Naming: creative-penguin, wachunga
 
-Something
-somone
+[font_size=17]Audio:[/font_size]
+Music: creative-penguin
 
-Something
-someone
-
-Something
-somone
-
-Something
-somone
-
-Something
-somone
-
-Something
-somone
+Made in Godot for the Game Off 2026
 
 [font_size=16][color=#f8c53a]Thanks for playing![/color][/font_size]"
 fit_content = true

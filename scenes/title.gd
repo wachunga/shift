@@ -33,4 +33,4 @@ func _input(event):
 func start_game():
 	FadeTransition.fade_out_in()
 	await FadeTransition.on_fade_out_complete
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	get_tree().change_scene_to_file("res://scenes/credits.tscn")
