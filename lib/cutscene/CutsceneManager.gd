@@ -87,4 +87,4 @@ func fade_out_in(duration: float = 2):
 	FadeTransition.fade_in()
 	
 func show_credits():
-	get_tree().change_scene_to_file("res://scenes/title.tscn")
+	get_tree().change_scene_to_file("res://scenes/credits.tscn")

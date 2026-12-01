@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dsl5ho4txdcbh"]
+
+[ext_resource type="Script" uid="uid://b1dlbyc7qs583" path="res://scenes/credits.gd" id="1_0ctdu"]
+[ext_resource type="Texture2D" uid="uid://dlo35qg6kecvr" path="res://art/bgs/title.png" id="3_mah5v"]
+[ext_resource type="FontFile" uid="uid://dfpqej60t7331" path="res://art/fonts/perfect-dos-vga-437.woff" id="4_kyhnv"]
+
+[node name="CreditsScreen" type="Control" unique_id=633652120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ctdu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1937038682]
+modulate = Color(1, 0.4392157, 1, 0.4117647)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_mah5v")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="credits" type="RichTextLabel" parent="." unique_id=1625267875]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_kyhnv")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[font_size=32][color=#f8c53a]THE END[/color][/font_size]
+
+Something
+someone
+
+Something
+somone
+
+Something
+someone
+
+Something
+somone
+
+Something
+someone
+
+Something
+somone
+
+Something
+somone
+
+Something
+somone
+
+Something
+somone
+
+[font_size=16][color=#f8c53a]Thanks for playing![/color][/font_size]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
