@@ -20,6 +20,9 @@ extends CanvasLayer
 ## The action to use to skip typing the dialogue
 @export var skip_action: StringName = &"ui_cancel"
 
+## An additional action that can also advance or skip dialogue.
+@export var alt_action: StringName = &"attack"
+
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
@@ -193,7 +196,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	# See if we need to skip typing of the dialogue
 	if dialogue_label.is_typing:
 		var mouse_was_clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
-		var skip_button_was_pressed: bool = event.is_action_pressed(skip_action)
+		var skip_button_was_pressed: bool = event.is_action_pressed(skip_action) or _is_alt_action(event)
 		if mouse_was_clicked or skip_button_was_pressed:
 			get_viewport().set_input_as_handled()
 			dialogue_label.skip_typing()
@@ -207,8 +210,12 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		next(dialogue_line.next_id)
-	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
+	elif (event.is_action_pressed(next_action) or _is_alt_action(event)) and get_viewport().gui_get_focus_owner() == balloon:
 		next(dialogue_line.next_id)
+
+
+func _is_alt_action(event: InputEvent) -> bool:
+	return not alt_action.is_empty() and InputMap.has_action(alt_action) and event.is_action_pressed(alt_action)
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
