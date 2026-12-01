@@ -521,7 +521,7 @@ position = Vector2(268, -127)
 position = Vector2(425, -740)
 
 [node name="Mummy6" parent="Entities" unique_id=1936420948 instance=ExtResource("19_ypl2l")]
-position = Vector2(366, -772)
+position = Vector2(376, -744)
 
 [node name="Mummy7" parent="Entities" unique_id=61429440 instance=ExtResource("19_ypl2l")]
 position = Vector2(16, -1199)

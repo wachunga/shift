@@ -7,7 +7,6 @@ func _on_body_entered(body: Node2D) -> void:
 	# the Player has this ExternalMotion component
 	var motion = body.get_node_or_null("ExternalMotion") as ExternalMotion
 	if motion:
-		AudioManager.play_sfx("wind.wav", -10, 0.7)
 		motion.add_force(self)
 
 func _on_body_exited(body: Node2D) -> void:

@@ -109,6 +109,7 @@ func open_door(key: String):
 		"boss_north":
 			open_doors["boss_north"] = true
 			door_boss_north.open()
+			AudioManager.play_sfx("powerup.wav")
 		_:
 			push_warning("no such door")
 

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_yod07"]
 [ext_resource type="Script" uid="uid://db6clctmbm5ol" path="res://lib/battle/ContactHurtsComponent.gd" id="5_yod07"]
 [ext_resource type="Script" uid="uid://bb48maqlxvmhv" path="res://entities/sandstorm/suction_area.gd" id="6_hhood"]
+[ext_resource type="AudioStream" uid="uid://cybv5wkris8b5" path="res://audio/wind.wav" id="7_1pjlk"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6ok4a"]
 particle_flag_disable_z = true
@@ -153,6 +154,13 @@ pull_strength = 70.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SuctionArea" unique_id=1628604712]
 position = Vector2(0, -12)
 shape = SubResource("CircleShape2D_buti2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1727774339]
+stream = ExtResource("7_1pjlk")
+volume_db = -18.0
+pitch_scale = 0.3
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1997594718]
 
 [connection signal="body_entered" from="SuctionArea" to="SuctionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="SuctionArea" to="SuctionArea" method="_on_body_exited"]
