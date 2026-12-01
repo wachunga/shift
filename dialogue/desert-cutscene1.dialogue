@@ -5,14 +5,14 @@ $> cutscene.pan_camera(camera_position)
 $> cutscene.wait(1)
 $> npc1.play_animation("flex_down")
 $> cutscene.wait(1)
-Diesel: Help me... open... this... Blaze.
+Diesel: Blaze...help me... open... this.
 Blaze: The cube isn't in there, dummy.
 $> npc1.stop_animation()
 $> npc1.turn_right()
 Diesel: It's not?
 Blaze: No! The Cube of Eliri was supposedly sealed deep within an ancient crypt, not some random coffin.
-# TODO: more dialogue
 $> cutscene.wait(0.5)
+Diesel: So we have to keep looking?
 $> npc2.turn_right()
 $> cutscene.wait(0.5)
 Blaze: Yeah, let's go, it can't be much further.
