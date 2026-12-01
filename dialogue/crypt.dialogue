@@ -1,8 +1,10 @@
 ~ spikes
 if is_down():
-	Spikes can't stop me.
+	Karu: Spikes can't stop me.
+elif is_trap():
+	Karu: Have fun in there!
 else:
-	No way I'm squeezing through there.
+	Karu: No way I'm squeezing through there.
 => END
 
 
@@ -32,11 +34,23 @@ $> crypt.teleport("gn")
 $> crypt.teleport("gs")
 => END
 
-~ cube_found
-$> cutscene.hide_hud()
+~ diesel_trapped
+$> cutscene.player.turn_up()
+$> cutscene.pan_camera(camera_position)
 $> cutscene.wait(1)
-Karu: Finally! I have it.
+Blaze: Now look what you've done!
+Diesel: It's not my fault...
+Blaze: Well, I did tell you not to touch anything.
+Diesel: But it looks like a cube. See?
+Blaze: *sigh*
+Diesel: Are we stuck here now?
+$> cutscene.pan_camera(player)
+=> END
+
+~ cube_found
+$> cutscene.wait(1)
 $> cutscene.hide_object(cutscene.object1)
+Karu: Finally! I have it.
 $> cutscene.wait(1)
 $> cutscene.player.turn_down()
 $> cutscene.wait(1.5)

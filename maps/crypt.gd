@@ -94,13 +94,11 @@ var open_doors = {
 	"cube": false,
 }
 
-func _on_door_south_closer_body_entered(_body: Node2D) -> void:
-	var door = door_south as SlideDoors
-	if open_doors.south:
-		open_doors.south = false
-		door.close()
-		await get_tree().create_timer(0.75).timeout
+
+func _on_door_boss_opener_body_entered(_body: Node2D) -> void:
+	if not open_doors["boss_north"]:
 		CameraShake.shake(3)
+		open_door("boss_north")
 
 func open_door(key: String):
 	match key:

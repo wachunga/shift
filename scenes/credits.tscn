@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dsl5ho4txdcbh"]
 
 [ext_resource type="Script" uid="uid://b1dlbyc7qs583" path="res://scenes/credits.gd" id="1_0ctdu"]
+[ext_resource type="AudioStream" uid="uid://qoscgtk2ffx3" path="res://audio/Relaxing-song.ogg" id="2_2fbfq"]
 [ext_resource type="Texture2D" uid="uid://dlo35qg6kecvr" path="res://art/bgs/title.png" id="3_mah5v"]
 [ext_resource type="FontFile" uid="uid://dfpqej60t7331" path="res://art/fonts/perfect-dos-vga-437.woff" id="4_kyhnv"]
 
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0ctdu")
+credits_music = ExtResource("2_2fbfq")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1937038682]
 modulate = Color(1, 0.4392157, 1, 0.4117647)

@@ -37,6 +37,10 @@ func _ready() -> void:
 func is_down() -> bool:
 	return state == SpikeState.DOWN
 
+## Called from crypt.dialogue
+func is_trap() -> bool:
+	return is_in_group("trap")
+
 func down():
 	state = SpikeState.DOWN
 	player_collision.set_deferred("disabled", true)

@@ -273,6 +273,11 @@ func turn_down():
 	movement_state = MovementState.IDLE
 	update_movement_animation()
 
+func turn_up():
+	facing = Facing.UP
+	movement_state = MovementState.IDLE
+	update_movement_animation()
+
 func turn_right():
 	facing = Facing.RIGHT
 	movement_state = MovementState.IDLE

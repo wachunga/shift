@@ -15,16 +15,17 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	camera = player.camera
 
-func start_cutscene(dialogue: DialogueResource):
+func start_cutscene(dialogue: DialogueResource, cue: String = "start"):
 	if is_playing:
 		return
 
 	is_playing = true
+	hide_hud()
 	player.lock_movement()
 
 	var balloon = DialogueManager.show_dialogue_balloon(
 		dialogue,
-		"start",
+		cue,
 		# extra game states
 		[self]
 	)
@@ -32,6 +33,7 @@ func start_cutscene(dialogue: DialogueResource):
 	await balloon.tree_exited
 
 	player.unlock_movement()
+	show_hud()
 	is_playing = false
 
 func pan_camera(target: Node2D):
