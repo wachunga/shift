@@ -3,9 +3,7 @@
 [ext_resource type="TileSet" uid="uid://558o58dq7be6" path="res://tilesets/shift.tres" id="1_bhknf"]
 [ext_resource type="AudioStream" uid="uid://0l40j8ab8akc" path="res://audio/DesertSong 2.wav" id="1_mgddf"]
 [ext_resource type="PackedScene" uid="uid://bv6vp34r3mnl7" path="res://lib/npc/npc.tscn" id="4_3113s"]
-[ext_resource type="SpriteFrames" uid="uid://c4nox2ife07ag" path="res://spriteframes/mage.tres" id="5_jx1o8"]
 [ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="6_k8hng"]
-[ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
 [ext_resource type="PackedScene" uid="uid://cflmqrud6g5vo" path="res://entities/storm/storm.tscn" id="10_bq566"]
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
@@ -200,7 +198,7 @@ region = Rect2(48, 0, 16, 32)
 atlas = ExtResource("14_fwc7p")
 region = Rect2(80, 0, 16, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_mgddf"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_mltuw"]
 resource_local_to_scene = true
 animations = [{
 "frames": [{
@@ -436,7 +434,7 @@ size = Vector2(810, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lj8w5"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ghaq"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
@@ -711,17 +709,6 @@ position = Vector2(87, -138)
 [node name="Entities" type="Node2D" parent="." unique_id=921507487]
 y_sort_enabled = true
 
-[node name="Mage" parent="Entities" unique_id=1618558699 instance=ExtResource("4_3113s")]
-visible = false
-position = Vector2(-472.00003, -136)
-sprite_frames = ExtResource("5_jx1o8")
-movement_mode = 1
-move_speed = 34.0
-min_wait = 3.0
-max_wait = 3.7
-dialogue_resource = ExtResource("7_kgo0y")
-dialogue_key = "mage"
-
 [node name="Diesel" parent="Entities" unique_id=1601891962 instance=ExtResource("4_3113s")]
 position = Vector2(-902, -179)
 sprite_frames = ExtResource("11_f7jvg")
@@ -729,7 +716,7 @@ move_speed = 40.0
 
 [node name="Blaze" parent="Entities" unique_id=431789604 instance=ExtResource("4_3113s")]
 position = Vector2(-816, -176)
-sprite_frames = SubResource("SpriteFrames_mgddf")
+sprite_frames = SubResource("SpriteFrames_mltuw")
 starting_direction = 2
 move_speed = 40.0
 
@@ -781,7 +768,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Crypt" index="0" unique_id=1205507659]
 position = Vector2(-194, -431)
-shape = SubResource("RectangleShape2D_lj8w5")
+shape = SubResource("RectangleShape2D_6ghaq")
 
 [node name="MapArrival - Stairs" parent="." unique_id=356577702 instance=ExtResource("16_pq1yd")]
 z_index = 4096

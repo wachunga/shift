@@ -17,8 +17,8 @@ $> npc2.turn_right()
 $> cutscene.wait(0.5)
 Blaze: Yeah, let's go, it can't be much further.
 $> cutscene.move_npcs(npc1, destination1, npc2, destination1)
-$> npc1.visible = false
-$> npc2.visible = false
+$> npc1.queue_free()
+$> npc2.queue_free()
 $> cutscene.pan_camera(player)
 Karu: I have to get to the cube before they do... Better pick up the pace.
 => END
