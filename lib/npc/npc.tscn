@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bv6vp34r3mnl7"]
 
 [ext_resource type="Script" uid="uid://bu0hypnra0ow1" path="res://lib/npc/npc.gd" id="1_v7238"]
-[ext_resource type="SpriteFrames" uid="uid://4rjoa1gglfar" path="res://spriteframes/diesel.tres" id="2_twd0r"]
+[ext_resource type="SpriteFrames" uid="uid://bk6yf3ubk7hay" path="res://spriteframes/blaze.tres" id="2_twd0r"]
 [ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="3_hd2q5"]
 [ext_resource type="Script" uid="uid://bwucnh8mtq42o" path="res://lib/state_machine/WanderState.gd" id="4_twd0r"]
 [ext_resource type="Script" uid="uid://cts5gn3cu45x1" path="res://lib/state_machine/StateMachine.gd" id="5_nfj3w"]
@@ -39,8 +39,8 @@ debug_color = Color(0.7419392, 0.33586353, 0.81623834, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
 position = Vector2(0, -15.393936)
 sprite_frames = ExtResource("2_twd0r")
-animation = &"idle_down"
-frame_progress = 0.0871872
+animation = &"walk_up"
+frame_progress = 0.4012816
 
 [node name="StateMachine" type="Node" parent="." unique_id=1197647325 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_nfj3w")
