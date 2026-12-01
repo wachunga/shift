@@ -30,6 +30,9 @@ func _input(event):
 	elif event is InputEventMouseButton and event.pressed:
 		start_game()
 
+	elif event is InputEventJoypadButton and event.pressed:
+		start_game()
+
 func start_game():
 	FadeTransition.fade_out_in()
 	await FadeTransition.on_fade_out_complete

@@ -200,7 +200,7 @@ region = Rect2(48, 0, 16, 32)
 atlas = ExtResource("14_fwc7p")
 region = Rect2(80, 0, 16, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_lj8w5"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_mgddf"]
 resource_local_to_scene = true
 animations = [{
 "frames": [{
@@ -436,7 +436,7 @@ size = Vector2(810, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1xio"]
 size = Vector2(26, 234)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5b4y4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lj8w5"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
 
@@ -725,12 +725,11 @@ dialogue_key = "mage"
 [node name="Diesel" parent="Entities" unique_id=1601891962 instance=ExtResource("4_3113s")]
 position = Vector2(-902, -179)
 sprite_frames = ExtResource("11_f7jvg")
-starting_direction = 2
 move_speed = 40.0
 
 [node name="Blaze" parent="Entities" unique_id=431789604 instance=ExtResource("4_3113s")]
 position = Vector2(-816, -176)
-sprite_frames = SubResource("SpriteFrames_lj8w5")
+sprite_frames = SubResource("SpriteFrames_mgddf")
 starting_direction = 2
 move_speed = 40.0
 
@@ -782,7 +781,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Crypt" index="0" unique_id=1205507659]
 position = Vector2(-194, -431)
-shape = SubResource("RectangleShape2D_5b4y4")
+shape = SubResource("RectangleShape2D_lj8w5")
 
 [node name="MapArrival - Stairs" parent="." unique_id=356577702 instance=ExtResource("16_pq1yd")]
 z_index = 4096
@@ -793,7 +792,7 @@ arrival_id = "desert-stairs"
 [node name="MapArrival - West" parent="." unique_id=665017737 instance=ExtResource("16_pq1yd")]
 z_index = 4096
 z_as_relative = false
-position = Vector2(-1531, -553)
+position = Vector2(-920, -375)
 arrival_id = "desert-west"
 
 [node name="Mummy" parent="." unique_id=1404115308 instance=ExtResource("13_bq566")]

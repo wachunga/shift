@@ -73,9 +73,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		check_actionables()
+	elif event.is_action_pressed("attack") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		player_attack()
 
-func check_actionables():
-	print('pressing interact')
+func check_actionables() -> void:
 	var actionables = actionable_finder.get_overlapping_areas() + actionable_finder.get_overlapping_bodies()
 	for actionable in actionables:
 		if actionable.has_method("action"):
@@ -103,7 +105,6 @@ func _physics_process(delta: float) -> void:
 	player_movement(delta)
 	
 	rotate_hitboxes()
-	player_attack()
 
 ## important for attacks and actionables
 func rotate_hitboxes() -> void:
@@ -122,21 +123,21 @@ var DEFAULT_HITBOX_POSITION = Vector2(0, 11)
 
 func player_attack() -> void:
 	if not health.is_alive: return
+	# same conditions that previously skipped the attack check in _physics_process
+	if is_guided or Global.dialogue_in_progress or action_state == ActionState.ATTACK: return
 
-	if Input.is_action_just_pressed("attack"):
-		print('we are attacking')
-		action_state = ActionState.ATTACK
-		
-		sprite.play("attack_" + get_facing_name())
-		attack_hitbox.position = DEFAULT_HITBOX_POSITION
-		if facing == Facing.UP:
-			attack_hitbox.position.x = 7
-		elif facing == Facing.DOWN:
-			attack_hitbox.position.x = -3
-		elif facing == Facing.RIGHT:
-			attack_hitbox.position.y = 5
-		
-		attack_hitbox.enable()
+	action_state = ActionState.ATTACK
+	
+	sprite.play("attack_" + get_facing_name())
+	attack_hitbox.position = DEFAULT_HITBOX_POSITION
+	if facing == Facing.UP:
+		attack_hitbox.position.x = 7
+	elif facing == Facing.DOWN:
+		attack_hitbox.position.x = -3
+	elif facing == Facing.RIGHT:
+		attack_hitbox.position.y = 5
+	
+	attack_hitbox.enable()
 
 func _on_map_changed(map: Node2D) -> void:
 	var bounds = map.get_camera_bounds()
