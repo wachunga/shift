@@ -58,6 +58,7 @@ Here we go.
 
 ~ cube_found
 $> cutscene.hide_hud()
+$> cutscene.wait(1)
 Karu: Finally! I have it.
 $> cutscene.hide_object(cutscene.object1)
 $> cutscene.wait(1)
@@ -65,8 +66,9 @@ $> cutscene.player.turn_down()
 $> cutscene.wait(1.5)
 $> cutscene.player.cube_glow()
 $> cutscene.wait(1)
-Karu: Woah... All this power! I understand it.
-Karu: Now to save my tribe.
+Karu: Woah... All this power! 
+Karu: I understand how to stop the storms and save my tribe.
+Karu: Better hurry!
 $> cutscene.player.detach_camera()
 $> cutscene.move_npc(cutscene.player, cutscene.destination1)
 $> cutscene.fade_out_in()

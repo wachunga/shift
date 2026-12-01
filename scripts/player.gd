@@ -290,8 +290,27 @@ func stop_moving():
 	velocity = Vector2.ZERO
 
 func cube_glow():
+	var blue = "#2789cd"
+	var purple = "#9052bc"
+	var green = "#42a459"
+	var duration = 2.0
+	
+	damage_flash.flash_duration = duration
+	damage_flash.flash_color = Color.html(blue)
 	damage_flash.flash()
-	print("TODO: glow and stuff")
+	
+	await get_tree().create_timer(duration).timeout
+	
+	damage_flash.flash_color = Color.html(purple)
+	damage_flash.flash()
+	
+	await get_tree().create_timer(duration).timeout
+
+	damage_flash.flash_color = Color.html(green)
+	damage_flash.flash()	
+	
+	await get_tree().create_timer(duration).timeout
+	
 
 ## Freeze the camera in place so the player can walk off screen (e.g. cutscenes)
 func detach_camera() -> void:

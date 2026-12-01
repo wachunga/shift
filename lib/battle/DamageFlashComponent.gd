@@ -2,6 +2,7 @@ class_name DamageFlashComponent extends Node
 
 @export var sprite: AnimatedSprite2D
 @export var flash_duration: float = 0.1
+@export var flash_color: Color = Color.WHITE
 @export var health_component: HealthComponent
 
 var flash_tween: Tween
@@ -10,6 +11,7 @@ var previous_material: Material
 
 const DAMAGE_FLASH_SHADER = preload("res://lib/battle/DamageFlash.gdshader")
 const SHADER_PARAMETER_NAME := "flash_amount"
+const COLOR_PARAMETER_NAME := "flash_color"
 
 func _ready() -> void:
 	shader_material = ShaderMaterial.new()
@@ -28,7 +30,8 @@ func flash() -> void:
 		previous_material = sprite.material
 		sprite.material = shader_material
 	
-	# instantly turn white
+	# instantly switch to the flash colour
+	shader_material.set_shader_parameter(COLOR_PARAMETER_NAME, flash_color)
 	shader_material.set_shader_parameter(SHADER_PARAMETER_NAME, 1.0)
 	
 	# gradually fade
