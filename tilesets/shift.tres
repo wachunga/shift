@@ -752,6 +752,8 @@ texture = ExtResource("5_16vxd")
 1:7/0 = 0
 2:5/0 = 0
 2:5/0/y_sort_origin = -8
+2:6/0 = 0
+2:6/0/y_sort_origin = -8
 
 [resource]
 physics_layer_0/collision_layer = 2
