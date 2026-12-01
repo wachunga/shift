@@ -49,7 +49,7 @@ func play_dialogue() -> void:
 func end_intro() -> void:
 	print("fading out")
 
-	FadeTransition.fade_out(5)
+	FadeTransition.fade_out(4)
 	await FadeTransition.on_fade_transition_complete
 	player.stop_moving()
 	CameraShake.stop_shake()

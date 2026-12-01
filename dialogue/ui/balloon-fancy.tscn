@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bdd2syh2ym8pf"]
 
 [ext_resource type="Script" uid="uid://bfyulwpwhmdgb" path="res://dialogue/ui/balloon.gd" id="1_g38hf"]
-[ext_resource type="FontFile" uid="uid://cvesbarcnyd3w" path="res://art/fonts/mplus-2p-bold-sub.woff" id="2_b8wgr"]
 [ext_resource type="Texture2D" uid="uid://dw6mk513c0kl0" path="res://art/windowskin.png" id="2_c4772"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_lacx7"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_c4772"]
@@ -66,7 +65,6 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="Theme" id="Theme_lacx7"]
-default_font = ExtResource("2_b8wgr")
 default_font_size = 8
 Button/styles/disabled = SubResource("StyleBoxFlat_spyqn")
 Button/styles/focus = SubResource("StyleBoxFlat_ri4m3")
@@ -77,6 +75,7 @@ MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10
 MarginContainer/constants/margin_top = 5
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
+RichTextLabel/constants/line_separation = 2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_buti2"]
 atlas = ExtResource("2_c4772")
@@ -158,9 +157,9 @@ axis_stretch_vertical = 2
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer" unique_id=903640783]
 layout_mode = 2
 theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 12
+theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_bottom = 14
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/MarginContainer" unique_id=1685890612]
 layout_mode = 2
@@ -168,7 +167,7 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer" unique_id=1890134056]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 
 [node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1567782692]
 unique_name_in_owner = true
@@ -176,6 +175,7 @@ modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
 mouse_filter = 1
 theme_override_colors/default_color = Color(0.34901962, 0.3019608, 0.3019608, 1)
+theme_override_constants/line_separation = 2
 bbcode_enabled = true
 text = "Character"
 fit_content = true

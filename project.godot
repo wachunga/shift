@@ -49,6 +49,10 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
+[gui]
+
+theme/custom_font="res://art/fonts/perfect-dos-vga-437.woff"
+
 [input]
 
 attack={

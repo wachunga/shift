@@ -1,7 +1,5 @@
 [gd_resource type="Theme" format=3 uid="uid://b1jq08e6f1al3"]
 
-[ext_resource type="FontFile" uid="uid://dfpqej60t7331" path="res://art/fonts/perfect-dos-vga-437.woff" id="1_b3mri"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
 content_margin_top = 10.0
@@ -62,8 +60,8 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [resource]
-default_font = ExtResource("1_b3mri")
 default_font_size = 8
+RichTextLabel/constants/line_separation = 2
 Button/styles/disabled = SubResource("StyleBoxFlat_spyqn")
 Button/styles/focus = SubResource("StyleBoxFlat_ri4m3")
 Button/styles/hover = SubResource("StyleBoxFlat_e0njw")
