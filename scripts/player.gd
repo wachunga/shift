@@ -226,6 +226,7 @@ func _on_died() -> void:
 	Global.player_alive = false
 	sprite.play("dead")
 	#$health_bar.visible = false
+	AudioManager.stop_bgm()
 	$death_timer.start()
 
 func _on_animation_finished() -> void:

@@ -30,12 +30,14 @@ func stop_shooting() -> void:
 	$ShootCooldown.stop()
 
 func shoot_batch_compass():
+	AudioManager.play_sfx("shoot.wav")
 	shoot(dir_degrees.down)
 	shoot(dir_degrees.up)
 	shoot(dir_degrees.left)
 	shoot(dir_degrees.right)
 	
 func shoot_batch_diagonal():
+	AudioManager.play_sfx("shoot.wav")
 	shoot(dir_degrees.ne)
 	shoot(dir_degrees.nw)
 	shoot(dir_degrees.se)

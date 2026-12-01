@@ -79,11 +79,11 @@ func stop_bgm():
 
 ## fade out current music, start new music
 func change_bgm(stream: AudioStream, track_name: String):
-	var tween = create_tween()
-
-	# fade out current music
-	tween.tween_property(bgm_player, "volume_db", -80.0, 1.0)
-	await tween.finished
+	# fade out current music, unless it's already stopped (e.g. respawning after death)
+	if bgm_player.playing:
+		var tween = create_tween()
+		tween.tween_property(bgm_player, "volume_db", -80.0, 1.0)
+		await tween.finished
 	current_bgm = ""
 
 	# fade in new music

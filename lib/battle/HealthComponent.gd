@@ -21,6 +21,7 @@ func take_damage(amount: int) -> void:
 
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
+	AudioManager.play_sfx("hurt.wav")
 	hurt.emit(amount)
 
 	if not is_alive:
