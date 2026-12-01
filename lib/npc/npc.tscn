@@ -39,8 +39,7 @@ debug_color = Color(0.7419392, 0.33586353, 0.81623834, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1715849655]
 position = Vector2(0, -15.393936)
 sprite_frames = ExtResource("2_twd0r")
-animation = &"walk_up"
-frame_progress = 0.4012816
+animation = &"idle_down"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1197647325 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_nfj3w")

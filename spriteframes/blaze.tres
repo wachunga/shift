@@ -170,6 +170,7 @@ atlas = ExtResource("4_235ym")
 region = Rect2(80, 0, 16, 32)
 
 [resource]
+resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 2.0,
