@@ -106,11 +106,14 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if not Engine.is_editor_hint() and body.is_in_group("player"):
-		_transfer_player.call_deferred(body.global_position)
+		_transfer_player.call_deferred(body)
 
-func _transfer_player(player_position: Vector2) -> void:
+func _transfer_player(player: Player) -> void:
 	if not is_inside_tree():
 		return
+
+	var player_position := player.global_position
+	_freeze_player(player)
 	
 	if sound != "":
 		AudioManager.play_sfx(sound)
@@ -125,3 +128,11 @@ func _transfer_player(player_position: Vector2) -> void:
 			preserve_x,
 			preserve_y,
 		)
+
+## Stops the player during the fade so they don't keep walking
+func _freeze_player(player: Player) -> void:
+	player.halt()
+	if player.locked:
+		return # someone else (eg a cutscene) owns the lock
+	player.lock_movement()
+	FadeTransition.on_fade_in_complete.connect(player.unlock_movement, CONNECT_ONE_SHOT)

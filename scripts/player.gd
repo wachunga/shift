@@ -71,6 +71,12 @@ func lock_movement():
 func unlock_movement():
 	locked = false
 
+## stop in place and show the idle animation for the current facing
+func halt() -> void:
+	velocity = Vector2.ZERO
+	movement_state = MovementState.IDLE
+	update_movement_animation()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if locked: return
 	if event.is_action_pressed("interact") and not event.is_echo():

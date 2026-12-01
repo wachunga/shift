@@ -141,7 +141,7 @@ metadata/_custom_type_script = "uid://cookrcsuwplwu"
 [node name="DamageFlashComponent" type="Node" parent="." unique_id=1221255676 node_paths=PackedStringArray("sprite", "health_component")]
 script = ExtResource("12_mevhn")
 sprite = NodePath("../AnimatedSprite2D")
-flash_color = Color(0.74509805, 0, 0, 1)
+flash_color = Color(0.94509804, 0.39215687, 0.12156863, 1)
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bavplkljuiy7r"
 
