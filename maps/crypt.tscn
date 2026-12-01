@@ -963,6 +963,20 @@ metadata/_custom_type_script = "uid://dmrsuys6n3lhu"
 [node name="CameraPosTrap" type="Marker2D" parent="TrapCutscene" unique_id=1936694784]
 position = Vector2(44, -835)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=161001417]
+
+[node name="EerieTint" type="ColorRect" parent="CanvasLayer" unique_id=1491340876]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5764706)
+z_index = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09411765, 0.10980392, 0.09803922, 1)
+
 [connection signal="body_entered" from="Doors/DoorBossOpener" to="." method="_on_door_boss_opener_body_entered"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate1" to="." method="_on_pressure_plate_1_activated"]
 [connection signal="activated" from="Plates/PlateGroup-PS/PressurePlate2" to="." method="_on_pressure_plate_1_activated"]
