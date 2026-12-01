@@ -792,7 +792,7 @@ arrival_id = "desert-stairs"
 [node name="MapArrival - West" parent="." unique_id=665017737 instance=ExtResource("16_pq1yd")]
 z_index = 4096
 z_as_relative = false
-position = Vector2(-920, -375)
+position = Vector2(-1537, -551)
 arrival_id = "desert-west"
 
 [node name="Mummy" parent="." unique_id=1404115308 instance=ExtResource("13_bq566")]

@@ -10,14 +10,13 @@ Blaze: The cube isn't in there, dummy.
 $> npc1.stop_animation()
 $> npc1.turn_right()
 Diesel: It's not?
-Blaze: No! The Cube of Eliri was supposedly sealed deep within an ancient crypt, not some random coffin.
+Blaze: No! The Cube of Eliri was sealed deep within an ancient crypt, not some random coffin.
 $> cutscene.wait(0.5)
 Diesel: So we have to keep looking?
 $> npc2.turn_right()
 $> cutscene.wait(0.5)
 Blaze: Yeah, let's go, it can't be much further.
 $> cutscene.move_npcs(npc1, destination1, npc2, destination1)
-$> cutscene.wait(1)
 $> npc1.visible = false
 $> npc2.visible = false
 $> cutscene.pan_camera(player)

@@ -31,6 +31,7 @@ func _ready() -> void:
 	play_dialogue()
 	await dialogue_done
 	
+	await wait(1.5)
 	player.lock_movement()
 	player.stop_moving()
 	player.cutscene_down()

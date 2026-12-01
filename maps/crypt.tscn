@@ -5,7 +5,6 @@
 [ext_resource type="AudioStream" uid="uid://dojh5r6k555d1" path="res://audio/CryptSong.wav" id="2_4r57d"]
 [ext_resource type="PackedScene" path="res://lib/map_transfer/map_arrival.tscn" id="3_s7hj8"]
 [ext_resource type="PackedScene" uid="uid://b3khe7vxk70t4" path="res://entities/spike/spike.tscn" id="4_afdmx"]
-[ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="4_nd6su"]
 [ext_resource type="Script" uid="uid://be5c374add8vp" path="res://entities/spike/spike_group.gd" id="5_3w72p"]
 [ext_resource type="PackedScene" uid="uid://b7wq0irfnwptu" path="res://entities/pressure_plate/pressure_plate.tscn" id="5_afdmx"]
 [ext_resource type="SpriteFrames" uid="uid://4rjoa1gglfar" path="res://spriteframes/diesel.tres" id="6_bnvj3"]
@@ -892,9 +891,6 @@ position = Vector2(105, -1463)
 z_index = 2
 y_sort_enabled = true
 position = Vector2(136, -1753)
-
-[node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("4_nd6su")]
-position = Vector2(86, 136)
 
 [node name="Teleporter Overlays" type="Node2D" parent="." unique_id=1403705389]
 y_sort_enabled = true

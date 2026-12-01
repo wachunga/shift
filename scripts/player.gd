@@ -35,6 +35,8 @@ var locked = false
 var is_guided := false
 var destination := Vector2.ZERO
 var original_speed: float
+## keeps a cutscene pose (eg "down") showing until the player moves
+var holding_cutscene_pose := false
 
 @onready var directional_stuff: Node2D = $DirectionalStuff
 @onready var actionable_finder: Area2D = %ActionableFinder
@@ -51,6 +53,7 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_sprite_frame_changed)
 	
 	#health.health_changed.connect(_on_health_changed)
 	health.hurt.connect(_on_hurt)
@@ -127,6 +130,7 @@ func player_attack() -> void:
 	if is_guided or Global.dialogue_in_progress or action_state == ActionState.ATTACK: return
 
 	action_state = ActionState.ATTACK
+	holding_cutscene_pose = false
 	
 	sprite.play("attack_" + get_facing_name())
 	AudioManager.play_sfx("swing2.wav")
@@ -138,7 +142,18 @@ func player_attack() -> void:
 	elif facing == Facing.RIGHT:
 		attack_hitbox.position.y = 5
 	
-	attack_hitbox.enable()
+	# hitbox is enabled/disabled per frame in _on_sprite_frame_changed
+	attack_hitbox.disable()
+
+## skips windup (0) and recovery (3) frames
+const ATTACK_ACTIVE_FRAMES := [1, 2]
+
+func _on_sprite_frame_changed() -> void:
+	var is_attacking := action_state == ActionState.ATTACK and String(sprite.animation).begins_with("attack_")
+	if is_attacking and sprite.frame in ATTACK_ACTIVE_FRAMES:
+		attack_hitbox.enable()
+	else:
+		attack_hitbox.disable()
 
 func _on_map_changed(map: Node2D) -> void:
 	var bounds = map.get_camera_bounds()
@@ -189,6 +204,11 @@ func player_movement(delta: float):
 	update_movement_animation()
 
 func update_movement_animation() -> void:
+	if holding_cutscene_pose:
+		if movement_state == MovementState.IDLE:
+			return
+		holding_cutscene_pose = false
+
 	var prefix := "walk_" if movement_state == MovementState.WALK else "idle_"
 	var anim_name = prefix + get_facing_name()
 	
@@ -252,6 +272,7 @@ func revive() -> void:
 	velocity = Vector2.ZERO
 	facing = Facing.DOWN
 	movement_state = MovementState.IDLE
+	holding_cutscene_pose = false
 	sprite.play("idle_down")
 	unlock_movement()
 
@@ -263,7 +284,9 @@ func undissolve() -> void:
 
 # Cutscene stuff
 	
+## holds the pose (even across map transfers) until the player starts moving
 func cutscene_down():
+	holding_cutscene_pose = true
 	sprite.play("down")
 
 func turn_down():

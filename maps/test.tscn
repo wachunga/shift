@@ -11,25 +11,24 @@
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="8_gtqww"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="9_78iws"]
 [ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="10_l4h3m"]
-[ext_resource type="PackedScene" uid="uid://2e8nga8tromi" path="res://lib/starting_position/starting_position.tscn" id="12_rxjhf"]
 
 [sub_resource type="GDScript" id="GDScript_og3y8"]
 script/source = "extends BaseMap
 "
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjhf"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7sup5"]
 resource_local_to_scene = true
 size = Vector2(20, 37)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxeyo"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjhf"]
 resource_local_to_scene = true
 size = Vector2(24, 22)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vmtp"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxeyo"]
 resource_local_to_scene = true
 size = Vector2(32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3w228"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vmtp"]
 resource_local_to_scene = true
 size = Vector2(32, 32)
 
@@ -93,7 +92,7 @@ marker = "desert-west"
 
 [node name="shape" parent="MapTransfer - Desert" index="0" unique_id=1205507659]
 position = Vector2(1, 4.5)
-shape = SubResource("RectangleShape2D_rxjhf")
+shape = SubResource("RectangleShape2D_7sup5")
 
 [node name="MapTransfer - Stairs" parent="." unique_id=1916927547 instance=ExtResource("4_brsxd")]
 position = Vector2(-44, 1)
@@ -102,7 +101,7 @@ marker = "stairs"
 
 [node name="shape" parent="MapTransfer - Stairs" index="0" unique_id=1205507659]
 position = Vector2(4, 10)
-shape = SubResource("RectangleShape2D_hxeyo")
+shape = SubResource("RectangleShape2D_rxjhf")
 
 [node name="MapTransfer - Puzzle" parent="." unique_id=1261571638 instance=ExtResource("4_brsxd")]
 position = Vector2(-40, -41)
@@ -110,7 +109,7 @@ destination = 3
 marker = "puzzle"
 
 [node name="shape" parent="MapTransfer - Puzzle" index="0" unique_id=1205507659]
-shape = SubResource("RectangleShape2D_4vmtp")
+shape = SubResource("RectangleShape2D_hxeyo")
 
 [node name="MapTransfer - Intro" parent="." unique_id=1875036535 instance=ExtResource("4_brsxd")]
 position = Vector2(31, -51)
@@ -119,10 +118,7 @@ marker = "start"
 
 [node name="shape" parent="MapTransfer - Intro" index="0" unique_id=1205507659]
 position = Vector2(-9, 3)
-shape = SubResource("RectangleShape2D_3w228")
-
-[node name="StartingPosition" parent="." unique_id=1387291900 instance=ExtResource("12_rxjhf")]
-position = Vector2(1, -3)
+shape = SubResource("RectangleShape2D_4vmtp")
 
 [editable path="MapTransfer - Desert"]
 [editable path="MapTransfer - Stairs"]

@@ -87,7 +87,7 @@ animations = [{
 "speed": 3.0
 }, {
 "frames": [{
-"duration": 2.0,
+"duration": 1.2,
 "texture": SubResource("AtlasTexture_32mbr")
 }, {
 "duration": 1.0,
