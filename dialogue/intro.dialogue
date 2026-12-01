@@ -1,12 +1,10 @@
 ~ start
 [next=1]
-[speed=2][center]The young warrior Karu must brave the storms of the Sirocco Desert...[/center][next=5]
+[speed=2][center]The young warrior Karu must brave the storms of the [pulse]Sirocco Desert[/pulse]...[/center][next=5]
 [next=1]
-[speed=2][center]She is in search of an ancient artifact that can save her tribe...[/center][next=5]
+[speed=2][center]She seeks an ancient artifact that can save her tribe...[/center][next=5]
 [next=1]
-[speed=2][center]The artifact, known as the Cube of Eliri, has been lost for ages...[/center][next=5]
+[speed=2][center]Alas, the [wave]Cube of Eliri[/wave] has been lost for ages...[/center][next=5]
 [next=1]
-[speed=2][center]Yet the power of shifting that it promises still attracts many...[/center][next=5]
-[next=1]
-[speed=2][center]But the desert is not yet ready to let Karu claim the cube...[/center][next=5]
+[speed=2][center]And yet its [rainbow]shifting magic[/rainbow] still attracts many...[/center][next=5]
 => END

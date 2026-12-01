@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdd2syh2ym8pf"]
 
 [ext_resource type="Script" uid="uid://bfyulwpwhmdgb" path="res://dialogue/ui/balloon.gd" id="1_g38hf"]
+[ext_resource type="FontFile" uid="uid://cvesbarcnyd3w" path="res://art/fonts/mplus-2p-bold-sub.woff" id="2_b8wgr"]
 [ext_resource type="Texture2D" uid="uid://dw6mk513c0kl0" path="res://art/windowskin.png" id="2_c4772"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_lacx7"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_c4772"]
@@ -65,6 +66,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="Theme" id="Theme_lacx7"]
+default_font = ExtResource("2_b8wgr")
 default_font_size = 8
 Button/styles/disabled = SubResource("StyleBoxFlat_spyqn")
 Button/styles/focus = SubResource("StyleBoxFlat_ri4m3")
@@ -181,6 +183,7 @@ scroll_active = false
 
 [node name="DialogueLabel" parent="Balloon/MarginContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1301798052 instance=ExtResource("2_lacx7")]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.34901962, 0.3019608, 0.3019608, 1)
