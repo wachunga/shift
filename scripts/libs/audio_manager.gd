@@ -3,7 +3,7 @@ extends Node
 var available_players: Array[AudioStreamPlayer] = []
 const POOL_SIZE = 8
 
-const BGM_VOLUME_MODIFIER = -24.0
+const BGM_VOLUME_MODIFIER = -10.0
 
 # only play 1 bgm at a time
 var current_bgm: String = ""
@@ -24,7 +24,7 @@ func _ready():
 ## 0 mean original volume
 ## 6.0 is louder
 ## -3.0 is quieter (71%)
-func play_sfx(path: String, volume_db: float = -24.0, pitch: float = 1.0):
+func play_sfx(path: String, volume_db: float = -10.0, pitch: float = 1.0):
 	var actual_path = path
 	if not path.begins_with("res://"):
 		actual_path = "res://audio/" + path
