@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://du6p1otgucfqb" path="res://entities/cactus/cactus-evil.tscn" id="6_k8hng"]
 [ext_resource type="Resource" uid="uid://b1jghffufuf06" path="res://dialogue/npc1.dialogue" id="7_kgo0y"]
 [ext_resource type="PackedScene" uid="uid://cflmqrud6g5vo" path="res://entities/storm/storm.tscn" id="10_bq566"]
+[ext_resource type="SpriteFrames" uid="uid://bk6yf3ubk7hay" path="res://spriteframes/blaze.tres" id="10_jgljq"]
 [ext_resource type="PackedScene" uid="uid://h3jravvx86iu" path="res://entities/cactus/cactus-baby.tscn" id="10_k8hng"]
 [ext_resource type="PackedScene" uid="uid://dw5bio1dgveax" path="res://entities/cactus/cactus-normal.tscn" id="10_p5rjp"]
-[ext_resource type="SpriteFrames" uid="uid://cudlhdi1rdqv6" path="res://spriteframes/seaceress.tres" id="11_jgljq"]
 [ext_resource type="PackedScene" uid="uid://bigon4akgghds" path="res://entities/cactus/cactus-child.tscn" id="11_k8hng"]
 [ext_resource type="PackedScene" uid="uid://cfk4suysnencd" path="res://entities/sandstorm/sandstorm.tscn" id="12_8o0wo"]
 [ext_resource type="PackedScene" uid="uid://dmy0gfg3cbplh" path="res://entities/mummy/mummy.tscn" id="13_bq566"]
@@ -331,7 +331,7 @@ move_speed = 40.0
 
 [node name="Blaze" parent="Entities" unique_id=431789604 instance=ExtResource("4_3113s")]
 position = Vector2(-816, -176)
-sprite_frames = ExtResource("11_jgljq")
+sprite_frames = ExtResource("10_jgljq")
 starting_direction = 2
 move_speed = 40.0
 
