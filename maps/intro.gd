@@ -13,10 +13,12 @@ var player: Player
 func _ready() -> void:
 	super()
 	
+	AudioManager.stop_bgm()
 	player = get_tree().get_first_node_in_group("player")
 	player.turn_right()
 	player.lock_movement()
 	get_tree().call_group("hud", "hide")
+	play_wind()
 	await wait(0.1)
 	player.move_to(walk_destination.global_position, 20)
 	
@@ -28,10 +30,22 @@ func _ready() -> void:
 	await wait(1)
 	play_dialogue()
 	await dialogue_done
+	
+	player.lock_movement()
+	player.stop_moving()
 	player.cutscene_down()
 	
 	end_intro()
-	
+
+func play_wind():
+	var volume = randf_range(-15.0, -10.0)
+	AudioManager.play_sfx("wind.wav", volume, randf_range(0.4, 0.7))
+	#AudioManager.play_sfx("wind.wav", volume, randf_range(0.5, 0.9))
+	#AudioManager.play_sfx("wind.wav", volume, randf_range(0.5, 0.9))
+
+	await get_tree().create_timer(randf_range(1, 2.0)).timeout
+	play_wind()
+
 func wait(seconds: float):
 	await get_tree().create_timer(seconds).timeout
 	

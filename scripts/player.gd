@@ -260,10 +260,6 @@ func undissolve() -> void:
 	await dissolve_component.undo()
 
 # Cutscene stuff
-
-## Appear to walk right without actually moving
-#func cutscene_walk_right(speed: float = 1.0):
-	#sprite.play("walk_right", speed)
 	
 func cutscene_down():
 	sprite.play("down")
