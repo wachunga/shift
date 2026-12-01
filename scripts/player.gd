@@ -129,6 +129,7 @@ func player_attack() -> void:
 	action_state = ActionState.ATTACK
 	
 	sprite.play("attack_" + get_facing_name())
+	AudioManager.play_sfx("swing2.wav")
 	attack_hitbox.position = DEFAULT_HITBOX_POSITION
 	if facing == Facing.UP:
 		attack_hitbox.position.x = 7

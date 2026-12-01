@@ -18,6 +18,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_buti2"]
 shader = ExtResource("2_7t2cc")
 shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_leohr"]
 radius = 2.0
@@ -139,6 +140,7 @@ metadata/_custom_type_script = "uid://cookrcsuwplwu"
 [node name="DamageFlashComponent" type="Node" parent="." unique_id=1221255676 node_paths=PackedStringArray("sprite", "health_component")]
 script = ExtResource("12_mevhn")
 sprite = NodePath("../AnimatedSprite2D")
+flash_color = Color(0.74509805, 0, 0, 1)
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bavplkljuiy7r"
 

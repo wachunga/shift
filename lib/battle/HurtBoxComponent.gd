@@ -24,13 +24,13 @@ func is_own_hitbox(hitbox: Area2D) -> bool:
 
 ## Single entry point for all incoming damage
 func receive_hit(damage: int, source: HitBoxComponent = null) -> void:
-	print('receiving hits')
 	if invincible:
 		return
 
 	damaged.emit(damage)
 
 	if health:
+		AudioManager.play_sfx("hurt.wav")
 		health.take_damage(damage)
 		
 	if motion and source and source.knockback_strength > 0.0:

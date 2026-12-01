@@ -24,6 +24,7 @@ func take_damage(amount: int) -> void:
 	hurt.emit(amount)
 
 	if not is_alive:
+		AudioManager.play_sfx("die2.wav", 0)
 		died.emit()
 
 func revive() -> void:
