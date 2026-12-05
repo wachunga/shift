@@ -16,6 +16,9 @@ func _ready() -> void:
 		push_error("Cactus sprite is missing sleeping/wake animations")
 
 func _physics_process(_delta: float) -> void:
+	if state_machine.current_state.name == "Dead":
+		return
+
 	if not is_instance_valid(player) or not player.health.is_alive:
 		state_machine.change_state("Asleep")
 		character.stop_shooting()
@@ -33,6 +36,8 @@ func _physics_process(_delta: float) -> void:
 				# waking up
 				play_if_available("wakeup")
 				await sprite.animation_finished
+				if state_machine.current_state.name == "Dead":
+					return
 				state_machine.change_state("Awake")
 			else:
 				# just sleeping away
@@ -43,6 +48,8 @@ func _physics_process(_delta: float) -> void:
 				character.stop_shooting()
 				play_if_available("sleep")
 				await sprite.animation_finished
+				if state_machine.current_state.name == "Dead":
+					return
 				state_machine.change_state("Asleep")
 			else:
 				# if not already, start shooting

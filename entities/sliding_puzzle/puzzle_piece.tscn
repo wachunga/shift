@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cmoddjhmb6um4" path="res://art/objects/puzzle-pieces.png" id="2_tpdlo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tpdlo"]
+size = Vector2(16, 16)
 
 [node name="PuzzlePiece" type="StaticBody2D" unique_id=251941285]
 collision_layer = 18
@@ -15,7 +16,7 @@ piece_id = 4
 texture = ExtResource("2_tpdlo")
 hframes = 4
 vframes = 4
-frame = 2
+frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1043194876]
 shape = SubResource("RectangleShape2D_tpdlo")

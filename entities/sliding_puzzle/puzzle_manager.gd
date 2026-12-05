@@ -34,6 +34,19 @@ var is_solved := false
 
 func _ready():
 	populate_pieces()
+
+func _process(_delta: float) -> void:
+	update_highlight()
+
+## show the piece the player would push
+func update_highlight() -> void:
+	var target: Node = null
+	if not is_moving and not is_solved:
+		var player = get_tree().get_first_node_in_group("player")
+		if player:
+			target = player.get_target_actionable()
+	for piece in pieces.values():
+		piece.highlighted = piece == target
 	
 func populate_pieces():
 	for i in range(grid.size()):

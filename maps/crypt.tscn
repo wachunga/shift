@@ -193,7 +193,7 @@ region = Rect2(48, 0, 16, 32)
 atlas = ExtResource("11_vn1vq")
 region = Rect2(80, 0, 16, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_1uqn8"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_x6v6i"]
 resource_local_to_scene = true
 animations = [{
 "frames": [{
@@ -426,7 +426,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_buti2"]
 size = Vector2(50, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_568n2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fl8k"]
 resource_local_to_scene = true
 size = Vector2(16, 8)
 
@@ -502,7 +502,7 @@ dialogue_key = "diesel"
 
 [node name="Blaze" parent="Entities" unique_id=900339318 instance=ExtResource("10_ouq2n")]
 position = Vector2(56, -840)
-sprite_frames = SubResource("SpriteFrames_1uqn8")
+sprite_frames = SubResource("SpriteFrames_x6v6i")
 starting_direction = 2
 
 [node name="Mummy" parent="Entities" unique_id=661908714 instance=ExtResource("19_ypl2l")]
@@ -921,7 +921,7 @@ marker = "desert-stairs"
 
 [node name="shape" parent="MapTransfer - desert" index="0" unique_id=1205507659]
 position = Vector2(-8, -12)
-shape = SubResource("RectangleShape2D_568n2")
+shape = SubResource("RectangleShape2D_3fl8k")
 
 [node name="FinalCutscene" type="Node" parent="." unique_id=1365103103]
 
@@ -960,7 +960,7 @@ position = Vector2(44, -835)
 
 [node name="EerieTint" type="ColorRect" parent="CanvasLayer" unique_id=1491340876]
 unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.5764706)
+modulate = Color(1, 1, 1, 0.3882353)
 z_index = 5
 anchors_preset = 15
 anchor_right = 1.0

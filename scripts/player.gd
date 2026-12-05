@@ -87,11 +87,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		player_attack()
 
 func check_actionables() -> void:
+	var target := get_target_actionable()
+	if target:
+		target.action()
+
+## the actionable that interact would trigger; when several overlap (eg adjacent puzzle pieces), the one nearest the interact point
+func get_target_actionable() -> Node2D:
 	var actionables = actionable_finder.get_overlapping_areas() + actionable_finder.get_overlapping_bodies()
+	var probe: Vector2 = actionable_finder.get_node("CollisionShape2D").global_position
+	var closest: Node2D = null
+	var closest_dist := INF
 	for actionable in actionables:
-		if actionable.has_method("action"):
-			actionable.action()
-			return
+		if not actionable.has_method("action"):
+			continue
+		var dist := probe.distance_squared_to(actionable.global_position)
+		if dist < closest_dist:
+			closest_dist = dist
+			closest = actionable
+	return closest
 
 func _physics_process(delta: float) -> void:	
 	if is_guided:

@@ -34,7 +34,7 @@ autostart = true
 collision_layer = 256
 collision_mask = 512
 script = ExtResource("4_ms5c1")
-damage = 5
+damage = 4
 knockback_strength = 100.0
 metadata/_custom_type_script = "uid://b7x4f8r16jrvc"
 

@@ -21,7 +21,7 @@ size = Vector2(11, 22)
 size = Vector2(17.000004, 29)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mfi6g"]
-radius = 7.0
+radius = 9.0
 
 [node name="player" type="CharacterBody2D" unique_id=1107603309 groups=["player"]]
 collision_mask = 10
@@ -140,7 +140,7 @@ collision_layer = 0
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DirectionalStuff/InteractDirection/ActionableFinder" unique_id=910491633]
-position = Vector2(7, 0)
+position = Vector2(9, 0)
 shape = SubResource("CircleShape2D_mfi6g")
 debug_color = Color(0.64940125, 0.51964694, 0.073093675, 0.41960785)
 
